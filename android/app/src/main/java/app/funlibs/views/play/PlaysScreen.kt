@@ -161,6 +161,7 @@ fun PlaysScreen(libID: Int?, title: String?) {
     }
     LaunchedEffect(session.userID) { loadLikes() }
     LaunchedEffect(FeedEvents.plays) { if (loader.loadedOnce) loader.reload() }
+    LaunchedEffect(FeedEvents.bans) { FeedEvents.bannedUser?.let { id -> loader.removeAll { it.userID == id } } }
     LoadMoreOnScroll(listState, loader)
 
     FunScreen(str.menu.plays, large = true) { padding ->
@@ -381,13 +382,13 @@ fun PlayCard(play: PlayItem, liked: Boolean, likeCount: Int, onLike: () -> Unit,
                 scope.launch {
                     try {
                         // Hides the play from everyone but the player, or bans the player. Both are in the moderation log.
+                        // The card goes where it is; the lists don't load again, so nobody loses their place.
                         if (action == ModerationAction.ban) {
                             API.setBanned(play.userID, true, null)
-                            FeedEvents.storiesChanged()
+                            FeedEvents.userBanned(play.userID)
                         } else {
                             API.setPlayHidden(play.id, true, null)
                         }
-                        FeedEvents.playsChanged()
                         onRemoved()
                     } catch (e: Exception) {
                         notice = BrowseNotice(str.common.error, e.message)

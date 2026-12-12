@@ -159,6 +159,7 @@ fun PlayTab() {
     }
     LaunchedEffect(Unit) { loadLookups() }
     LaunchedEffect(FeedEvents.stories) { if (loader.loadedOnce) loader.reload() }
+    LaunchedEffect(FeedEvents.bans) { FeedEvents.bannedUser?.let { id -> loader.removeAll { it.author == id } } }
     LaunchedEffect(router.openPack) {
         val opened = router.openPack ?: return@LaunchedEffect
         router.openPack = null

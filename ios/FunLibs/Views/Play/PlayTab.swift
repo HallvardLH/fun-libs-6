@@ -112,6 +112,9 @@ struct PlayTab: View {
 		.onChange(of: FeedEvents.shared.stories) {
 			Task { await loader.reload() }
 		}
+		.onChange(of: FeedEvents.shared.bans) {
+			if let id = FeedEvents.shared.bannedUser { loader.removeAll { $0.author == id } }
+		}
 		.onChange(of: router.openPack, initial: true) { _, opened in
 			guard let opened else { return }
 			router.openPack = nil

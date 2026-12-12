@@ -174,13 +174,13 @@ struct StoryMenuButton: View {
 	/// Hides the story from everyone but its author, or bans the author. Both are in the moderation log.
 	private func moderate(_ action: ModerationAction) async {
 		do {
+			// The card goes where it is; the lists don't load again, so nobody loses their place.
 			if action == .ban {
 				try await API.setBanned(lib.author, banned: true, reportID: nil)
-				FeedEvents.shared.playsChanged()
+				FeedEvents.shared.userBanned(lib.author)
 			} else {
 				try await API.setLibHidden(lib.id, hidden: true, reportID: nil)
 			}
-			FeedEvents.shared.storiesChanged()
 			onDeleted?()
 		} catch {
 			notice = BrowseNotice(str.common.error, error.localizedDescription)

@@ -82,6 +82,9 @@ struct PlaysScreen: View {
 			}
 		}
 		.task(id: session.userID) { await loadLikes() }
+		.onChange(of: FeedEvents.shared.bans) {
+			if let id = FeedEvents.shared.bannedUser { loader.removeAll { $0.userID == id } }
+		}
 		.onChange(of: FeedEvents.shared.plays) {
 			Task { await loader.reload() }
 		}
@@ -358,13 +361,13 @@ struct PlayCard: View {
 	/// Hides the play from everyone but the player, or bans the player. Both are in the moderation log.
 	private func moderate(_ action: ModerationAction) async {
 		do {
+			// The card goes where it is; the lists don't load again, so nobody loses their place.
 			if action == .ban {
 				try await API.setBanned(play.userID, banned: true, reportID: nil)
-				FeedEvents.shared.storiesChanged()
+				FeedEvents.shared.userBanned(play.userID)
 			} else {
 				try await API.setPlayHidden(play.id, hidden: true, reportID: nil)
 			}
-			FeedEvents.shared.playsChanged()
 			onRemoved()
 		} catch {
 			notice = BrowseNotice(str.common.error, error.localizedDescription)

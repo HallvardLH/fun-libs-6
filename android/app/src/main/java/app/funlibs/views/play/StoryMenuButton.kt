@@ -236,13 +236,13 @@ fun StoryMenuButton(lib: Lib, tint: Color = Fun.colors.ink2, onDeleted: (() -> U
                 scope.launch {
                     try {
                         // Hides the story from everyone but its author, or bans the author. Both are in the moderation log.
+                        // The card goes where it is; the lists don't load again, so nobody loses their place.
                         if (action == ModerationAction.ban) {
                             API.setBanned(lib.author, true, null)
-                            FeedEvents.playsChanged()
+                            FeedEvents.userBanned(lib.author)
                         } else {
                             API.setLibHidden(lib.id, true, null)
                         }
-                        FeedEvents.storiesChanged()
                         onDeleted?.invoke()
                     } catch (e: Exception) {
                         notice = BrowseNotice(str.common.error, e.message)

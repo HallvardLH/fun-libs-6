@@ -22,6 +22,7 @@ import app.funlibs.services.PlaySort
 import app.funlibs.views.components.EmptyState
 import app.funlibs.views.play.BrowseNotice
 import app.funlibs.views.play.BrowseNoticeDialog
+import app.funlibs.views.play.FeedEvents
 import app.funlibs.views.play.FeedLoader
 import app.funlibs.views.play.PlayCard
 import androidx.compose.foundation.layout.size
@@ -175,6 +176,7 @@ fun UserScreen(userID: String) {
         }
     }
 
+    LaunchedEffect(FeedEvents.bans) { FeedEvents.bannedUser?.let { id -> plays.removeAll { it.userID == id } } }
     LaunchedEffect(tab) {
         if (tab != UserListTab.plays) return@LaunchedEffect
         loadLikes()

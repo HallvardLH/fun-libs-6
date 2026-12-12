@@ -175,6 +175,9 @@ struct FeedList<Header: View>: View {
 		.onChange(of: FeedEvents.shared.stories) {
 			Task { await loader.reload() }
 		}
+		.onChange(of: FeedEvents.shared.bans) {
+			if let id = FeedEvents.shared.bannedUser { loader.removeAll { $0.author == id } }
+		}
 	}
 }
 

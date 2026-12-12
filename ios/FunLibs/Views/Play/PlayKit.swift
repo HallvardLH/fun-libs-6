@@ -173,9 +173,17 @@ final class FeedEvents {
 
 	private(set) var stories = 0
 	private(set) var plays = 0
+	/// The last person a moderator banned, and a count that goes up with each ban. Open feeds drop that
+	/// person's cards where they are instead of loading again, so the list doesn't jump back to the top.
+	private(set) var bannedUser: String?
+	private(set) var bans = 0
 
 	func storiesChanged() { stories += 1 }
 	func playsChanged() { plays += 1 }
+	func userBanned(_ id: String) {
+		bannedUser = id
+		bans += 1
+	}
 }
 
 /// Plays the user folded away in the plays list. Kept in memory only, like the Expo app.
@@ -275,6 +283,10 @@ final class FeedLoader<Item: Identifiable> {
 
 	func remove(_ id: Item.ID) {
 		items.removeAll { $0.id == id }
+	}
+
+	func removeAll(where shouldRemove: (Item) -> Bool) {
+		items.removeAll(where: shouldRemove)
 	}
 
 	func replace(_ item: Item) {

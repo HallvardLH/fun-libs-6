@@ -120,6 +120,9 @@ struct UserScreen: View {
 				try await API.plays(sort: .newest, page: page, libID: nil, userID: id, languages: [])
 			}
 		}
+		.onChange(of: FeedEvents.shared.bans) {
+			if let id = FeedEvents.shared.bannedUser { plays.removeAll { $0.userID == id } }
+		}
 		.browseNotice($notice)
 		.alert(str.common.blockQuestion(name), isPresented: $confirmBlock) {
 			Button(str.common.block, role: .destructive) {

@@ -199,7 +199,7 @@ fun LazyListScope.feedRows(
     items(if (waiting) emptyList() else model.rows, key = { it.key }) { row ->
         Box(Modifier.feedItem().padding(bottom = 16.dp)) {
             when (row) {
-                is FeedRow.Story -> LibCard(row.lib, hideByline = hideByline, onDeleted = { loader.remove(row.lib.id) })
+                is FeedRow.Story -> LibCard(row.lib, hideByline = hideByline, onDeleted = { loader.removeAll { it.id == row.lib.id && it.pack == row.lib.pack } })
                 is FeedRow.Promo -> PackPromoCard(row.seed)
                 is FeedRow.Ad -> NativeAdSlot(row.slot)
             }
@@ -253,6 +253,9 @@ fun FeedList(
     LoadMoreOnScroll(state, loader)
     LaunchedEffect(FeedEvents.stories) {
         if (loader.loadedOnce) loader.reload()
+    }
+    LaunchedEffect(FeedEvents.bans) {
+        FeedEvents.bannedUser?.let { id -> loader.removeAll { it.author == id } }
     }
     PullToRefreshBox(
         isRefreshing = refreshing,
