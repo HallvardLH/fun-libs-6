@@ -28,6 +28,7 @@ import androidx.compose.material.icons.outlined.Email
 import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.PanTool
 import androidx.compose.material.icons.outlined.Public
 import androidx.compose.material.icons.outlined.SentimentSatisfied
@@ -71,6 +72,7 @@ import app.funlibs.core.languages
 import app.funlibs.core.legal
 import app.funlibs.core.menu
 import app.funlibs.core.profile
+import app.funlibs.core.push
 import app.funlibs.core.tabs
 import app.funlibs.core.visibility
 import app.funlibs.game.LibEngine
@@ -337,7 +339,10 @@ fun ProfileSettingsSheet(onDismiss: () -> Unit, navigate: (Route) -> Unit) {
     FunSheet(onDismiss = onDismiss) {
         SheetTitleBar(str.tabs.profile, str.common.close, onClose = onDismiss)
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)) {
-            ListSection { Row(str.menu.plays, Icons.Outlined.SentimentSatisfied) { navigate(Route.Plays(null, null)) } }
+            ListSection {
+                Row(str.menu.plays, Icons.Outlined.SentimentSatisfied) { navigate(Route.Plays(null, null)) }
+                if (!session.isGuest) Row(str.push.settings, Icons.Outlined.Notifications) { navigate(Route.Notifications) }
+            }
             ListSection(str.languages.title) {
                 ListRow(onClick = { languageOpen = true }, leading = { Icon(Icons.Outlined.Language, contentDescription = null, tint = Fun.colors.ink) }) {
                     Text(str.languages.appLanguage, style = FunType.body, color = Fun.colors.ink)

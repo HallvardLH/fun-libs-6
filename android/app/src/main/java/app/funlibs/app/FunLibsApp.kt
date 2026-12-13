@@ -67,6 +67,10 @@ import app.funlibs.services.LocalPurchases
 import app.funlibs.services.LocalSession
 import app.funlibs.services.LocalStoryPasses
 import app.funlibs.services.PurchaseService
+import app.funlibs.services.PushAskHost
+import app.funlibs.services.PushService
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
 import app.funlibs.services.PurchaseStore
 import app.funlibs.services.SessionStore
 import app.funlibs.services.StoryPassStore
@@ -139,7 +143,12 @@ class MainActivity : ComponentActivity() {
                     ParentalGateHost {
                         AgeGuard()
                         RootView()
+                        PushAskHost()
                     }
+                    // Signed-in accounts outside Kids mode get notifications, in the app language.
+                    val pushUserID = if (app.session.isGuest || app.age.isKid) null else app.session.userID
+                    val pushLanguage = app.languages.language.code
+                    LaunchedEffect(pushUserID, pushLanguage) { PushService.sync(pushUserID, pushLanguage) }
                 }
             }
         }
@@ -158,6 +167,9 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         app.languages.refreshDevice()
+        // Notifications may have been turned on or off in Settings meanwhile.
+        val pushUserID = if (app.session.isGuest || app.age.isKid) null else app.session.userID
+        lifecycleScope.launch { PushService.sync(pushUserID, app.languages.language.code) }
     }
 
     /** Sign-in callbacks go to Supabase; story, profile and tab links to `DeepLinks`. */

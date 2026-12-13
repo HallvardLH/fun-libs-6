@@ -381,6 +381,7 @@ struct FinishedStoryView: View {
 			published = true
 			confirming = false
 			toast = "\(str.story.shared)\n\(str.story.sharedSub)"
+			PushService.shared.offer(.author)
 		} catch {
 			toast = "\(str.common.error)\n\(error.localizedDescription)"
 		}

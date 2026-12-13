@@ -63,6 +63,7 @@ import app.funlibs.core.common
 import app.funlibs.core.moderation
 import app.funlibs.models.ModerationReport
 import app.funlibs.models.Profile
+import app.funlibs.services.PushService
 import app.funlibs.services.API
 import app.funlibs.services.AvatarSpec
 import app.funlibs.services.LocalSession
@@ -171,6 +172,8 @@ fun ModerationScreen() {
         }
     }
 
+    // Moderators are asked once whether they want a notification for each new report.
+    LaunchedEffect(Unit) { PushService.offer(PushService.Ask.moderator) }
     LaunchedEffect(showResolved) {
         reports = null
         loadError = null

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The notification icon: the Fun Libs mark (FunLibsMark in Avatar.kt), white on transparent as Android wants. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="2.6"
+        android:strokeLineCap="round"
+        android:pathData="M3.5,6.5L10.5,6.5M3.5,12.5L20.5,12.5M3.5,18.5L20.5,18.5" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M17.50,1.00L18.68,3.98L21.87,4.18L19.40,6.22L20.20,9.32L17.50,7.60L14.80,9.32L15.60,6.22L13.13,4.18L16.32,3.98Z" />
+</vector>

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1044688507277",
+    "project_id": "fun-libs-d0721",
+    "storage_bucket": "fun-libs-d0721.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1044688507277:android:b08a19cfb988cad904adc4",
+        "android_client_info": {
+          "package_name": "com.asgalb.FunLibs"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC85T5cGtki2TlVp3RbQW1C_IkmeCQSYvE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

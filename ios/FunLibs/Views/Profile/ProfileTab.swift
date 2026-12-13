@@ -345,6 +345,9 @@ struct ProfileSettingsSheet: View {
 				Group {
 					Section {
 						row(str.menu.plays, systemImage: "face.smiling") { navigate(.plays(libID: nil, title: nil)) }
+						if !session.isGuest {
+							row(str.push.settings, systemImage: "bell") { navigate(.notifications) }
+						}
 					}
 
 					Section(str.languages.title) {

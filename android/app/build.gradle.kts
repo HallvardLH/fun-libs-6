@@ -21,6 +21,26 @@ android {
         versionName = "6.0.0"
         // The Expo app's AdMob app. Debug builds still request Google's test ad units (Ads.kt, NativeAds.kt).
         manifestPlaceholders["admobAppId"] = "ca-app-pub-5996643289244524~6253739428"
+
+        // Firebase Cloud Messaging (push notifications), set up from app/google-services.json, the file Firebase's
+        // console gives for this app (docs/push-notifications.md). Read here instead of through the Google Services
+        // plugin, so the app still builds without it: it just doesn't get notifications.
+        val googleServices = file("google-services.json")
+        if (googleServices.exists()) {
+            @Suppress("UNCHECKED_CAST")
+            val root = groovy.json.JsonSlurper().parse(googleServices) as Map<String, Any?>
+            val project = root["project_info"] as Map<String, Any?>
+            val client = (root["client"] as List<Map<String, Any?>>).first { c ->
+                val info = c["client_info"] as Map<String, Any?>
+                (info["android_client_info"] as Map<String, Any?>)["package_name"] == applicationId
+            }
+            val appId = (client["client_info"] as Map<String, Any?>)["mobilesdk_app_id"] as String
+            val apiKey = ((client["api_key"] as List<Map<String, Any?>>).first())["current_key"] as String
+            resValue("string", "google_app_id", appId)
+            resValue("string", "google_api_key", apiKey)
+            resValue("string", "gcm_defaultSenderId", project["project_number"].toString())
+            resValue("string", "project_id", project["project_id"].toString())
+        }
     }
 
     signingConfigs {
@@ -48,6 +68,8 @@ android {
     buildFeatures {
         compose = true
         buildConfig = true
+        // Firebase's values from google-services.json (defaultConfig).
+        resValues = true
     }
 
     packaging {
@@ -101,6 +123,7 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.quickjs.android)
+    implementation(libs.firebase.messaging)
 
     testImplementation(libs.junit)
 }

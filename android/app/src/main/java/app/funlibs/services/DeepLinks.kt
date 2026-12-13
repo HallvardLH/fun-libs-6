@@ -28,7 +28,7 @@ object DeepLinks {
     }
 
     /** Kids mode never opens account screens or other people's profiles, even from a link. */
-    private val kidBlocked = setOf("create", "ai", "profile", "user", "sign-in", "sign-up", "welcome", "delete-account", "blocked", "avatar", "plus", "drafts", "stats")
+    private val kidBlocked = setOf("create", "ai", "profile", "user", "sign-in", "sign-up", "welcome", "delete-account", "blocked", "avatar", "plus", "drafts", "stats", "moderation", "notifications")
 
     fun open(uri: Uri, router: AppRouter, age: AgeStore) {
         // Nothing opens before the age screen has been answered.
@@ -77,6 +77,10 @@ object DeepLinks {
             "plus" -> Target.ToRoute(Route.Plus)
             "drafts" -> Target.ToRoute(Route.Drafts)
             "stats" -> Target.ToRoute(Route.Stats)
+            // From notifications: the plays of one story, the moderation screen, notification settings.
+            "plays" -> Target.ToRoute(Route.Plays(path.getOrNull(1)?.toIntOrNull(), null))
+            "moderation" -> Target.ToRoute(Route.Moderation)
+            "notifications" -> Target.ToRoute(Route.Notifications)
             else -> null
         }
     }

@@ -52,7 +52,7 @@ Paths under `ios/FunLibs/` and `android/app/src/main/java/app/funlibs/`. Names m
 | `Services/AppState.swift` | `services/AppState.kt` (session, age, purchases, story passes, languages) |
 | `Services/Backend.swift` | `services/Backend.kt` (`API`) |
 | `Services/API+Browse.swift`, `Services/API+Game.swift` | `services/APIBrowse.kt` |
-| `Services/AIService.swift`, `EditorStore.swift`, `DeepLinks.swift`, `PurchaseService.swift`, `Ads.swift`, `NativeAds.swift` | same names in `services/` |
+| `Services/AIService.swift`, `EditorStore.swift`, `DeepLinks.swift`, `PurchaseService.swift`, `Ads.swift`, `NativeAds.swift`, `PushService.swift` | same names in `services/` (`PushService.kt` also holds `FunLibsMessagingService`; the iOS `AppDelegate` is in `PushService.swift`) |
 | none | `services/ResumeWatch.kt` (notices the app returning from the sign-in browser tab; iOS gets that from its native sign-in sheets) |
 | `Theme/Theme.swift` | `theme/Theme.kt` |
 | `Views/Components/*` (`FittedSheet.swift` = sheet sizing) | `views/components/*`; shared buttons, sheets, dialogs and screen scaffold are in `Kit.kt` |

@@ -947,4 +947,43 @@ extension Strings {
 		func didMakeAdmin(_ a0: Any, _ a1: Any) -> String { core.t("moderation.didMakeAdmin", [a0, a1]) }
 		func didRemoveFromTeam(_ a0: Any, _ a1: Any) -> String { core.t("moderation.didRemoveFromTeam", [a0, a1]) }
 	}
+	var push: PushGroup { PushGroup(core: core) }
+	struct PushGroup {
+		let core: Strings
+		var settings: String { core.t("push.settings") }
+		var settingsFooter: String { core.t("push.settingsFooter") }
+		var plays: String { core.t("push.plays") }
+		var likes: String { core.t("push.likes") }
+		var followers: String { core.t("push.followers") }
+		var followingStories: String { core.t("push.followingStories") }
+		var saves: String { core.t("push.saves") }
+		var packs: String { core.t("push.packs") }
+		var reports: String { core.t("push.reports") }
+		var systemOff: String { core.t("push.systemOff") }
+		var openSettings: String { core.t("push.openSettings") }
+		var turnOn: String { core.t("push.turnOn") }
+		var askTitle: String { core.t("push.askTitle") }
+		var askBody: String { core.t("push.askBody") }
+		var askModeratorTitle: String { core.t("push.askModeratorTitle") }
+		var askModeratorBody: String { core.t("push.askModeratorBody") }
+		var askAllow: String { core.t("push.askAllow") }
+		var askLater: String { core.t("push.askLater") }
+		func playsTitle(_ a0: Any) -> String { core.t("push.playsTitle", [a0]) }
+		func playsBody(_ a0: Any, _ a1: Any) -> String { core.t("push.playsBody", [a0, a1]) }
+		func likesTitle(_ a0: Any) -> String { core.t("push.likesTitle", [a0]) }
+		func likesBody(_ a0: Any, _ a1: Any) -> String { core.t("push.likesBody", [a0, a1]) }
+		func playLikesBody(_ a0: Any, _ a1: Any) -> String { core.t("push.playLikesBody", [a0, a1]) }
+		func savesTitle(_ a0: Any) -> String { core.t("push.savesTitle", [a0]) }
+		func savesBody(_ a0: Any, _ a1: Any) -> String { core.t("push.savesBody", [a0, a1]) }
+		var followerTitle: String { core.t("push.followerTitle") }
+		func followerBody(_ a0: Any, _ a1: Any) -> String { core.t("push.followerBody", [a0, a1]) }
+		func storyTitle(_ a0: Any, _ a1: Any) -> String { core.t("push.storyTitle", [a0, a1]) }
+		func storyBody(_ a0: Any, _ a1: Any) -> String { core.t("push.storyBody", [a0, a1]) }
+		func reportTitle(_ a0: Any) -> String { core.t("push.reportTitle", [a0]) }
+		func reportBody(_ a0: Any, _ a1: Any) -> String { core.t("push.reportBody", [a0, a1]) }
+		var packTitle: String { core.t("push.packTitle") }
+		func packBody(_ a0: Any) -> String { core.t("push.packBody", [a0]) }
+		var testTitle: String { core.t("push.testTitle") }
+		var testBody: String { core.t("push.testBody") }
+	}
 }

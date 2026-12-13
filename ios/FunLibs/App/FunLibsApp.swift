@@ -2,6 +2,9 @@ import SwiftUI
 
 @main
 struct FunLibsApp: App {
+	/// APNs tokens and notification taps (`PushService.swift`).
+	@UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
+	@Environment(\.scenePhase) private var scenePhase
 	@State private var session = SessionStore()
 	@State private var age = AgeStore()
 	@State private var languages = LanguageSettings()
@@ -19,6 +22,7 @@ struct FunLibsApp: App {
 			RootView()
 				.dismissesKeyboardOnOutsideTap()
 				.parentalGateHost()
+				.pushAskHost()
 				.ageGuard()
 				.environment(session)
 				.environment(age)
@@ -32,12 +36,22 @@ struct FunLibsApp: App {
 				.task { await session.listen() }
 				.task { await PurchaseService.configure(store: purchases, session: session) }
 				.task { await Ads.start() }
+				.task { PushService.shared.attach(router) }
+				// Signed-in accounts outside Kids mode get notifications, in the app language.
+				.task(id: pushKey) { await PushService.shared.sync(userID: pushUserID, language: languages.language.rawValue) }
+				.onChange(of: scenePhase) { _, phase in
+					// Notifications may have been turned on or off in Settings meanwhile.
+					if phase == .active { Task { await PushService.shared.sync(userID: pushUserID, language: languages.language.rawValue) } }
+				}
 				.onOpenURL { DeepLinks.open($0, router: router) }
 				.onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { activity in
 					if let url = activity.webpageURL { DeepLinks.open(url, router: router) }
 				}
 		}
 	}
+
+	private var pushUserID: String? { session.isGuest || age.isKid ? nil : session.userID }
+	private var pushKey: String { "\(pushUserID ?? "")|\(languages.language.rawValue)" }
 }
 
 /// First launch asks for an age; then Kids mode goes straight to the stories, and everyone else

@@ -161,6 +161,7 @@ final class SessionStore {
 		if session?.user.isAnonymous == true {
 			if (try? await deleteAccount(strings: strings)) != nil { return }
 		}
+		await PushService.shared.signingOut()
 		try await supabase.auth.signOut()
 	}
 

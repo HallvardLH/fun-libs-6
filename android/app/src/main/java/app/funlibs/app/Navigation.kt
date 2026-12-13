@@ -32,6 +32,7 @@ import app.funlibs.views.moderation.TeamScreen
 import app.funlibs.views.play.PlayTab
 import app.funlibs.views.play.PlaysScreen
 import app.funlibs.views.play.SearchScreen
+import app.funlibs.views.profile.NotificationSettingsScreen
 import app.funlibs.views.profile.ProfileTab
 import app.funlibs.views.profile.StatsScreen
 import app.funlibs.views.profile.UserScreen
@@ -75,6 +76,8 @@ sealed interface Route {
     data object Plus : Route
     data object Avatar : Route
     data object Blocked : Route
+    /** Which push notifications to get. */
+    data object Notifications : Route
     /** Moderators and admins only: reports, and (admins) the team. */
     data object Moderation : Route
     data object ModerationLog : Route
@@ -206,6 +209,7 @@ fun RouteDestination(route: Route) {
         Route.Plus -> PlusScreen()
         Route.Avatar -> AvatarPickerScreen()
         Route.Blocked -> BlockedScreen()
+        Route.Notifications -> NotificationSettingsScreen()
         Route.Moderation -> ModerationScreen()
         Route.ModerationLog -> ModerationLogScreen()
         Route.Team -> TeamScreen()

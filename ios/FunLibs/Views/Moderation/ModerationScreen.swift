@@ -86,6 +86,8 @@ struct ModerationScreen: View {
 			await load(more: false)
 		}
 		.refreshable { await load(more: false) }
+		// Moderators are asked once whether they want a notification for each new report.
+		.onAppear { PushService.shared.offer(.moderator) }
 		.alert(
 			confirming?.title(str) ?? "",
 			isPresented: Binding(get: { confirming != nil }, set: { if !$0 { confirming = nil } }),
