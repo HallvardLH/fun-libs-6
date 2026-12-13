@@ -394,6 +394,9 @@ export const th: Strings = {
 		topLibs: 'เรื่องยอดนิยม',
 		noPublished: (name: string) => `${name} ยังไม่ได้เผยแพร่เรื่องเลย`,
 		report: (name: string) => `รายงาน ${name}`,
+		storiesTab: 'เรื่อง',
+		playsTab: 'การเล่น',
+		noPlays: (name: string) => `${name} ยังไม่ได้แชร์การเล่นเลย`,
 	},
 	stats: {
 		title: 'สถิติของคุณ',

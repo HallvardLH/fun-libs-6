@@ -392,6 +392,9 @@ export const de: Strings = {
 		topLibs: 'Top-Geschichten',
 		noPublished: (name: string) => `${name} hat noch keine Geschichten veröffentlicht.`,
 		report: (name: string) => `${name} melden`,
+		storiesTab: 'Geschichten',
+		playsTab: 'Runden',
+		noPlays: (name: string) => `${name} hat noch keine Runden geteilt.`,
 	},
 	stats: {
 		title: 'Deine Statistiken',

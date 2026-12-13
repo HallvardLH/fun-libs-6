@@ -390,6 +390,9 @@ export const nb: Strings = {
 		topLibs: 'Mest spilte',
 		noPublished: (name: string) => `${name} har ikke publisert noen historier ennå.`,
 		report: (name: string) => `Rapporter ${name}`,
+		storiesTab: 'Historier',
+		playsTab: 'Spill',
+		noPlays: (name: string) => `${name} har ikke delt noen spill ennå.`,
 	},
 	stats: {
 		title: 'Statistikken din',

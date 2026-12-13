@@ -391,6 +391,9 @@ export const ms: Strings = {
 		topLibs: 'Cerita teratas',
 		noPublished: (name: string) => `${name} belum menerbitkan sebarang cerita.`,
 		report: (name: string) => `Laporkan ${name}`,
+		storiesTab: 'Cerita',
+		playsTab: 'Permainan',
+		noPlays: (name: string) => `${name} belum berkongsi sebarang permainan.`,
 	},
 	stats: {
 		title: 'Statistik anda',

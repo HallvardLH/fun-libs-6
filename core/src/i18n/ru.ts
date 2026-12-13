@@ -405,6 +405,9 @@ export const ru: Strings = {
 		topLibs: 'Лучшие истории',
 		noPublished: (name: string) => `Пользователь ${name} пока не опубликовал ни одной истории.`,
 		report: (name: string) => `Пожаловаться на пользователя ${name}`,
+		storiesTab: 'Истории',
+		playsTab: 'Игры',
+		noPlays: (name: string) => `${name} пока не поделился(-ась) ни одной игрой.`,
 	},
 	stats: {
 		title: 'Твоя статистика',

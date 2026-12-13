@@ -34,6 +34,7 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.outlined.Forum
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.ShoppingBag
+import androidx.compose.material.icons.outlined.VerifiedUser
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -78,6 +79,7 @@ import app.funlibs.core.LocalStrings
 import app.funlibs.core.common
 import app.funlibs.core.filters
 import app.funlibs.core.languages
+import app.funlibs.core.moderation
 import app.funlibs.core.play
 import app.funlibs.core.store
 import app.funlibs.core.Language
@@ -157,6 +159,7 @@ fun PlayTab() {
     }
     LaunchedEffect(Unit) { loadLookups() }
     LaunchedEffect(FeedEvents.stories) { if (loader.loadedOnce) loader.reload() }
+    LaunchedEffect(FeedEvents.bans) { FeedEvents.bannedUser?.let { id -> loader.removeAll { it.author == id } } }
     LaunchedEffect(router.openPack) {
         val opened = router.openPack ?: return@LaunchedEffect
         router.openPack = null
@@ -187,9 +190,12 @@ fun PlayTab() {
                 title = {},
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Fun.colors.ground, scrolledContainerColor = Fun.colors.ground),
                 navigationIcon = {
-                    // Kids mode has no profile, so its settings open from here.
+                    // Kids mode has no profile, so its settings open from here. Moderators and admins get the
+                    // moderation screen here instead.
                     if (age.isKid) {
                         IconButton(onClick = { menuOpen = true }) { Icon(Icons.Outlined.Settings, contentDescription = str.common.openMenu, tint = Fun.colors.ink) }
+                    } else if (session.isModerator) {
+                        IconButton(onClick = { router.push(Route.Moderation) }) { Icon(Icons.Outlined.VerifiedUser, contentDescription = str.moderation.title, tint = Fun.colors.ink) }
                     }
                 },
                 actions = {

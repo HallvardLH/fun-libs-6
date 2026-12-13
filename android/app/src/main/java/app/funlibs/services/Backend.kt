@@ -601,12 +601,16 @@ object API {
 
     // MARK: Published plays
 
-    /** Published plays of stories in the given languages, or all plays of one story. */
-    suspend fun plays(sort: PlaySort, page: Int, libID: Int?, languages: List<Language>): List<PlayItem> {
+    /** Published plays of stories in the given languages, all plays of one story, or all plays of one person. */
+    suspend fun plays(sort: PlaySort, page: Int, libID: Int?, languages: List<Language>, userID: String? = null): List<PlayItem> {
         val r = page(page)
         return supabase.from("plays_feed").select {
             filter {
-                if (libID != null) eq("lib_id", libID) else isIn("language_code", languages.map { it.code })
+                when {
+                    libID != null -> eq("lib_id", libID)
+                    userID != null -> eq("user_id", userID)
+                    else -> isIn("language_code", languages.map { it.code })
+                }
             }
             order(if (sort == PlaySort.likes) "like_count" else "created_at", Order.DESCENDING)
             order("id", Order.DESCENDING)

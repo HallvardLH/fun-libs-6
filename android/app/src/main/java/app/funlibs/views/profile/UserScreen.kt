@@ -8,6 +8,23 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material.icons.outlined.SentimentSatisfied
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import app.funlibs.core.card
+import app.funlibs.core.play
+import app.funlibs.models.PlayItem
+import app.funlibs.services.PlaySort
+import app.funlibs.views.components.EmptyState
+import app.funlibs.views.play.BrowseNotice
+import app.funlibs.views.play.BrowseNoticeDialog
+import app.funlibs.views.play.FeedEvents
+import app.funlibs.views.play.FeedLoader
+import app.funlibs.views.play.PlayCard
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -35,9 +52,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import app.funlibs.app.LocalRouter
 import app.funlibs.app.MainTab
@@ -69,8 +83,9 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 
 /**
- * Someone's public profile, like the iOS `UserScreen`: their header, a follow button, their stats and their
- * stories, with report and block in the top bar menu. Your own id goes to the Profile tab.
+ * Someone's public profile, like the iOS `UserScreen`: their header, a follow button, their stats, and their
+ * stories or the plays they shared (the stories they played, with their words), with report and block in the
+ * top bar menu. Your own id goes to the Profile tab.
  */
 @Composable
 fun UserScreen(userID: String) {
@@ -91,6 +106,12 @@ fun UserScreen(userID: String) {
     var toast by remember { mutableStateOf<String?>(null) }
     var refreshing by remember { mutableStateOf(false) }
     val listState = rememberLazyListState()
+    var tab by rememberSaveable { mutableStateOf(UserListTab.stories) }
+    val plays = remember(userID) { FeedLoader<PlayItem> { it.id } }
+    // Plays the user has liked, and likes since the list loaded, added to its counts.
+    var myLikes by remember { mutableStateOf(setOf<Int>()) }
+    val deltas = remember { mutableStateMapOf<Int, Int>() }
+    var notice by remember { mutableStateOf<BrowseNotice?>(null) }
 
     val official = userID == Config.funLibsAccountID
     val name = profile?.username ?: "…"
@@ -117,10 +138,49 @@ fun UserScreen(userID: String) {
         }
         load()
     }
-    LaunchedEffect(listState) {
+    LaunchedEffect(listState, tab) {
         snapshotFlow { listState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0 }.collect { last ->
-            if (last >= listState.layoutInfo.totalItemsCount - 2) libs.loadMore()
+            if (last >= listState.layoutInfo.totalItemsCount - 2) {
+                if (tab == UserListTab.plays) plays.loadMore() else libs.loadMore()
+            }
         }
+    }
+
+    suspend fun loadLikes() {
+        val me = session.userID
+        if (session.isGuest || me == null) {
+            myLikes = emptySet()
+            return
+        }
+        runCatching { API.myPlayLikes(me) }.getOrNull()?.let { myLikes = it.toSet() }
+    }
+
+    fun toggleLike(play: PlayItem) {
+        val me = session.userID
+        if (session.isGuest || me == null) {
+            notice = BrowseNotice(str.card.likePlaysGuest)
+            return
+        }
+        val next = play.id !in myLikes
+        // Shown straight away, and put back if saving fails.
+        myLikes = if (next) myLikes + play.id else myLikes - play.id
+        deltas[play.id] = (deltas[play.id] ?: 0) + if (next) 1 else -1
+        scope.launch {
+            try {
+                API.setPlayLiked(play.id, me, next)
+            } catch (e: Exception) {
+                myLikes = if (next) myLikes - play.id else myLikes + play.id
+                deltas[play.id] = (deltas[play.id] ?: 0) - if (next) 1 else -1
+                notice = BrowseNotice(str.common.error, e.message)
+            }
+        }
+    }
+
+    LaunchedEffect(FeedEvents.bans) { FeedEvents.bannedUser?.let { id -> plays.removeAll { it.userID == id } } }
+    LaunchedEffect(tab) {
+        if (tab != UserListTab.plays) return@LaunchedEffect
+        loadLikes()
+        plays.load(userID) { page -> API.plays(PlaySort.newest, page, null, emptyList(), userID) }
     }
 
     fun toggleFollow() {
@@ -160,7 +220,17 @@ fun UserScreen(userID: String) {
         },
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding)) {
-            PullToRefreshBox(refreshing, onRefresh = { scope.launch { refreshing = true; load(); refreshing = false } }, modifier = Modifier.fillMaxSize()) {
+            PullToRefreshBox(refreshing, onRefresh = {
+                scope.launch {
+                    refreshing = true
+                    load()
+                    if (tab == UserListTab.plays) {
+                        loadLikes()
+                        plays.reload()
+                    }
+                    refreshing = false
+                }
+            }, modifier = Modifier.fillMaxSize()) {
                 LazyColumn(state = listState, modifier = Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally, contentPadding = PaddingValues(bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                     item(key = "header") {
                         Column(Modifier.feedWidth().padding(top = 8.dp, bottom = 2.dp), verticalArrangement = Arrangement.spacedBy(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -182,11 +252,38 @@ fun UserScreen(userID: String) {
                                     else ProminentButton(str.common.follow, onClick = ::toggleFollow, busy = followBusy, icon = icon)
                                 }
                                 StatBlock(stats)
-                                Text(str.profile.topLibs, style = FunType.title3, fontWeight = FontWeight.Bold, color = Fun.colors.ink, modifier = Modifier.fillMaxWidth().semantics { heading() })
+                                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+                                    SegmentedButton(selected = tab == UserListTab.stories, onClick = { tab = UserListTab.stories }, shape = SegmentedButtonDefaults.itemShape(0, 2)) { Text(str.profile.storiesTab) }
+                                    SegmentedButton(selected = tab == UserListTab.plays, onClick = { tab = UserListTab.plays }, shape = SegmentedButtonDefaults.itemShape(1, 2)) { Text(str.profile.playsTab) }
+                                }
                             }
                         }
                     }
-                    if (libs.libs.isEmpty()) {
+                    if (tab == UserListTab.plays) {
+                        // The plays they shared, newest first, each the whole story with their words.
+                        items(plays.items.toList(), key = { "play-${it.id}" }) { play ->
+                            Box(Modifier.feedWidth().padding(horizontal = 20.dp)) {
+                                PlayCard(
+                                    play = play,
+                                    liked = play.id in myLikes,
+                                    likeCount = maxOf(0, play.likeCount + (deltas[play.id] ?: 0)),
+                                    onLike = { toggleLike(play) },
+                                    onRemoved = { plays.remove(play.id) },
+                                )
+                            }
+                        }
+                        if (plays.items.isEmpty()) {
+                            item(key = "plays-state") {
+                                val loadError = plays.error
+                                when {
+                                    plays.isLoading || !plays.loadedOnce -> CircularProgressIndicator(color = Fun.colors.ink2, modifier = Modifier.padding(top = 24.dp))
+                                    loadError != null -> EmptyState(str.common.somethingWentWrong, Icons.Filled.Warning, str.play.couldntLoad(loadError))
+                                    else -> ProfileEmptyState(Icons.Outlined.SentimentSatisfied, str.profile.noPlays(name))
+                                }
+                            }
+                        }
+                        if (plays.isLoadingMore) item(key = "plays-more") { CircularProgressIndicator(color = Fun.colors.ink2, modifier = Modifier.padding(vertical = 8.dp)) }
+                    } else if (libs.libs.isEmpty()) {
                         item(key = "empty") {
                             if (!libs.loaded) CircularProgressIndicator(color = Fun.colors.ink2, modifier = Modifier.padding(top = 24.dp))
                             else ProfileEmptyState(Icons.AutoMirrored.Outlined.MenuBook, str.profile.noPublished(name))
@@ -225,5 +322,9 @@ fun UserScreen(userID: String) {
         )
     }
     if (reporting) ReportSheet(ReportTarget.User(userID, profile?.username), onClose = { reporting = false }) { toast = str.report.thanks }
+    BrowseNoticeDialog(notice) { notice = null }
     FunAlert(error) { error = null }
 }
+
+/** Which list a profile shows under its header. */
+private enum class UserListTab { stories, plays }

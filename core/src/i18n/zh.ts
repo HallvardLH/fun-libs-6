@@ -393,6 +393,9 @@ export const zh: Strings = {
 		topLibs: '热门故事',
 		noPublished: (name: string) => `${name}还没有发布任何故事。`,
 		report: (name: string) => `举报${name}`,
+		storiesTab: '故事',
+		playsTab: '游戏',
+		noPlays: (name: string) => `${name} 还没有分享过游戏。`,
 	},
 	stats: {
 		title: '我的数据',

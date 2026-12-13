@@ -393,6 +393,9 @@ export const hi: Strings = {
 		topLibs: 'टॉप कहानियाँ',
 		noPublished: (name: string) => `${name} ने अभी तक कोई कहानी पब्लिश नहीं की है।`,
 		report: (name: string) => `${name} को रिपोर्ट करें`,
+		storiesTab: 'कहानियाँ',
+		playsTab: 'खेल',
+		noPlays: (name: string) => `${name} ने अभी तक कोई खेल शेयर नहीं किया है।`,
 	},
 	stats: {
 		title: 'आपके आँकड़े',

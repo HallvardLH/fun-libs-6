@@ -146,10 +146,10 @@ enum PurchaseService {
 		let purchases: [String]?
 	}
 
-	/// Packs bought before RevenueCat, recorded on the old `users` table.
+	/// Packs bought before RevenueCat, kept in `legacy_purchases` by lowercased email. Only the signed-in user's own row is readable.
 	private static func legacyPurchases(email: String?) async -> [String] {
 		guard let email else { return [] }
-		let rows: [LegacyRow]? = try? await supabase.from("users").select("purchases").eq("email", value: email).limit(1).execute().value
+		let rows: [LegacyRow]? = try? await supabase.from("legacy_purchases").select("purchases").eq("email", value: email.lowercased()).limit(1).execute().value
 		return rows?.first?.purchases ?? []
 	}
 

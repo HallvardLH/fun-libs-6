@@ -82,6 +82,9 @@ struct PlaysScreen: View {
 			}
 		}
 		.task(id: session.userID) { await loadLikes() }
+		.onChange(of: FeedEvents.shared.bans) {
+			if let id = FeedEvents.shared.bannedUser { loader.removeAll { $0.userID == id } }
+		}
 		.onChange(of: FeedEvents.shared.plays) {
 			Task { await loader.reload() }
 		}
@@ -150,6 +153,8 @@ struct PlayCard: View {
 	@State private var report: ReportTarget?
 	@State private var confirmingBlock = false
 	@State private var confirmingDelete = false
+	/// Hiding the play or banning the player, waiting for the moderator to confirm.
+	@State private var moderating: ModerationAction?
 	@State private var notice: BrowseNotice?
 
 	private var name: String { play.playerUsername ?? str.card.someone }
@@ -246,6 +251,16 @@ struct PlayCard: View {
 		} message: {
 			Text(str.playMenu.blockMessage(player))
 		}
+		.alert(
+			moderating?.question(str, name: player) ?? "",
+			isPresented: Binding(get: { moderating != nil }, set: { if !$0 { moderating = nil } }),
+			presenting: moderating
+		) { action in
+			Button(action.confirmLabel(str), role: .destructive) { Task { await moderate(action) } }
+			Button(str.common.cancel, role: .cancel) {}
+		} message: { action in
+			Text(action.message(str))
+		}
 		.alert(str.playMenu.deleteQuestion, isPresented: $confirmingDelete) {
 			Button(str.common.delete, role: .destructive) { Task { await delete() } }
 			Button(str.common.cancel, role: .cancel) {}
@@ -255,7 +270,8 @@ struct PlayCard: View {
 		.browseNotice($notice)
 	}
 
-	/// Play the story yourself; delete your own play, or report and block the player.
+	/// Play the story yourself; delete your own play, or report and block the player. Moderators hide the play
+	/// or ban the player instead of reporting.
 	private var menu: some View {
 		Menu {
 			Section(str.playMenu.playedBy(player)) {
@@ -269,10 +285,19 @@ struct PlayCard: View {
 						Label(str.playMenu.deletePlay, systemImage: "trash")
 					}
 				} else {
-					Button(role: .destructive) {
-						if session.isGuest { needAccount() } else { report = .play(play) }
-					} label: {
-						Label(str.playMenu.reportPlay, systemImage: "flag")
+					if session.isModerator {
+						Button(role: .destructive) { moderating = .hidePlay } label: {
+							Label(str.moderation.hidePlay, systemImage: "eye.slash")
+						}
+						Button(role: .destructive) { moderating = .ban } label: {
+							Label(str.moderation.ban, systemImage: "person.slash")
+						}
+					} else {
+						Button(role: .destructive) {
+							if session.isGuest { needAccount() } else { report = .play(play) }
+						} label: {
+							Label(str.playMenu.reportPlay, systemImage: "flag")
+						}
 					}
 					Button(role: .destructive) {
 						if session.isGuest { needAccount() } else { confirmingBlock = true }
@@ -328,6 +353,22 @@ struct PlayCard: View {
 			FeedEvents.shared.playsChanged()
 			FeedEvents.shared.storiesChanged()
 			notice = BrowseNotice(str.common.blocked(player), str.playMenu.blockedSub)
+		} catch {
+			notice = BrowseNotice(str.common.error, error.localizedDescription)
+		}
+	}
+
+	/// Hides the play from everyone but the player, or bans the player. Both are in the moderation log.
+	private func moderate(_ action: ModerationAction) async {
+		do {
+			// The card goes where it is; the lists don't load again, so nobody loses their place.
+			if action == .ban {
+				try await API.setBanned(play.userID, banned: true, reportID: nil)
+				FeedEvents.shared.userBanned(play.userID)
+			} else {
+				try await API.setPlayHidden(play.id, hidden: true, reportID: nil)
+			}
+			onRemoved()
 		} catch {
 			notice = BrowseNotice(str.common.error, error.localizedDescription)
 		}

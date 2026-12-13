@@ -392,6 +392,9 @@ export const nl: Strings = {
 		topLibs: 'Topverhalen',
 		noPublished: (name: string) => `${name} heeft nog geen verhalen gepubliceerd.`,
 		report: (name: string) => `${name} rapporteren`,
+		storiesTab: 'Verhalen',
+		playsTab: 'Spellen',
+		noPlays: (name: string) => `${name} heeft nog geen spellen gedeeld.`,
 	},
 	stats: {
 		title: 'Jouw statistieken',

@@ -405,6 +405,9 @@ export const uk: Strings = {
 		topLibs: 'Найкращі історії',
 		noPublished: (name: string) => `Користувач ${name} ще не опублікував жодної історії.`,
 		report: (name: string) => `Поскаржитися на користувача ${name}`,
+		storiesTab: 'Історії',
+		playsTab: 'Ігри',
+		noPlays: (name: string) => `${name} ще не поділився(-лася) жодною грою.`,
 	},
 	stats: {
 		title: 'Твоя статистика',

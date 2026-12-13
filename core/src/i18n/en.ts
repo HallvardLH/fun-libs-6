@@ -393,6 +393,9 @@ export const en = {
 		topLibs: 'Top libs',
 		noPublished: (name: string) => `${name} hasn’t published any stories yet.`,
 		report: (name: string) => `Report ${name}`,
+		storiesTab: 'Stories',
+		playsTab: 'Plays',
+		noPlays: (name: string) => `${name} hasn’t shared any plays yet.`,
 	},
 	stats: {
 		title: 'Your stats',

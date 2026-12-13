@@ -87,7 +87,7 @@ import kotlinx.coroutines.launch
  * who reported what, the story, play or user it's about, and the actions: hide or bring back the story or
  * play, ban or unban the person, mark resolved. The top bar opens the Log, where any of it can be undone,
  * and for admins the Team screen.
- * Opened from the profile settings, which only show it to moderators and admins. Like the iOS `ModerationScreen`.
+ * Opened from the shield at the top left of Play, shown only to moderators and admins. Like the iOS `ModerationScreen`.
  */
 @Composable
 fun ModerationScreen() {
@@ -242,25 +242,32 @@ fun ModerationScreen() {
 
 enum class ModerationAction { hideLib, restoreLib, hidePlay, restorePlay, ban, unban, resolve, reopen }
 
-/** The question asked before hiding a story or play, or banning someone. */
+/**
+ * The question asked before hiding a story or play, or banning someone. Also used by the story and play menus.
+ * `name` is the person a ban applies to.
+ */
+fun ModerationAction.question(str: Strings, name: String): String = when (this) {
+    ModerationAction.hidePlay -> str.moderation.hidePlay
+    ModerationAction.ban -> str.moderation.banQuestion(name)
+    else -> str.moderation.hideStory
+}
+
+fun ModerationAction.message(str: Strings): String = when (this) {
+    ModerationAction.hidePlay -> str.moderation.hidePlayBody
+    ModerationAction.ban -> str.moderation.banBody
+    else -> str.moderation.hideStoryBody
+}
+
+fun ModerationAction.confirmLabel(str: Strings): String = when (this) {
+    ModerationAction.hidePlay -> str.moderation.hidePlay
+    ModerationAction.ban -> str.moderation.ban
+    else -> str.moderation.hideStory
+}
+
 private data class ModerationConfirmation(val action: ModerationAction, val report: ModerationReport) {
-    fun title(str: Strings): String = when (action) {
-        ModerationAction.hidePlay -> str.moderation.hidePlay
-        ModerationAction.ban -> str.moderation.banQuestion(report.subjectUsername ?: str.common.unknown)
-        else -> str.moderation.hideStory
-    }
-
-    fun message(str: Strings): String = when (action) {
-        ModerationAction.hidePlay -> str.moderation.hidePlayBody
-        ModerationAction.ban -> str.moderation.banBody
-        else -> str.moderation.hideStoryBody
-    }
-
-    fun button(str: Strings): String = when (action) {
-        ModerationAction.hidePlay -> str.moderation.hidePlay
-        ModerationAction.ban -> str.moderation.ban
-        else -> str.moderation.hideStory
-    }
+    fun title(str: Strings): String = action.question(str, report.subjectUsername ?: str.common.unknown)
+    fun message(str: Strings): String = action.message(str)
+    fun button(str: Strings): String = action.confirmLabel(str)
 }
 
 /** One report: the reason and what the reporter wrote, who reported it, what it's about, and the actions. */

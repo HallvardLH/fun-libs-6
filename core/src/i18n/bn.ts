@@ -394,6 +394,9 @@ export const bn: Strings = {
 		topLibs: 'সেরা গল্প',
 		noPublished: (name: string) => `${name} এখনও কোনো গল্প প্রকাশ করেনি।`,
 		report: (name: string) => `${name}-কে রিপোর্ট করো`,
+		storiesTab: 'গল্প',
+		playsTab: 'খেলা',
+		noPlays: (name: string) => `${name} এখনো কোনো খেলা শেয়ার করেনি।`,
 	},
 	stats: {
 		title: 'তোমার পরিসংখ্যান',

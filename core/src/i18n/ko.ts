@@ -397,6 +397,9 @@ export const ko: Strings = {
 		topLibs: '인기 이야기',
 		noPublished: (name: string) => `${name}님은 아직 공개한 이야기가 없어요.`,
 		report: (name: string) => `${name}님 신고`,
+		storiesTab: '이야기',
+		playsTab: '플레이',
+		noPlays: (name: string) => `${name}님은 아직 공유한 플레이가 없어요.`,
 	},
 	stats: {
 		title: '내 통계',

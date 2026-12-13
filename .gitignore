@@ -24,3 +24,6 @@ android/captures/
 *.aab
 *.jks
 *.keystore
+
+# Other Claude sessions' worktrees
+.claude/worktrees/

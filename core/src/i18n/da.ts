@@ -394,6 +394,9 @@ export const da: Strings = {
 		topLibs: 'Tophistorier',
 		noPublished: (name: string) => `${name} har ikke udgivet nogen historier endnu.`,
 		report: (name: string) => `Anmeld ${name}`,
+		storiesTab: 'Historier',
+		playsTab: 'Spil',
+		noPlays: (name: string) => `${name} har ikke delt nogen spil endnu.`,
 	},
 	stats: {
 		title: 'Din statistik',

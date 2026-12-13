@@ -486,6 +486,9 @@ extension Strings {
 		var topLibs: String { core.t("profile.topLibs") }
 		func noPublished(_ a0: Any) -> String { core.t("profile.noPublished", [a0]) }
 		func report(_ a0: Any) -> String { core.t("profile.report", [a0]) }
+		var storiesTab: String { core.t("profile.storiesTab") }
+		var playsTab: String { core.t("profile.playsTab") }
+		func noPlays(_ a0: Any) -> String { core.t("profile.noPlays", [a0]) }
 	}
 	var stats: StatsGroup { StatsGroup(core: core) }
 	struct StatsGroup {

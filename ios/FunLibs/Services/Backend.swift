@@ -536,10 +536,16 @@ enum API {
 
 	// MARK: Published plays
 
-	/// Published plays of stories in the given languages, or all plays of one story.
-	static func plays(sort: PlaySort, page p: Int, libID: Int?, languages: [Language]) async throws -> [PlayItem] {
+	/// Published plays of stories in the given languages, all plays of one story, or all plays of one person.
+	static func plays(sort: PlaySort, page p: Int, libID: Int?, userID: String? = nil, languages: [Language]) async throws -> [PlayItem] {
 		var q = supabase.from("plays_feed").select("*")
-		if let libID { q = q.eq("lib_id", value: libID) } else { q = q.in("language_code", values: languages.map(\.rawValue)) }
+		if let libID {
+			q = q.eq("lib_id", value: libID)
+		} else if let userID {
+			q = q.eq("user_id", value: userID)
+		} else {
+			q = q.in("language_code", values: languages.map(\.rawValue))
+		}
 		let r = page(p)
 		return try await q.order(sort == .likes ? "like_count" : "created_at", ascending: false)
 			.order("id", ascending: false).range(from: r.from, to: r.to).execute().value

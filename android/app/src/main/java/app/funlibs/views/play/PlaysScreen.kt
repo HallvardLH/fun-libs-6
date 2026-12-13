@@ -1,5 +1,12 @@
 package app.funlibs.views.play
 
+import androidx.compose.material.icons.outlined.PersonOff
+import androidx.compose.material.icons.outlined.VisibilityOff
+import app.funlibs.core.moderation
+import app.funlibs.views.moderation.ModerationAction
+import app.funlibs.views.moderation.confirmLabel
+import app.funlibs.views.moderation.message
+import app.funlibs.views.moderation.question
 import app.funlibs.views.components.HighlightedText
 import app.funlibs.views.components.highlighted
 import androidx.compose.animation.animateContentSize
@@ -154,6 +161,7 @@ fun PlaysScreen(libID: Int?, title: String?) {
     }
     LaunchedEffect(session.userID) { loadLikes() }
     LaunchedEffect(FeedEvents.plays) { if (loader.loadedOnce) loader.reload() }
+    LaunchedEffect(FeedEvents.bans) { FeedEvents.bannedUser?.let { id -> loader.removeAll { it.userID == id } } }
     LoadMoreOnScroll(listState, loader)
 
     FunScreen(str.menu.plays, large = true) { padding ->
@@ -229,6 +237,8 @@ fun PlayCard(play: PlayItem, liked: Boolean, likeCount: Int, onLike: () -> Unit,
     var report by remember { mutableStateOf<ReportTarget?>(null) }
     var confirmingBlock by remember { mutableStateOf(false) }
     var confirmingDelete by remember { mutableStateOf(false) }
+    // Hiding the play or banning the player, waiting for the moderator to confirm.
+    var moderating by remember { mutableStateOf<ModerationAction?>(null) }
     var notice by remember { mutableStateOf<BrowseNotice?>(null) }
     val name = play.playerUsername ?: str.card.someone
     val player = play.playerUsername ?: str.playMenu.thisPlayer
@@ -285,9 +295,21 @@ fun PlayCard(play: PlayItem, liked: Boolean, likeCount: Int, onLike: () -> Unit,
                             confirmingDelete = true
                         }
                     } else {
-                        MenuRow(str.playMenu.reportPlay, Icons.Filled.Flag, destructive = true) {
-                            menuOpen = false
-                            if (session.isGuest) needAccount() else report = ReportTarget.Play(play)
+                        // Moderators hide the play or ban the player instead of reporting.
+                        if (session.isModerator) {
+                            MenuRow(str.moderation.hidePlay, Icons.Outlined.VisibilityOff, destructive = true) {
+                                menuOpen = false
+                                moderating = ModerationAction.hidePlay
+                            }
+                            MenuRow(str.moderation.ban, Icons.Outlined.PersonOff, destructive = true) {
+                                menuOpen = false
+                                moderating = ModerationAction.ban
+                            }
+                        } else {
+                            MenuRow(str.playMenu.reportPlay, Icons.Filled.Flag, destructive = true) {
+                                menuOpen = false
+                                if (session.isGuest) needAccount() else report = ReportTarget.Play(play)
+                            }
                         }
                         MenuRow(str.common.blockName(player), Icons.Filled.Block, destructive = true) {
                             menuOpen = false
@@ -349,6 +371,33 @@ fun PlayCard(play: PlayItem, liked: Boolean, likeCount: Int, onLike: () -> Unit,
     }
 
     report?.let { ReportSheet(it, onClose = { report = null }) }
+    moderating?.let { action ->
+        ConfirmDialog(
+            title = action.question(str, player),
+            message = action.message(str),
+            confirm = action.confirmLabel(str),
+            cancel = str.common.cancel,
+            destructive = true,
+            onConfirm = {
+                scope.launch {
+                    try {
+                        // Hides the play from everyone but the player, or bans the player. Both are in the moderation log.
+                        // The card goes where it is; the lists don't load again, so nobody loses their place.
+                        if (action == ModerationAction.ban) {
+                            API.setBanned(play.userID, true, null)
+                            FeedEvents.userBanned(play.userID)
+                        } else {
+                            API.setPlayHidden(play.id, true, null)
+                        }
+                        onRemoved()
+                    } catch (e: Exception) {
+                        notice = BrowseNotice(str.common.error, e.message)
+                    }
+                }
+            },
+            onDismiss = { moderating = null },
+        )
+    }
     if (confirmingBlock) {
         ConfirmDialog(
             title = str.common.blockQuestion(player),

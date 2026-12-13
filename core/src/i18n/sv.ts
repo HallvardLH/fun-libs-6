@@ -392,6 +392,9 @@ export const sv: Strings = {
 		topLibs: 'Toppberättelser',
 		noPublished: (name: string) => `${name} har inte publicerat några berättelser än.`,
 		report: (name: string) => `Rapportera ${name}`,
+		storiesTab: 'Berättelser',
+		playsTab: 'Spel',
+		noPlays: (name: string) => `${name} har inte delat några spel än.`,
 	},
 	stats: {
 		title: 'Din statistik',

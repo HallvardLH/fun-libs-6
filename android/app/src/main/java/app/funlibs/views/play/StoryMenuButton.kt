@@ -1,5 +1,12 @@
 package app.funlibs.views.play
 
+import androidx.compose.material.icons.outlined.PersonOff
+import androidx.compose.material.icons.outlined.VisibilityOff
+import app.funlibs.core.moderation
+import app.funlibs.views.moderation.ModerationAction
+import app.funlibs.views.moderation.confirmLabel
+import app.funlibs.views.moderation.message
+import app.funlibs.views.moderation.question
 import android.content.Context
 import android.content.Intent
 import androidx.compose.foundation.background
@@ -115,6 +122,8 @@ fun StoryMenuButton(lib: Lib, tint: Color = Fun.colors.ink2, onDeleted: (() -> U
     var following by remember { mutableStateOf<Boolean?>(null) }
     var report by remember { mutableStateOf<ReportTarget?>(null) }
     var confirmingBlock by remember { mutableStateOf(false) }
+    // Hiding the story or banning the author, waiting for the moderator to confirm.
+    var moderating by remember { mutableStateOf<ModerationAction?>(null) }
     var confirmingDelete by remember { mutableStateOf(false) }
     var notice by remember { mutableStateOf<BrowseNotice?>(null) }
 
@@ -191,9 +200,21 @@ fun StoryMenuButton(lib: Lib, tint: Color = Fun.colors.ink2, onDeleted: (() -> U
                 }
             } else if (!official) {
                 HorizontalDivider(color = Fun.colors.line)
-                MenuRow(str.storyMenu.reportStory, Icons.Filled.Flag, destructive = true) {
-                    open = false
-                    if (session.isGuest) needAccount() else report = ReportTarget.Story(lib)
+                // Moderators hide the story or ban the author instead of reporting.
+                if (session.isModerator) {
+                    MenuRow(str.moderation.hideStory, Icons.Outlined.VisibilityOff, destructive = true) {
+                        open = false
+                        moderating = ModerationAction.hideLib
+                    }
+                    MenuRow(str.moderation.ban, Icons.Outlined.PersonOff, destructive = true) {
+                        open = false
+                        moderating = ModerationAction.ban
+                    }
+                } else {
+                    MenuRow(str.storyMenu.reportStory, Icons.Filled.Flag, destructive = true) {
+                        open = false
+                        if (session.isGuest) needAccount() else report = ReportTarget.Story(lib)
+                    }
                 }
                 MenuRow(str.common.blockName(author), Icons.Filled.Block, destructive = true) {
                     open = false
@@ -204,6 +225,33 @@ fun StoryMenuButton(lib: Lib, tint: Color = Fun.colors.ink2, onDeleted: (() -> U
     }
 
     report?.let { target -> ReportSheet(target, onClose = { report = null }) }
+    moderating?.let { action ->
+        ConfirmDialog(
+            title = action.question(str, author),
+            message = action.message(str),
+            confirm = action.confirmLabel(str),
+            cancel = str.common.cancel,
+            destructive = true,
+            onConfirm = {
+                scope.launch {
+                    try {
+                        // Hides the story from everyone but its author, or bans the author. Both are in the moderation log.
+                        // The card goes where it is; the lists don't load again, so nobody loses their place.
+                        if (action == ModerationAction.ban) {
+                            API.setBanned(lib.author, true, null)
+                            FeedEvents.userBanned(lib.author)
+                        } else {
+                            API.setLibHidden(lib.id, true, null)
+                        }
+                        onDeleted?.invoke()
+                    } catch (e: Exception) {
+                        notice = BrowseNotice(str.common.error, e.message)
+                    }
+                }
+            },
+            onDismiss = { moderating = null },
+        )
+    }
     if (confirmingBlock) {
         ConfirmDialog(
             title = str.common.blockQuestion(author),

@@ -392,6 +392,9 @@ export const es: Strings = {
 		topLibs: 'Las mejores historias',
 		noPublished: (name: string) => `${name} todavía no ha publicado ninguna historia.`,
 		report: (name: string) => `Reportar a ${name}`,
+		storiesTab: 'Historias',
+		playsTab: 'Jugadas',
+		noPlays: (name: string) => `${name} aún no ha compartido ninguna jugada.`,
 	},
 	stats: {
 		title: 'Tus estadísticas',

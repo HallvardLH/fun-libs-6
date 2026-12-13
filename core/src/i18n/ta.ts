@@ -405,6 +405,9 @@ export const ta: Strings = {
 		topLibs: 'சிறந்த கதைகள்',
 		noPublished: (name: string) => `${name} இதுவரை எந்தக் கதையையும் வெளியிடவில்லை.`,
 		report: (name: string) => `புகாரளி: ${name}`,
+		storiesTab: 'கதைகள்',
+		playsTab: 'விளையாட்டுகள்',
+		noPlays: (name: string) => `${name} இன்னும் எந்த விளையாட்டையும் பகிரவில்லை.`,
 	},
 	stats: {
 		title: 'உங்கள் புள்ளிவிவரங்கள்',

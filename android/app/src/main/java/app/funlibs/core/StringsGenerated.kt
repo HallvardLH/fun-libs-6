@@ -474,6 +474,9 @@ class ProfileGroup(private val s: Strings) {
     val topLibs: String get() = s.t("profile.topLibs")
     fun noPublished(a0: Any?): String = s.t("profile.noPublished", listOf(a0))
     fun report(a0: Any?): String = s.t("profile.report", listOf(a0))
+    val storiesTab: String get() = s.t("profile.storiesTab")
+    val playsTab: String get() = s.t("profile.playsTab")
+    fun noPlays(a0: Any?): String = s.t("profile.noPlays", listOf(a0))
 }
 
 val Strings.stats: StatsGroup get() = StatsGroup(this)

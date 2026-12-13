@@ -395,6 +395,9 @@ export const ja: Strings = {
 		topLibs: '人気のストーリー',
 		noPublished: (name: string) => `${name}さんはまだストーリーを公開していません。`,
 		report: (name: string) => `${name}さんを通報`,
+		storiesTab: 'ストーリー',
+		playsTab: 'プレイ',
+		noPlays: (name: string) => `${name} さんはまだプレイを共有していません。`,
 	},
 	stats: {
 		title: 'あなたのデータ',

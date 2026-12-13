@@ -1,8 +1,9 @@
 import Foundation
 import SwiftUI
 
-/// Someone's public profile, like the Expo app's `user/[id].tsx`: their header, a follow button, their stats
-/// and their stories, with report and block in the toolbar menu. Your own id goes to the Profile tab.
+/// Someone's public profile, like the Expo app's `user/[id].tsx`: their header, a follow button, their stats,
+/// and their stories or the plays they shared (the stories they played, with their words), with report and block
+/// in the toolbar menu. Your own id goes to the Profile tab.
 struct UserScreen: View {
 	let userID: String
 	@Environment(SessionStore.self) private var session
@@ -18,6 +19,12 @@ struct UserScreen: View {
 	@State private var reporting = false
 	@State private var errorMessage: String?
 	@State private var toast: String?
+	@State private var tab: UserListTab = .stories
+	@State private var plays = FeedLoader<PlayItem>()
+	/// Plays the user has liked, and likes since the list loaded, added to its counts.
+	@State private var myLikes: Set<Int> = []
+	@State private var deltas: [Int: Int] = [:]
+	@State private var notice: BrowseNotice?
 
 	init(userID: String) {
 		self.userID = userID
@@ -35,7 +42,9 @@ struct UserScreen: View {
 		ScrollView {
 			LazyVStack(spacing: 14) {
 				header
-				if libs.libs.isEmpty {
+				if tab == .plays {
+					playList
+				} else if libs.libs.isEmpty {
 					if !libs.loaded {
 						ProgressView().padding(.top, 24)
 					} else {
@@ -88,7 +97,13 @@ struct UserScreen: View {
 				}
 			}
 		}
-		.refreshable { await load() }
+		.refreshable {
+			await load()
+			if tab == .plays {
+				await loadLikes()
+				await plays.reload()
+			}
+		}
 		.task {
 			if isSelf {
 				router.pop()
@@ -97,6 +112,18 @@ struct UserScreen: View {
 			}
 			await load()
 		}
+		.task(id: tab) {
+			guard tab == .plays else { return }
+			let id = userID
+			await loadLikes()
+			await plays.load(key: id) { page in
+				try await API.plays(sort: .newest, page: page, libID: nil, userID: id, languages: [])
+			}
+		}
+		.onChange(of: FeedEvents.shared.bans) {
+			if let id = FeedEvents.shared.bannedUser { plays.removeAll { $0.userID == id } }
+		}
+		.browseNotice($notice)
 		.alert(str.common.blockQuestion(name), isPresented: $confirmBlock) {
 			Button(str.common.block, role: .destructive) {
 				Task { await block() }
@@ -137,16 +164,49 @@ struct UserScreen: View {
 					followButton
 				}
 				StatBlock(stats: stats)
-				Text(str.profile.topLibs)
-					.font(.title3.weight(.bold))
-					.foregroundStyle(Color.ink)
-					.frame(maxWidth: .infinity, alignment: .leading)
-					.accessibilityAddTraits(.isHeader)
+				Picker(str.profile.storiesTab, selection: $tab) {
+					Text(str.profile.storiesTab).tag(UserListTab.stories)
+					Text(str.profile.playsTab).tag(UserListTab.plays)
+				}
+				.pickerStyle(.segmented)
+				.labelsHidden()
 			}
 			.padding(.horizontal, 20)
 		}
 		.padding(.top, 8)
 		.padding(.bottom, 2)
+	}
+
+	/// The plays they shared, newest first, each the whole story with their words.
+	@ViewBuilder
+	private var playList: some View {
+		ForEach(plays.items) { play in
+			PlayCard(
+				play: play,
+				liked: myLikes.contains(play.id),
+				likeCount: max(0, play.likeCount + (deltas[play.id] ?? 0)),
+				onLike: { toggleLike(play) },
+				onRemoved: { plays.remove(play.id) }
+			)
+			.padding(.horizontal, 20)
+			.onAppear { plays.loadMoreIfLast(play) }
+		}
+		if plays.items.isEmpty {
+			if plays.isLoading || !plays.loadedOnce {
+				ProgressView().padding(.top, 24)
+			} else if let error = plays.error {
+				ContentUnavailableView {
+					Label(str.common.somethingWentWrong, systemImage: "exclamationmark.triangle")
+				} description: {
+					Text(str.play.couldntLoad(error))
+				}
+			} else {
+				ProfileEmptyState(systemImage: "face.smiling", text: str.profile.noPlays(name))
+			}
+		}
+		if plays.isLoadingMore {
+			ProgressView().padding(.vertical, 8)
+		}
 	}
 
 	@ViewBuilder
@@ -197,6 +257,34 @@ struct UserScreen: View {
 		await pageLoad
 	}
 
+	private func loadLikes() async {
+		guard !session.isGuest, let me = session.userID else {
+			myLikes = []
+			return
+		}
+		if let ids = try? await API.myPlayLikes(me) { myLikes = Set(ids) }
+	}
+
+	private func toggleLike(_ play: PlayItem) {
+		guard !session.isGuest, let me = session.userID else {
+			notice = BrowseNotice(str.card.likePlaysGuest)
+			return
+		}
+		let next = !myLikes.contains(play.id)
+		// Shown straight away, and put back if saving fails.
+		if next { myLikes.insert(play.id) } else { myLikes.remove(play.id) }
+		deltas[play.id, default: 0] += next ? 1 : -1
+		Task {
+			do {
+				try await API.setPlayLiked(playID: play.id, userID: me, liked: next)
+			} catch {
+				if next { myLikes.remove(play.id) } else { myLikes.insert(play.id) }
+				deltas[play.id, default: 0] -= next ? 1 : -1
+				notice = BrowseNotice(str.common.error, error.localizedDescription)
+			}
+		}
+	}
+
 	private func toggleFollow() async {
 		guard let me = session.userID else { return }
 		followBusy = true
@@ -223,6 +311,11 @@ struct UserScreen: View {
 }
 
 /// Reporting a user: a reason, optional details, and send. Like the Expo app's `ReportSheet` with a `userId`.
+/// Which list a profile shows under its header.
+private enum UserListTab: Hashable {
+	case stories, plays
+}
+
 private struct UserReportSheet: View {
 	let userID: String
 	let onSent: @MainActor () -> Void

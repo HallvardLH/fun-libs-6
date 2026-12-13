@@ -391,6 +391,9 @@ export const vi: Strings = {
 		topLibs: 'Truyện nổi bật',
 		noPublished: (name: string) => `${name} chưa đăng truyện nào.`,
 		report: (name: string) => `Báo cáo ${name}`,
+		storiesTab: 'Truyện',
+		playsTab: 'Lượt chơi',
+		noPlays: (name: string) => `${name} chưa chia sẻ lượt chơi nào.`,
 	},
 	stats: {
 		title: 'Thống kê của bạn',

@@ -270,9 +270,21 @@ object FeedEvents {
         private set
     var plays by mutableIntStateOf(0)
         private set
+    /**
+     * The last person a moderator banned, and a count that goes up with each ban. Open feeds drop that
+     * person's cards where they are instead of loading again, so the list doesn't jump back to the top.
+     */
+    var bannedUser by mutableStateOf<String?>(null)
+        private set
+    var bans by mutableIntStateOf(0)
+        private set
 
     fun storiesChanged() { stories++ }
     fun playsChanged() { plays++ }
+    fun userBanned(id: String) {
+        bannedUser = id
+        bans++
+    }
 }
 
 /** Plays the user folded away in the plays list. Kept in memory only, like the Expo app. */
@@ -374,6 +386,10 @@ class FeedLoader<Item : Any>(private val idOf: (Item) -> Any) {
 
     fun remove(id: Any) {
         items.removeAll { idOf(it) == id }
+    }
+
+    fun removeAll(predicate: (Item) -> Boolean) {
+        items.removeAll(predicate)
     }
 
     fun replace(item: Item) {

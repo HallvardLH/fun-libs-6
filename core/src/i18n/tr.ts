@@ -397,6 +397,9 @@ export const tr: Strings = {
 		topLibs: 'En iyi hikâyeler',
 		noPublished: (name: string) => `${name} henüz hiç hikâye yayımlamadı.`,
 		report: (name: string) => `Şikâyet et: ${name}`,
+		storiesTab: 'Hikâyeler',
+		playsTab: 'Oyunlar',
+		noPlays: (name: string) => `${name} henüz bir oyun paylaşmadı.`,
 	},
 	stats: {
 		title: 'İstatistiklerin',

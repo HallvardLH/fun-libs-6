@@ -405,6 +405,9 @@ export const pl: Strings = {
 		topLibs: 'Najlepsze historie',
 		noPublished: (name: string) => `Użytkownik ${name} nie opublikował jeszcze żadnej historii.`,
 		report: (name: string) => `Zgłoś użytkownika ${name}`,
+		storiesTab: 'Historie',
+		playsTab: 'Gry',
+		noPlays: (name: string) => `${name} nie udostępnił(a) jeszcze żadnej gry.`,
 	},
 	stats: {
 		title: 'Twoje statystyki',

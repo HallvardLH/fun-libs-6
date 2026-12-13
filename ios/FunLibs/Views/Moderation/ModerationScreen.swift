@@ -4,7 +4,7 @@ import SwiftUI
 /// who reported what, the story, play or user it's about, and the actions: hide or bring back the story or
 /// play, ban or unban the person, mark resolved. The toolbar opens the Log, where any of it can be undone,
 /// and for admins the Team screen.
-/// Opened from the profile settings, which only show it to moderators and admins.
+/// Opened from the shield at the top left of Play, shown only to moderators and admins.
 struct ModerationScreen: View {
 	@Environment(SessionStore.self) private var session
 	@Environment(AppRouter.self) private var router
@@ -169,34 +169,41 @@ nonisolated enum ModerationAction: Hashable, Sendable {
 	case hideLib, restoreLib, hidePlay, restorePlay, ban, unban, resolve, reopen
 }
 
-/// The question asked before hiding a story or play, or banning someone.
-private struct ModerationConfirmation {
-	let action: ModerationAction
-	let report: ModerationReport
-
-	func title(_ str: Strings) -> String {
-		switch action {
+/// The question asked before hiding a story or play, or banning someone. Also used by the story and play menus.
+extension ModerationAction {
+	/// `name` is the person a ban applies to.
+	@MainActor func question(_ str: Strings, name: String) -> String {
+		switch self {
 		case .hidePlay: str.moderation.hidePlay
-		case .ban: str.moderation.banQuestion(report.subject?.username ?? str.common.unknown)
+		case .ban: str.moderation.banQuestion(name)
 		default: str.moderation.hideStory
 		}
 	}
 
-	func message(_ str: Strings) -> String {
-		switch action {
+	@MainActor func message(_ str: Strings) -> String {
+		switch self {
 		case .hidePlay: str.moderation.hidePlayBody
 		case .ban: str.moderation.banBody
 		default: str.moderation.hideStoryBody
 		}
 	}
 
-	func button(_ str: Strings) -> String {
-		switch action {
+	@MainActor func confirmLabel(_ str: Strings) -> String {
+		switch self {
 		case .hidePlay: str.moderation.hidePlay
 		case .ban: str.moderation.ban
 		default: str.moderation.hideStory
 		}
 	}
+}
+
+private struct ModerationConfirmation {
+	let action: ModerationAction
+	let report: ModerationReport
+
+	func title(_ str: Strings) -> String { action.question(str, name: report.subject?.username ?? str.common.unknown) }
+	func message(_ str: Strings) -> String { action.message(str) }
+	func button(_ str: Strings) -> String { action.confirmLabel(str) }
 }
 
 /// One report: the reason and what the reporter wrote, who reported it, what it's about, and the actions.

@@ -2,6 +2,7 @@ import SwiftUI
 
 /// The "⋯" menu for a story, like the Expo app's `components/StoryMenu.tsx`: share a link, play with friends,
 /// follow the author, see how others played it, edit or delete your own story, or report and block.
+/// Moderators hide the story or ban the author instead of reporting.
 /// Works in a toolbar as well as on a card.
 struct StoryMenuButton: View {
 	let lib: Lib
@@ -17,6 +18,8 @@ struct StoryMenuButton: View {
 	@State private var report: ReportTarget?
 	@State private var confirmingBlock = false
 	@State private var confirmingDelete = false
+	/// Hiding the story or banning the author, waiting for the moderator to confirm.
+	@State private var moderating: ModerationAction?
 	@State private var notice: BrowseNotice?
 
 	init(lib: Lib, onDeleted: (() -> Void)? = nil) {
@@ -60,10 +63,19 @@ struct StoryMenuButton: View {
 				}
 			} else if !official {
 				Section {
-					Button(role: .destructive) {
-						if session.isGuest { needAccount() } else { report = .story(lib) }
-					} label: {
-						Label(str.storyMenu.reportStory, systemImage: "flag")
+					if session.isModerator {
+						Button(role: .destructive) { moderating = .hideLib } label: {
+							Label(str.moderation.hideStory, systemImage: "eye.slash")
+						}
+						Button(role: .destructive) { moderating = .ban } label: {
+							Label(str.moderation.ban, systemImage: "person.slash")
+						}
+					} else {
+						Button(role: .destructive) {
+							if session.isGuest { needAccount() } else { report = .story(lib) }
+						} label: {
+							Label(str.storyMenu.reportStory, systemImage: "flag")
+						}
 					}
 					Button(role: .destructive) {
 						if session.isGuest { needAccount() } else { confirmingBlock = true }
@@ -88,6 +100,16 @@ struct StoryMenuButton: View {
 			Button(str.common.cancel, role: .cancel) {}
 		} message: {
 			Text(str.common.blockStoriesMessage(author))
+		}
+		.alert(
+			moderating?.question(str, name: author) ?? "",
+			isPresented: Binding(get: { moderating != nil }, set: { if !$0 { moderating = nil } }),
+			presenting: moderating
+		) { action in
+			Button(action.confirmLabel(str), role: .destructive) { Task { await moderate(action) } }
+			Button(str.common.cancel, role: .cancel) {}
+		} message: { action in
+			Text(action.message(str))
 		}
 		.alert(str.common.deleteStoryQuestion, isPresented: $confirmingDelete) {
 			Button(str.common.delete, role: .destructive) { Task { await delete() } }
@@ -144,6 +166,22 @@ struct StoryMenuButton: View {
 			try await API.setBlocked(userID: me, blockedID: lib.author, blocked: true)
 			FeedEvents.shared.storiesChanged()
 			notice = BrowseNotice(str.common.blocked(author), str.storyMenu.blockedSub)
+		} catch {
+			notice = BrowseNotice(str.common.error, error.localizedDescription)
+		}
+	}
+
+	/// Hides the story from everyone but its author, or bans the author. Both are in the moderation log.
+	private func moderate(_ action: ModerationAction) async {
+		do {
+			// The card goes where it is; the lists don't load again, so nobody loses their place.
+			if action == .ban {
+				try await API.setBanned(lib.author, banned: true, reportID: nil)
+				FeedEvents.shared.userBanned(lib.author)
+			} else {
+				try await API.setLibHidden(lib.id, hidden: true, reportID: nil)
+			}
+			onDeleted?()
 		} catch {
 			notice = BrowseNotice(str.common.error, error.localizedDescription)
 		}
