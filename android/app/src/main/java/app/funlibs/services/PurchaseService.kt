@@ -142,12 +142,12 @@ object PurchaseService {
 
     @Serializable private data class LegacyRow(val purchases: List<String>? = null)
 
-    /** Packs bought before RevenueCat, recorded on the old `users` table. */
+    /** Packs bought before RevenueCat, kept in `legacy_purchases` by lowercased email. Only the signed-in user's own row is readable. */
     private suspend fun legacyPurchases(email: String?): List<String> {
         if (email == null) return emptyList()
         return runCatching {
-            supabase.from("users").select(Columns.raw("purchases")) {
-                filter { eq("email", email) }
+            supabase.from("legacy_purchases").select(Columns.raw("purchases")) {
+                filter { eq("email", email.lowercase()) }
                 limit(1)
             }.decodeList<LegacyRow>().firstOrNull()?.purchases
         }.getOrNull() ?: emptyList()
