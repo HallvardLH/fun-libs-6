@@ -58,7 +58,7 @@ Supabase dashboard → Authentication → Sign In / Providers → **Apple** → 
 
 ### 4. Google Cloud: make an OAuth client
 
-1. console.cloud.google.com → pick or create a project → APIs & Services → **OAuth consent screen**: app name **Fun Libs**, support email, logo, privacy policy `https://funlibs.app/privacy`, terms. Publish it ("In production"), or only test users can sign in.
+1. console.cloud.google.com → pick or create a project → APIs & Services → **OAuth consent screen**: app name **Fun Libs**, support email, logo, privacy policy `https://iagogames.com/fun-libs/privacy.html`, terms `https://iagogames.com/fun-libs/terms.html` (funlibs.app is offline). Publish it ("In production"), or only test users can sign in.
 2. APIs & Services → Credentials → Create credentials → **OAuth client ID** → type **Web application** (not iOS: Supabase does the exchange).
 3. Authorized redirect URI: `https://eslrohuhvzvuxvueuziv.supabase.co/auth/v1/callback`
 4. Copy the client ID and client secret.
