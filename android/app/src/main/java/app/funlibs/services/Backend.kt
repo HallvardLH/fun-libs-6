@@ -66,8 +66,8 @@ object Config {
     const val supportEmail = "playiagogames@gmail.com"
     const val discordURL = "https://discord.gg/hWDKrqE4rM"
     /** iOS links Apple's standard EULA; on Android the site's terms. */
-    const val termsURL = "https://funlibs.app/terms"
-    const val privacyURL = "https://funlibs.app/privacy"
+    const val termsURL = "https://iagogames.com/fun-libs/terms.html"
+    const val privacyURL = "https://iagogames.com/fun-libs/privacy.html"
     const val webURL = "https://funlibs.app"
     /** Where Supabase sends the browser back after Google or Apple sign-in. Must be in Supabase's redirect URLs. */
     const val authCallback = "funlibs://auth-callback"

@@ -12,7 +12,7 @@ nonisolated enum Config {
 	static let supportEmail = "playiagogames@gmail.com"
 	static let discordURL = URL(string: "https://discord.gg/hWDKrqE4rM")!
 	static let termsURL = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
-	static let privacyURL = URL(string: "https://funlibs.app/privacy")!
+	static let privacyURL = URL(string: "https://iagogames.com/fun-libs/privacy.html")!
 	static let webURL = URL(string: "https://funlibs.app")!
 }
 

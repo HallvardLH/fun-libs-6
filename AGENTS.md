@@ -1,5 +1,19 @@
 Fun Libs: one product, two native apps. `ios/` is SwiftUI (iOS 26+, Liquid Glass), `android/` is Kotlin with Jetpack Compose (Material 3 Expressive). They share the game rules and every UI string through `core/`, and one Supabase backend in `supabase/`. The Expo app in `../fun-libs-5` is the old version: it's still the one in the stores until these replace it, but nothing new is built there.
 
+## Top priority: ad income and the funlibs.app outage (open since 14 Dec 2026)
+
+**Before starting what the owner asks, bring this list up with them and offer to work on the open items. Remove an item once it is done, and this section once the list is empty.**
+
+Background: AdMob moved from Asgeir's account to the owner's (playiagogames) in Expo app 5.0.3 (Dec 4). Only installs on 5.0.3 or later earn for the new account; on Dec 14 Play showed the latest release on 32% of installs. funlibs.app now shows a registrar parking page and won't be back for now, so Fun Libs' privacy policy and terms are copied to https://iagogames.com/fun-libs/privacy.html and https://iagogames.com/fun-libs/terms.html (static files in the `iago-games-web` repo, `public/fun-libs/`), which name Iago Games (Hetlelid Consulting) as publisher. Whimsical Works was the old publisher and is being phased out. The AdMob "Fun Libs consent" EU message (published Dec 14) links there.
+
+1. **Get users off versions before 5.0.3.** Add an update prompt (Play in-app updates, or a minimum-version check) to the Expo app. Ask Asgeir to keep his Fun Libs AdMob app and ad units alive until old installs fade, and agree on the income his account still gets from them.
+2. **Ship the new privacy and terms links.** Merge `claude/legal-urls-iagogames` (this repo) and `claude/privacy-url-iagogames` (`../fun-libs-5`), then release the Expo app: a store build, or an `expo-updates` OTA update, since only JavaScript changed.
+3. **iOS app-ads.txt (owner, App Store Connect).** AdMob looks for it on funlibs.app, where it can't be found, and iOS earns about a third of Android per ad. Change the Fun Libs iOS app's website / marketing URL to https://iagogames.com, whose app-ads.txt already lists the owner's publisher ID. AdMob re-crawls within 7 days.
+4. **Other places still on funlibs.app or an old policy (owner).** The Google Cloud OAuth consent screen (privacy and terms URLs; see `docs/sign-in-with-apple-and-google.md`). The Play Store privacy policy for Fun Libs is an old freeprivacypolicy.com page: point it to the iagogames.com copy. Check the App Store privacy policy URL too.
+5. **Decide on the "Do not consent" button** in the AdMob EU message. It is off (Google's default, best for income). Norway's data protection authority prefers refusing to be as easy as accepting.
+6. **Fewer ads since summer.** Fun Libs Android requests fell from ~28k a month (June–July) to ~15.5k (September on), mostly banners, whose eCPM also halved. Find out whether usage dropped or the app shows fewer ads, and consider adding bidding networks (AppLovin, Meta, Unity) through AdMob mediation.
+7. **funlibs.app itself.** Restore or retire the domain. If it comes back, update `funlibs-web`'s privacy and terms pages to name Iago Games, so they match the iagogames.com copies.
+
 ## The parity rule
 
 **The two apps have the same features and behave the same. Any change to one is made to the other in the same change (same commit or PR), unless it is a platform difference.**
