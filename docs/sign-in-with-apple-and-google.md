@@ -25,6 +25,14 @@ Why the Google sheet is private (`prefersEphemeralWebBrowserSession = true`): wi
 - The Supabase project is `eslrohuhvzvuxvueuziv` (see `Config.supabaseURL` in `FunLibs/Services/Backend.swift`).
 - Bundle ID of this app: `com.asgalb.FunLibs.native`. The real Fun Libs bundle ID is different; repeat the Apple steps for it when the app switches (README, "Not done yet").
 
+## Done on 13 December 2026
+
+- **Supabase, Apple (step 3):** enabled, Client IDs `com.asgalb.FunLibs.native`, no secret (native ID-token sign-in only; Android's web flow still needs a Services ID and key).
+- **Google Cloud (step 4):** in project `fun-libs-d0721` (the old Firebase project, "Fun Libs"): consent screen made (External, home `https://funlibs.app`, privacy `/privacy`, terms `/terms`, authorized domains `funlibs.app` and the Supabase host, no logo) and **published to production**. Web client "Fun Libs Supabase", ID `1044688507277-eh7tki72bhb3htot6880qklhe3h1dgp2.apps.googleusercontent.com`, redirect URI the Supabase callback.
+- **Supabase, Google (step 5):** that client ID is first in Client IDs, its secret is saved. The older ID `960757043969-…` stays second; it's from a Google Cloud project the owner's account can't open, origin unknown. `funlibs://auth-callback` was already in the redirect URLs. `/auth/v1/authorize?provider=google` now redirects to Google instead of "missing OAuth secret".
+- **Apple Developer (steps 1–2):** Sign In with Apple enabled (primary App ID) on `com.asgalb.FunLibs.native`. Profile "FunLibs Native AppStore CI" regenerated (same certificate, expires 2027-12-09, carries `com.apple.developer.applesignin`) and put in the `PROFILE_BASE64` GitHub secret. When iOS moves to the real bundle ID `com.asgalb.FunLibs`, that App ID needs the same capability and its profile remade.
+- **Not done:** neither sign-in has been tested in the app yet. Android's Apple sign-in (web flow) still needs a Services ID and a `.p8` key in Supabase.
+
 ## Steps only the owner can do (dashboards)
 
 An agent can't do these: they need the owner's logins. Ask the owner to do them, or walk them through it. Do them in this order.

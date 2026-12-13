@@ -42,7 +42,7 @@ Not done yet:
 - [ ] "Download my data" in the menu
 - [ ] `https://funlibs.app/…` links: iOS needs the associated-domains entitlement and the site's `apple-app-site-association`; Android needs the site's `assetlinks.json` (only `funlibs://` works now)
 - [ ] Android release signing: add the Expo app's upload key to GitHub's secrets (android/README.md)
-- [ ] Supabase: add `funlibs://auth-callback` to the redirect URLs (Android sign-in with Apple and Google)
+- [x] Supabase: add `funlibs://auth-callback` to the redirect URLs (Android sign-in with Apple and Google)
 - [ ] App Store products for the iOS test bundle ID (ios/README.md)
 - [ ] Tablet layout pass, accessibility pass, store screenshots
 - [ ] iOS: switch to the real bundle ID (`com.asgalb.FunLibs`) and real ad units, like Android already has. Both apps are version 6.0.0, the next version after the Expo app's 5.x
