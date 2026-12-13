@@ -22,7 +22,7 @@ enum DeepLinks {
 
 	/// Kids mode never opens account screens or other people's profiles, even from a link
 	/// (the Expo app's `KID_BLOCKED`).
-	private static let kidBlocked: Set<String> = ["create", "ai", "profile", "user", "sign-in", "sign-up", "welcome", "delete-account", "blocked", "avatar", "plus", "drafts", "stats"]
+	private static let kidBlocked: Set<String> = ["create", "ai", "profile", "user", "sign-in", "sign-up", "welcome", "delete-account", "blocked", "avatar", "plus", "drafts", "stats", "moderation", "notifications"]
 
 	static func open(_ url: URL, router: AppRouter) {
 		// Nothing opens before the age screen has been answered.
@@ -89,6 +89,14 @@ enum DeepLinks {
 			return .route(.drafts)
 		case "stats":
 			return .route(.stats)
+		// From notifications: the plays of one story, the moderation screen, notification settings.
+		case "plays":
+			let libID = path.count > 1 ? Int(path[1]) : nil
+			return .route(.plays(libID: libID, title: nil))
+		case "moderation":
+			return .route(.moderation)
+		case "notifications":
+			return .route(.notifications)
 		default:
 			return nil
 		}

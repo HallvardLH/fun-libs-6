@@ -505,6 +505,35 @@ enum API {
 		try await supabase.rpc("admin_set_role", params: params).execute()
 	}
 
+	// MARK: Push notifications
+
+	/// Saves this device's push token for the signed-in user, with the app language and time zone the
+	/// server writes and times notifications by.
+	static func registerPush(token: String, language: String, timeZone: String, sandbox: Bool) async throws {
+		let params: [String: AnyJSON] = [
+			"p_token": .string(token), "p_platform": .string("ios"), "p_language": .string(language),
+			"p_time_zone": .string(timeZone), "p_sandbox": .bool(sandbox),
+			// The APNs topic is the bundle id, so the server needs no change when it changes.
+			"p_topic": .string(Bundle.main.bundleIdentifier ?? ""),
+		]
+		try await supabase.rpc("push_register", params: params).execute()
+	}
+
+	/// Forgets this device's token, so the account signing out gets nothing more here.
+	static func unregisterPush(token: String) async throws {
+		try await supabase.rpc("push_unregister", params: ["p_token": token]).execute()
+	}
+
+	/// The user's notification switches; the defaults when they've never changed one.
+	static func pushSettings(_ userID: String) async throws -> PushSettings {
+		let rows: [PushSettings] = try await supabase.from("push_settings").select().eq("user_id", value: userID).limit(1).execute().value
+		return rows.first ?? PushSettings(userID: userID)
+	}
+
+	static func savePushSettings(_ settings: PushSettings) async throws {
+		try await supabase.from("push_settings").upsert(settings, onConflict: "user_id").execute()
+	}
+
 	// MARK: Published plays
 
 	/// Published plays of stories in the given languages, or all plays of one story.
@@ -574,6 +603,22 @@ enum API {
 		let message: String?
 		let body: [String: AnyJSON]
 		var errorDescription: String? { message }
+	}
+}
+
+/// Which notifications a user gets (`push_settings`). Packs are off until turned on.
+nonisolated struct PushSettings: Codable, Hashable, Sendable {
+	var userID: String
+	var plays = true
+	var likes = true
+	var followers = true
+	var followingStories = true
+	var saves = true
+	var packs = false
+	var reports = true
+
+	enum CodingKeys: String, CodingKey {
+		case userID = "user_id", plays, likes, followers, followingStories = "following_stories", saves, packs, reports
 	}
 }
 

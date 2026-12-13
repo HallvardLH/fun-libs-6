@@ -58,6 +58,7 @@ import app.funlibs.core.publish
 import app.funlibs.core.visibility
 import app.funlibs.game.LibEngine
 import app.funlibs.models.Lib
+import app.funlibs.services.PushService
 import app.funlibs.services.API
 import app.funlibs.services.LocalEditor
 import app.funlibs.services.LocalLanguages
@@ -160,6 +161,8 @@ fun PublishSheet(onTestPlay: () -> Unit, onDismiss: () -> Unit) {
         FeedEvents.storiesChanged()
         onDismiss()
         router.go(if (finished.second) MainTab.profile else MainTab.play)
+        // A public story is when plays and likes start: ask once whether to hear about them.
+        if (!finished.second) PushService.offer(PushService.Ask.author)
     }
 
     ModalBottomSheet(onDismissRequest = { if (!busy) onDismiss() }, sheetState = sheetState, containerColor = Fun.colors.ground, contentColor = Fun.colors.ink) {

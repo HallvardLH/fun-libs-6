@@ -251,6 +251,7 @@ class SessionStore {
         if (isAnonymous) {
             if (runCatching { deleteAccount(strings) }.isSuccess) return
         }
+        PushService.signingOut()
         supabase.auth.signOut()
     }
 

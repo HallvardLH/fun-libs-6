@@ -79,6 +79,7 @@ import app.funlibs.core.story
 import app.funlibs.core.storyActions
 import app.funlibs.game.LibEngine
 import app.funlibs.models.Lib
+import app.funlibs.services.PushService
 import app.funlibs.services.API
 import app.funlibs.services.AvatarSpec
 import app.funlibs.services.DeepLinks
@@ -174,6 +175,7 @@ fun FinishedStoryView(lib: Lib, mode: GameMode, party: PartyConfig?, inputs: Lis
                 published = true
                 confirming = false
                 toast = "${str.story.shared}\n${str.story.sharedSub}"
+                PushService.offer(PushService.Ask.author)
             } catch (e: Exception) {
                 toast = "${str.common.error}\n${e.message ?: ""}"
             }

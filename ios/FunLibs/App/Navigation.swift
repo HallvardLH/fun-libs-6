@@ -36,6 +36,8 @@ enum Route: Hashable {
 	case plus
 	case avatar
 	case blocked
+	/// Which push notifications to get.
+	case notifications
 	/// Moderators and admins only: reports, and (admins) the team.
 	case moderation
 	case moderationLog
@@ -113,6 +115,7 @@ struct RouteDestination: View {
 		case .plus: PlusScreen()
 		case .avatar: AvatarPickerScreen()
 		case .blocked: BlockedScreen()
+		case .notifications: NotificationSettingsScreen()
 		case .moderation: ModerationScreen()
 		case .moderationLog: ModerationLogScreen()
 		case .team: TeamScreen()

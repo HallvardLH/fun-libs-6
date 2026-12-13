@@ -132,6 +132,19 @@ enum class ReportReason(val raw: String) {
 /** An error whose message is already written for the user. */
 class MessageError(message: String) : Exception(message)
 
+/** Which notifications a user gets (`push_settings`). Packs are off until turned on. */
+@Serializable
+data class PushSettings(
+    @SerialName("user_id") val userID: String,
+    val plays: Boolean = true,
+    val likes: Boolean = true,
+    val followers: Boolean = true,
+    @SerialName("following_stories") val followingStories: Boolean = true,
+    val saves: Boolean = true,
+    val packs: Boolean = false,
+    val reports: Boolean = true,
+)
+
 @Serializable private data class IDRow(val id: Int)
 @Serializable private data class LibIDRow(@SerialName("lib_id") val libID: Int)
 @Serializable private data class FolloweeRow(@SerialName("followee_id") val followeeID: String)
@@ -550,6 +563,40 @@ object API {
     /** Makes a user a moderator or admin, or takes their role away (null). Admins only. */
     suspend fun setRole(userID: String, role: String?) {
         supabase.postgrest.rpc("admin_set_role", buildJsonObject { put("p_user", userID); put("p_role", role) })
+    }
+
+    // MARK: Push notifications
+
+    /**
+     * Saves this device's push token for the signed-in user, with the app language and time zone the
+     * server writes and times notifications by.
+     */
+    suspend fun registerPush(token: String, language: String, timeZone: String) {
+        supabase.postgrest.rpc("push_register", buildJsonObject {
+            put("p_token", token); put("p_platform", "android"); put("p_language", language)
+            put("p_time_zone", timeZone); put("p_sandbox", false)
+        })
+    }
+
+    /** Forgets this device's token, so the account signing out gets nothing more here. */
+    suspend fun unregisterPush(token: String) {
+        supabase.postgrest.rpc("push_unregister", buildJsonObject { put("p_token", token) })
+    }
+
+    /** The user's notification switches; the defaults when they've never changed one. */
+    suspend fun pushSettings(userID: String): PushSettings =
+        supabase.from("push_settings").select { filter { eq("user_id", userID) }; limit(1) }
+            .decodeList<PushSettings>().firstOrNull() ?: PushSettings(userID)
+
+    suspend fun savePushSettings(settings: PushSettings) {
+        // Written out in full: the serializer leaves default values out.
+        val row = buildJsonObject {
+            put("user_id", settings.userID)
+            put("plays", settings.plays); put("likes", settings.likes); put("followers", settings.followers)
+            put("following_stories", settings.followingStories); put("saves", settings.saves)
+            put("packs", settings.packs); put("reports", settings.reports)
+        }
+        supabase.from("push_settings").upsert(row) { onConflict = "user_id" }
     }
 
     // MARK: Published plays

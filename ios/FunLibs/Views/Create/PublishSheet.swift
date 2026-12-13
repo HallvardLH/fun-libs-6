@@ -252,5 +252,7 @@ struct PublishSheet: View {
 		FeedEvents.shared.storiesChanged()
 		dismiss()
 		router.go(to: finished.isPrivate ? .profile : .play)
+		// A public story is when plays and likes start: ask once whether to hear about them.
+		if !finished.isPrivate { PushService.shared.offer(.author) }
 	}
 }

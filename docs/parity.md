@@ -26,6 +26,10 @@ These follow each platform's conventions. The behaviour behind them (what happen
 | Copy | `UIPasteboard` | `ClipboardManager` |
 | Links to funlibs.app | Universal links (needs `apple-app-site-association`) | App links (needs `assetlinks.json`) |
 | Phone's language list | Settings → Fun Libs → Language | Settings → Apps → Fun Libs → Language (`locales_config.xml`). Both apps also have the in-app picker, which is what the app reads. |
+| Notification permission | Asked with the system prompt after the app's own explanation (`PushAskModifier`) | Same on Android 13+ (`POST_NOTIFICATIONS`, `PushAskHost`). Before Android 13 apps may notify without asking, so there's no explanation or prompt and the settings screen has no "Turn on" row |
+| Push service | APNs; debug builds register as `sandbox`, and each device sends its bundle ID as the APNs topic (`p_topic`) | FCM, set up from `app/google-services.json` (read in `app/build.gradle.kts`, no Google Services plugin); without the file there are no notifications |
+| Notification grouping | One thread per kind (`thread-id`, `apns-collapse-id`) | One channel per kind, named like its switch; a newer notification of a kind replaces the last |
+| Notification settings in the phone | Settings → Notifications → Fun Libs | Settings → Apps → Fun Libs → Notifications, with a switch per channel |
 
 ## Open parity gaps
 

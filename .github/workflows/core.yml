@@ -4,9 +4,9 @@ name: Core
 # in ios/ and android/ match core/src (a stale bundle means one app runs different rules or text).
 on:
   push:
-    paths: ['core/**', 'ios/FunLibs/Resources/FunLibsCore.js', 'ios/FunLibs/Core/Strings.generated.swift', 'android/app/src/main/assets/FunLibsCore.js', 'android/app/src/main/java/app/funlibs/core/StringsGenerated.kt', '.github/workflows/core.yml']
+    paths: ['core/**', 'ios/FunLibs/Resources/FunLibsCore.js', 'ios/FunLibs/Core/Strings.generated.swift', 'android/app/src/main/assets/FunLibsCore.js', 'android/app/src/main/java/app/funlibs/core/StringsGenerated.kt', 'supabase/functions/send-push/strings.generated.js', '.github/workflows/core.yml']
   pull_request:
-    paths: ['core/**', 'ios/FunLibs/Resources/FunLibsCore.js', 'ios/FunLibs/Core/Strings.generated.swift', 'android/app/src/main/assets/FunLibsCore.js', 'android/app/src/main/java/app/funlibs/core/StringsGenerated.kt', '.github/workflows/core.yml']
+    paths: ['core/**', 'ios/FunLibs/Resources/FunLibsCore.js', 'ios/FunLibs/Core/Strings.generated.swift', 'android/app/src/main/assets/FunLibsCore.js', 'android/app/src/main/java/app/funlibs/core/StringsGenerated.kt', 'supabase/functions/send-push/strings.generated.js', '.github/workflows/core.yml']
   workflow_dispatch:
 
 concurrency:
