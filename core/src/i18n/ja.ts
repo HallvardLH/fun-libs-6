@@ -60,6 +60,7 @@ export const ja: Strings = {
 		stories: (c: number) => stories(c),
 		plays: (c: string) => `${c} 回プレイ`,
 		followers: (c: number) => `フォロワー ${c} 人`,
+		following: (c: number) => `フォロー中 ${c} 人`,
 		likesLabel: (c: number): string => (c === 1 ? 'いいね' : 'いいね'),
 		storiesPublishedLabel: (c: number): string => (c === 1 ? '件の公開ストーリー' : '件の公開ストーリー'),
 		publishedStories: (c: number) => `公開ストーリー ${c} 件`,
@@ -379,6 +380,10 @@ export const ja: Strings = {
 		share: '共有…',
 	},
 	profile: {
+		followersTitle: 'フォロワー',
+		followingTitle: 'フォロー中',
+		noFollowers: 'まだフォロワーはいません。',
+		noFollowing: 'まだ誰もフォローしていません。',
 		yourProfile: 'マイページ',
 		guestBody: 'アカウントを作成すると、ストーリーの公開、お気に入りの保存、データの確認ができます。',
 		yourStories: 'あなたのストーリー',

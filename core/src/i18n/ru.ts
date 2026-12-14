@@ -68,6 +68,7 @@ export const ru: Strings = {
 		stories: (c: number) => n(c, 'история', 'истории', 'историй'),
 		plays: (c: string) => plays(c),
 		followers: (c: number) => n(c, 'подписчик', 'подписчика', 'подписчиков'),
+		following: (c: number) => n(c, 'подписка', 'подписки', 'подписок'),
 		likesLabel: (c: number): string => pick(c, 'лайк', 'лайка', 'лайков'),
 		storiesPublishedLabel: (c: number): string => pick(c, 'опубликованная история', 'опубликованные истории', 'опубликованных историй'),
 		publishedStories: (c: number) => n(c, 'опубликованная история', 'опубликованные истории', 'опубликованных историй'),
@@ -388,6 +389,10 @@ export const ru: Strings = {
 		share: 'Поделиться…',
 	},
 	profile: {
+		followersTitle: 'Подписчики',
+		followingTitle: 'Подписки',
+		noFollowers: 'Пока нет подписчиков.',
+		noFollowing: 'Подписок пока нет.',
 		yourProfile: 'Твой профиль',
 		guestBody: 'Создай аккаунт, чтобы публиковать истории, сохранять любимые и смотреть свою статистику.',
 		yourStories: 'Твои истории',

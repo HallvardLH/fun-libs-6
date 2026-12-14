@@ -17,6 +17,7 @@ import app.funlibs.models.PackID
 import app.funlibs.views.ai.AITab
 import app.funlibs.views.auth.AvatarPickerScreen
 import app.funlibs.views.auth.BlockedScreen
+import app.funlibs.views.profile.FollowListScreen
 import app.funlibs.views.auth.CreateAccountScreen
 import app.funlibs.views.auth.DeleteAccountScreen
 import app.funlibs.views.auth.SignInScreen
@@ -65,6 +66,9 @@ sealed interface Route {
 
     /** `/user/[id]` */
     data class User(val id: String) : Route
+
+    /** Who follows someone (`following = false`) or whom they follow, opened from the counts in their profile header. */
+    data class Follows(val userID: String, val following: Boolean) : Route
 
     /** The published plays feed, or the plays of one story ("See how others played it"). */
     data class Plays(val libID: Int?, val title: String?) : Route
@@ -201,6 +205,7 @@ fun RouteDestination(route: Route) {
         is Route.Play -> GameScreen(route.lib, route.mode, route.party)
         is Route.PartySetup -> PartySetupScreen(route.lib)
         is Route.User -> UserScreen(route.id)
+        is Route.Follows -> FollowListScreen(route.userID, route.following)
         is Route.Plays -> PlaysScreen(route.libID, route.title)
         Route.Search -> SearchScreen()
         Route.Drafts -> DraftsScreen()

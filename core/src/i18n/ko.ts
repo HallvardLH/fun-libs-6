@@ -62,6 +62,7 @@ export const ko: Strings = {
 		stories: (c: number) => stories(c),
 		plays: (c: string) => `${c}번 플레이`,
 		followers: (c: number) => `팔로워 ${c}명`,
+		following: (c: number) => `팔로잉 ${c}명`,
 		likesLabel: (c: number): string => (c === 1 ? '좋아요' : '좋아요'),
 		storiesPublishedLabel: (c: number): string => (c === 1 ? '공개한 이야기' : '공개한 이야기'),
 		publishedStories: (c: number) => `공개한 이야기 ${c}개`,
@@ -381,6 +382,10 @@ export const ko: Strings = {
 		share: '공유…',
 	},
 	profile: {
+		followersTitle: '팔로워',
+		followingTitle: '팔로잉',
+		noFollowers: '아직 팔로워가 없어요.',
+		noFollowing: '아직 아무도 팔로우하지 않아요.',
 		yourProfile: '내 프로필',
 		guestBody: '계정을 만들면 이야기를 공개하고, 좋아하는 이야기를 저장하고, 내 통계를 볼 수 있어요.',
 		yourStories: '내 이야기',

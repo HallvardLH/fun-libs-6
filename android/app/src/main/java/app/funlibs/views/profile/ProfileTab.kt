@@ -200,7 +200,7 @@ private fun MyProfile(userID: String) {
             LazyColumn(state = listState, modifier = Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally, contentPadding = PaddingValues(bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 item(key = "header") {
                     Column(Modifier.feedWidth().padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                        ProfileHero(name, spec, subtitle = stats?.let { str.counts.followers(it.followers) } ?: str.profile.yourProfile, editable = true, plus = purchases.plus)
+                        ProfileHero(name, spec, subtitle = str.profile.yourProfile, follows = stats?.let { FollowCounts(userID, it.followers, it.following) }, editable = true, plus = purchases.plus)
                         Column(Modifier.padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                             StatBlock(stats) { router.push(Route.Stats) }
                             SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {

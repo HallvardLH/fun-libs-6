@@ -155,7 +155,8 @@ struct UserScreen: View {
 					name: name,
 					spec: AvatarSpec(profile),
 					official: official,
-					subtitle: official ? str.profile.official : (stats.map { str.counts.followers($0.followers) } ?? str.profile.storyteller),
+					subtitle: official ? str.profile.official : str.profile.storyteller,
+					follows: official ? nil : stats.map { FollowCounts(userID: userID, followers: $0.followers, following: $0.following) },
 					plus: profile?.isPlus == true
 				)
 			}

@@ -411,6 +411,24 @@ enum API {
 		}
 	}
 
+	private struct FollowRow: Decodable {
+		let followerID: String
+		let followeeID: String
+		enum CodingKeys: String, CodingKey { case followerID = "follower_id", followeeID = "followee_id" }
+	}
+
+	/// The people who follow `userID` (`following: false`) or whom `userID` follows (`following: true`), newest first.
+	static func follows(of userID: String, following: Bool) async throws -> [Profile] {
+		let column = following ? "follower_id" : "followee_id"
+		let rows: [FollowRow] = try await supabase.from("follows").select("follower_id,followee_id").eq(column, value: userID)
+			.order("created_at", ascending: false).limit(1000).execute().value
+		let ids = rows.map { following ? $0.followeeID : $0.followerID }
+		guard !ids.isEmpty else { return [] }
+		let profiles: [Profile] = try await supabase.from("profiles").select("id,username,avatar_url,avatar,is_plus").in("id", values: ids).execute().value
+		let byID = Dictionary(profiles.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+		return ids.compactMap { byID[$0] }
+	}
+
 	// MARK: Blocks and reports
 
 	private struct BlockedRow: Decodable {

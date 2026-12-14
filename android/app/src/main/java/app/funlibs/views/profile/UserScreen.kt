@@ -241,7 +241,8 @@ fun UserScreen(userID: String) {
                                     name,
                                     AvatarSpec.of(profile),
                                     official = official,
-                                    subtitle = if (official) str.profile.official else stats?.let { str.counts.followers(it.followers) } ?: str.profile.storyteller,
+                                    subtitle = if (official) str.profile.official else str.profile.storyteller,
+                                    follows = if (official) null else stats?.let { FollowCounts(userID, it.followers, it.following) },
                                     plus = profile?.isPlus == true,
                                 )
                             }

@@ -148,6 +148,7 @@ data class PushSettings(
 @Serializable private data class IDRow(val id: Int)
 @Serializable private data class LibIDRow(@SerialName("lib_id") val libID: Int)
 @Serializable private data class FolloweeRow(@SerialName("followee_id") val followeeID: String)
+@Serializable private data class FollowRow(@SerialName("follower_id") val followerID: String, @SerialName("followee_id") val followeeID: String)
 @Serializable private data class BlockedRow(@SerialName("blocked_id") val blockedID: String)
 @Serializable private data class PlayIDRow(@SerialName("play_id") val playID: Int)
 
@@ -479,6 +480,21 @@ object API {
         } else {
             supabase.from("follows").delete { filter { eq("follower_id", follower); eq("followee_id", followee) } }
         }
+    }
+
+    /** The people who follow `userID` (`following = false`) or whom `userID` follows (`following = true`), newest first. */
+    suspend fun follows(userID: String, following: Boolean): List<Profile> {
+        val column = if (following) "follower_id" else "followee_id"
+        val rows = supabase.from("follows").select(Columns.raw("follower_id,followee_id")) {
+            filter { eq(column, userID) }
+            order("created_at", Order.DESCENDING)
+            limit(1000)
+        }.decodeList<FollowRow>()
+        val ids = rows.map { if (following) it.followeeID else it.followerID }
+        if (ids.isEmpty()) return emptyList()
+        val profiles = supabase.from("profiles").select(Columns.raw("id,username,avatar_url,avatar,is_plus")) { filter { isIn("id", ids) } }.decodeList<Profile>()
+        val byID = profiles.associateBy { it.id }
+        return ids.mapNotNull { byID[it] }
     }
 
     // MARK: Blocks and reports

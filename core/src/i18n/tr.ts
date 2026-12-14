@@ -61,6 +61,7 @@ export const tr: Strings = {
 		stories: (c: number) => n(c, 'hikâye'),
 		plays: (c: string) => `${c} oynanma`,
 		followers: (c: number) => n(c, 'takipçi'),
+		following: (c: number) => `${c} takip edilen`,
 		likesLabel: (): string => 'beğeni',
 		storiesPublishedLabel: (): string => 'yayımlanan hikâye',
 		publishedStories: (c: number) => n(c, 'yayımlanan hikâye'),
@@ -381,6 +382,10 @@ export const tr: Strings = {
 		share: 'Paylaş…',
 	},
 	profile: {
+		followersTitle: 'Takipçiler',
+		followingTitle: 'Takip edilenler',
+		noFollowers: 'Henüz takipçi yok.',
+		noFollowing: 'Henüz kimseyi takip etmiyor.',
 		yourProfile: 'Profilin',
 		guestBody: 'Hikâye yayımlamak, favorilerini kaydetmek ve istatistiklerini görmek için hesap oluştur.',
 		yourStories: 'Hikâyelerin',

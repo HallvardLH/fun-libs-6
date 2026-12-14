@@ -46,6 +46,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -227,9 +229,13 @@ fun ProfileHiddenBadge(reason: String) {
     }
 }
 
-/** The coloured profile header: avatar, name, Plus badge and a subtitle. Like the iOS `ProfileHero`. */
+/** Someone's follower and following counts, shown in `ProfileHero` and opening the lists behind them. Like the iOS `FollowCounts`. */
+data class FollowCounts(val userID: String, val followers: Int, val following: Int)
+
+/** The coloured profile header: avatar, name, Plus badge and a subtitle. Like the iOS `ProfileHero`.
+ * With `follows`, the subtitle is "12 followers · 4 following", each half opening its list. */
 @Composable
-fun ProfileHero(name: String, spec: AvatarSpec, official: Boolean = false, subtitle: String? = null, editable: Boolean = false, plus: Boolean = false) {
+fun ProfileHero(name: String, spec: AvatarSpec, official: Boolean = false, subtitle: String? = null, follows: FollowCounts? = null, editable: Boolean = false, plus: Boolean = false) {
     val router = LocalRouter.current
     val str = LocalStrings.current
     val band = ProfilePalette.band(spec, official, plus)
@@ -273,10 +279,29 @@ fun ProfileHero(name: String, spec: AvatarSpec, official: Boolean = false, subti
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 if (plus) PlusBadge()
                 Text(name, fontSize = if (name.length > 14) 22.sp else 30.sp, fontWeight = FontWeight.Black, color = ink, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.semantics { heading() })
-                if (!subtitle.isNullOrEmpty()) Text(subtitle, style = FunType.subheadline, fontWeight = FontWeight.SemiBold, color = ink.copy(alpha = 0.85f))
+                if (follows != null) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        FollowLink(str.counts.followers(follows.followers), ink) { router.push(Route.Follows(follows.userID, following = false)) }
+                        Text("·", style = FunType.subheadline, fontWeight = FontWeight.SemiBold, color = ink.copy(alpha = 0.85f), modifier = Modifier.clearAndSetSemantics {})
+                        FollowLink(str.counts.following(follows.following), ink) { router.push(Route.Follows(follows.userID, following = true)) }
+                    }
+                } else if (!subtitle.isNullOrEmpty()) Text(subtitle, style = FunType.subheadline, fontWeight = FontWeight.SemiBold, color = ink.copy(alpha = 0.85f))
             }
         }
     }
+}
+
+@Composable
+private fun FollowLink(text: String, ink: Color, onClick: () -> Unit) {
+    Text(
+        text,
+        style = FunType.subheadline,
+        fontWeight = FontWeight.SemiBold,
+        color = ink.copy(alpha = 0.85f),
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+        modifier = Modifier.clip(RoundedCornerShape(6.dp)).clickable(role = Role.Button, onClick = onClick),
+    )
 }
 
 /** Plays lead in a navy tile; likes and stories sit below in colour tiles. Like the iOS `StatBlock`. */

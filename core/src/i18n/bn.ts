@@ -59,6 +59,7 @@ export const bn: Strings = {
 		stories: (c: number) => n(c, 'গল্প'),
 		plays: (c: string) => `${c} প্লে`,
 		followers: (c: number) => `${c} জন ফলোয়ার`,
+		following: (c: number) => `${c} জনকে ফলো করছেন`,
 		likesLabel: (c: number): string => (c === 1 ? 'লাইক' : 'লাইক'),
 		storiesPublishedLabel: (c: number): string => (c === 1 ? 'গল্প প্রকাশিত' : 'গল্প প্রকাশিত'),
 		publishedStories: (c: number) => n(c, 'প্রকাশিত গল্প'),
@@ -378,6 +379,10 @@ export const bn: Strings = {
 		share: 'শেয়ার করো…',
 	},
 	profile: {
+		followersTitle: 'ফলোয়ার',
+		followingTitle: 'ফলো করছেন',
+		noFollowers: 'এখনও কোনো ফলোয়ার নেই।',
+		noFollowing: 'এখনও কাউকে ফলো করছেন না।',
 		yourProfile: 'তোমার প্রোফাইল',
 		guestBody: 'গল্প প্রকাশ করতে, প্রিয় গল্পগুলো সেভ করতে আর নিজের পরিসংখ্যান দেখতে একটা অ্যাকাউন্ট খোলো।',
 		yourStories: 'তোমার গল্প',

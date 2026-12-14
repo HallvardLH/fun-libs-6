@@ -59,6 +59,7 @@ export const da: Strings = {
 		stories: (c: number) => n(c, 'historie', 'historier'),
 		plays: (c: string) => `${c} spil`,
 		followers: (c: number) => n(c, 'følger', 'følgere'),
+		following: (c: number) => `følger ${c}`,
 		likesLabel: (c: number): string => (c === 1 ? 'like' : 'likes'),
 		storiesPublishedLabel: (c: number): string => (c === 1 ? 'udgivet historie' : 'udgivne historier'),
 		publishedStories: (c: number) => n(c, 'udgivet historie', 'udgivne historier'),
@@ -378,6 +379,10 @@ export const da: Strings = {
 		share: 'Del…',
 	},
 	profile: {
+		followersTitle: 'Følgere',
+		followingTitle: 'Følger',
+		noFollowers: 'Ingen følgere endnu.',
+		noFollowing: 'Følger ikke nogen endnu.',
 		yourProfile: 'Din profil',
 		guestBody: 'Opret en konto for at udgive historier, gemme dine favoritter og se din statistik.',
 		yourStories: 'Dine historier',

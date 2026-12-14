@@ -57,6 +57,7 @@ extension Strings {
 		func stories(_ a0: Any) -> String { core.t("counts.stories", [a0]) }
 		func plays(_ a0: Any) -> String { core.t("counts.plays", [a0]) }
 		func followers(_ a0: Any) -> String { core.t("counts.followers", [a0]) }
+		func following(_ a0: Any) -> String { core.t("counts.following", [a0]) }
 		func likesLabel(_ a0: Any) -> String { core.t("counts.likesLabel", [a0]) }
 		func storiesPublishedLabel(_ a0: Any) -> String { core.t("counts.storiesPublishedLabel", [a0]) }
 		func publishedStories(_ a0: Any) -> String { core.t("counts.publishedStories", [a0]) }
@@ -470,6 +471,10 @@ extension Strings {
 	var profile: ProfileGroup { ProfileGroup(core: core) }
 	struct ProfileGroup {
 		let core: Strings
+		var followersTitle: String { core.t("profile.followersTitle") }
+		var followingTitle: String { core.t("profile.followingTitle") }
+		var noFollowers: String { core.t("profile.noFollowers") }
+		var noFollowing: String { core.t("profile.noFollowing") }
 		var yourProfile: String { core.t("profile.yourProfile") }
 		var guestBody: String { core.t("profile.guestBody") }
 		var yourStories: String { core.t("profile.yourStories") }
