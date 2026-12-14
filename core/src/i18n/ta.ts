@@ -66,6 +66,7 @@ export const ta: Strings = {
 		stories,
 		plays,
 		followers: (c: number) => n(c, 'பின்தொடர்பவர்', 'பின்தொடர்பவர்கள்'),
+		following: (c: number) => `${c} பின்தொடர்கிறார்`,
 		likesLabel: (c: number): string => (c === 1 ? 'லைக்' : 'லைக்குகள்'),
 		storiesPublishedLabel: (c: number): string => (c === 1 ? 'கதை வெளியிடப்பட்டது' : 'கதைகள் வெளியிடப்பட்டன'),
 		publishedStories: (c: number) => n(c, 'வெளியிட்ட கதை', 'வெளியிட்ட கதைகள்'),
@@ -388,6 +389,10 @@ export const ta: Strings = {
 		share: 'பகிர்…',
 	},
 	profile: {
+		followersTitle: 'பின்தொடர்பவர்கள்',
+		followingTitle: 'பின்தொடர்கிறார்',
+		noFollowers: 'இன்னும் பின்தொடர்பவர்கள் இல்லை.',
+		noFollowing: 'இன்னும் யாரையும் பின்தொடரவில்லை.',
 		yourProfile: 'உங்கள் சுயவிவரம்',
 		guestBody: 'கதைகளை வெளியிட, பிடித்தவற்றைச் சேமிக்க, உங்கள் புள்ளிவிவரங்களைப் பார்க்க கணக்கை உருவாக்குங்கள்.',
 		yourStories: 'உங்கள் கதைகள்',

@@ -57,6 +57,7 @@ class CountsGroup(private val s: Strings) {
     fun stories(a0: Any?): String = s.t("counts.stories", listOf(a0))
     fun plays(a0: Any?): String = s.t("counts.plays", listOf(a0))
     fun followers(a0: Any?): String = s.t("counts.followers", listOf(a0))
+    fun following(a0: Any?): String = s.t("counts.following", listOf(a0))
     fun likesLabel(a0: Any?): String = s.t("counts.likesLabel", listOf(a0))
     fun storiesPublishedLabel(a0: Any?): String = s.t("counts.storiesPublishedLabel", listOf(a0))
     fun publishedStories(a0: Any?): String = s.t("counts.publishedStories", listOf(a0))
@@ -458,6 +459,10 @@ class ShareGroup(private val s: Strings) {
 
 val Strings.profile: ProfileGroup get() = ProfileGroup(this)
 class ProfileGroup(private val s: Strings) {
+    val followersTitle: String get() = s.t("profile.followersTitle")
+    val followingTitle: String get() = s.t("profile.followingTitle")
+    val noFollowers: String get() = s.t("profile.noFollowers")
+    val noFollowing: String get() = s.t("profile.noFollowing")
     val yourProfile: String get() = s.t("profile.yourProfile")
     val guestBody: String get() = s.t("profile.guestBody")
     val yourStories: String get() = s.t("profile.yourStories")

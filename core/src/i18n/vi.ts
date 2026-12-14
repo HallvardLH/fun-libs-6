@@ -57,6 +57,7 @@ export const vi: Strings = {
 		stories: (c: number) => n(c, 'truyện'),
 		plays: (c: string) => `${c} lượt chơi`,
 		followers: (c: number) => n(c, 'người theo dõi'),
+		following: (c: number) => `đang theo dõi ${c}`,
 		likesLabel: (): string => 'lượt thích',
 		storiesPublishedLabel: (): string => 'truyện đã đăng',
 		publishedStories: (c: number) => n(c, 'truyện đã đăng'),
@@ -375,6 +376,10 @@ export const vi: Strings = {
 		share: 'Chia sẻ…',
 	},
 	profile: {
+		followersTitle: 'Người theo dõi',
+		followingTitle: 'Đang theo dõi',
+		noFollowers: 'Chưa có người theo dõi.',
+		noFollowing: 'Chưa theo dõi ai.',
 		yourProfile: 'Hồ sơ của bạn',
 		guestBody: 'Tạo tài khoản để đăng truyện, lưu truyện yêu thích và xem thống kê của bạn.',
 		yourStories: 'Truyện của bạn',

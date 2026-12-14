@@ -57,6 +57,7 @@ export const ms: Strings = {
 		stories: (c: number) => n(c, 'cerita'),
 		plays: (c: string) => `${c} kali dimainkan`,
 		followers: (c: number) => n(c, 'pengikut'),
+		following: (c: number) => `${c} mengikuti`,
 		likesLabel: (): string => 'suka',
 		storiesPublishedLabel: (): string => 'cerita diterbitkan',
 		publishedStories: (c: number) => n(c, 'cerita diterbitkan'),
@@ -375,6 +376,10 @@ export const ms: Strings = {
 		share: 'Kongsi…',
 	},
 	profile: {
+		followersTitle: 'Pengikut',
+		followingTitle: 'Mengikuti',
+		noFollowers: 'Belum ada pengikut.',
+		noFollowing: 'Belum mengikuti sesiapa.',
 		yourProfile: 'Profil anda',
 		guestBody: 'Cipta akaun untuk menerbitkan cerita, menyimpan kegemaran anda dan melihat statistik anda.',
 		yourStories: 'Cerita anda',

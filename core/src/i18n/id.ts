@@ -57,6 +57,7 @@ export const id: Strings = {
 		stories: (c: number) => n(c, 'cerita'),
 		plays: (c: string) => `${c} kali main`,
 		followers: (c: number) => n(c, 'pengikut'),
+		following: (c: number) => `${c} mengikuti`,
 		likesLabel: (): string => 'suka',
 		storiesPublishedLabel: (): string => 'cerita diterbitkan',
 		publishedStories: (c: number) => n(c, 'cerita diterbitkan'),
@@ -375,6 +376,10 @@ export const id: Strings = {
 		share: 'Bagikan…',
 	},
 	profile: {
+		followersTitle: 'Pengikut',
+		followingTitle: 'Mengikuti',
+		noFollowers: 'Belum ada pengikut.',
+		noFollowing: 'Belum mengikuti siapa pun.',
 		yourProfile: 'Profilmu',
 		guestBody: 'Bikin akun untuk menerbitkan cerita, menyimpan favoritmu, dan melihat statistikmu.',
 		yourStories: 'Ceritamu',

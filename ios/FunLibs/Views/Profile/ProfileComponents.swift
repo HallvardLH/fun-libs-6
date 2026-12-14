@@ -147,22 +147,32 @@ struct ProfilePrivateBadge: View {
 	}
 }
 
+/// Someone's follower and following counts, shown in `ProfileHero` and opening the lists behind them.
+nonisolated struct FollowCounts: Hashable, Sendable {
+	let userID: String
+	let followers: Int
+	let following: Int
+}
+
 /// The coloured profile header: avatar, name, Plus badge and a subtitle. Like the Expo app's `ProfileHero`.
+/// With `follows`, the subtitle is "12 followers · 4 following", each half opening its list.
 struct ProfileHero: View {
 	let name: String
 	let spec: AvatarSpec
 	let official: Bool
 	let subtitle: String?
+	let follows: FollowCounts?
 	let editable: Bool
 	let plus: Bool
 	@Environment(AppRouter.self) private var router
 	@Environment(\.str) private var str
 
-	init(name: String, spec: AvatarSpec, official: Bool = false, subtitle: String? = nil, editable: Bool = false, plus: Bool = false) {
+	init(name: String, spec: AvatarSpec, official: Bool = false, subtitle: String? = nil, follows: FollowCounts? = nil, editable: Bool = false, plus: Bool = false) {
 		self.name = name
 		self.spec = spec
 		self.official = official
 		self.subtitle = subtitle
+		self.follows = follows
 		self.editable = editable
 		self.plus = plus
 	}
@@ -199,7 +209,18 @@ struct ProfileHero: View {
 					.lineLimit(1)
 					.minimumScaleFactor(0.6)
 					.accessibilityAddTraits(.isHeader)
-				if let subtitle, !subtitle.isEmpty {
+				if let follows {
+					HStack(spacing: 6) {
+						followLink(str.counts.followers(follows.followers), route: .follows(userID: follows.userID, following: false))
+						Text("·")
+							.accessibilityHidden(true)
+						followLink(str.counts.following(follows.following), route: .follows(userID: follows.userID, following: true))
+					}
+					.font(.subheadline.weight(.semibold))
+					.foregroundStyle(ink.opacity(0.85))
+					.lineLimit(1)
+					.minimumScaleFactor(0.7)
+				} else if let subtitle, !subtitle.isEmpty {
 					Text(subtitle)
 						.font(.subheadline.weight(.semibold))
 						.foregroundStyle(ink.opacity(0.85))
@@ -223,6 +244,16 @@ struct ProfileHero: View {
 		.shadow(color: plus ? ProfilePalette.gold.opacity(0.6) : Color.clear, radius: 16, y: 4)
 		.padding(.horizontal, 16)
 		.padding(.top, 4)
+	}
+
+	private func followLink(_ text: String, route: Route) -> some View {
+		Button {
+			router.push(route)
+		} label: {
+			Text(text)
+				.contentShape(.rect)
+		}
+		.buttonStyle(.plain)
 	}
 
 	/// The highlighter stripes behind the name.

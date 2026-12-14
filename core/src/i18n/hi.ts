@@ -58,6 +58,7 @@ export const hi: Strings = {
 		stories: (c: number) => n(c, 'कहानी', 'कहानियाँ'),
 		plays: (c: string) => `${c} प्ले`,
 		followers: (c: number) => n(c, 'फ़ॉलोअर', 'फ़ॉलोअर'),
+		following: (c: number) => `${c} फ़ॉलोइंग`,
 		likesLabel: (c: number): string => (c === 1 ? 'लाइक' : 'लाइक'),
 		storiesPublishedLabel: (c: number): string => (c === 1 ? 'कहानी पब्लिश की' : 'कहानियाँ पब्लिश कीं'),
 		publishedStories: (c: number) => n(c, 'पब्लिश की गई कहानी', 'पब्लिश की गई कहानियाँ'),
@@ -377,6 +378,10 @@ export const hi: Strings = {
 		share: 'शेयर करें…',
 	},
 	profile: {
+		followersTitle: 'फ़ॉलोअर',
+		followingTitle: 'फ़ॉलोइंग',
+		noFollowers: 'अभी कोई फ़ॉलोअर नहीं।',
+		noFollowing: 'अभी किसी को फ़ॉलो नहीं कर रहे।',
 		yourProfile: 'आपकी प्रोफ़ाइल',
 		guestBody: 'कहानियाँ पब्लिश करने, अपनी पसंदीदा सेव करने और अपने आँकड़े देखने के लिए अकाउंट बनाएँ।',
 		yourStories: 'आपकी कहानियाँ',

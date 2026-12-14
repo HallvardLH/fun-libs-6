@@ -58,6 +58,7 @@ export const zh: Strings = {
 		stories: (c: number) => n(c, '故事'),
 		plays: (c: string) => `${c} 次游玩`,
 		followers: (c: number) => `${c} 位粉丝`,
+		following: (c: number) => `关注 ${c} 人`,
 		likesLabel: (c: number): string => (c === 1 ? '个赞' : '个赞'),
 		storiesPublishedLabel: (c: number): string => (c === 1 ? '个已发布故事' : '个已发布故事'),
 		publishedStories: (c: number) => n(c, '已发布的故事'),
@@ -377,6 +378,10 @@ export const zh: Strings = {
 		share: '分享……',
 	},
 	profile: {
+		followersTitle: '粉丝',
+		followingTitle: '关注',
+		noFollowers: '还没有粉丝。',
+		noFollowing: '还没有关注任何人。',
 		yourProfile: '我的主页',
 		guestBody: '注册账号就能发布故事、收藏喜欢的故事，还能查看你的数据。',
 		yourStories: '我的故事',

@@ -58,6 +58,7 @@ export const en = {
 		stories: (c: number) => n(c, 'story', 'stories'),
 		plays: (c: string) => `${c} plays`,
 		followers: (c: number) => n(c, 'follower', 'followers'),
+		following: (c: number) => `${c} following`,
 		likesLabel: (c: number): string => (c === 1 ? 'like' : 'likes'),
 		storiesPublishedLabel: (c: number): string => (c === 1 ? 'story published' : 'stories published'),
 		publishedStories: (c: number) => n(c, 'published story', 'published stories'),
@@ -377,6 +378,10 @@ export const en = {
 		share: 'Share…',
 	},
 	profile: {
+		followersTitle: 'Followers',
+		followingTitle: 'Following',
+		noFollowers: 'No followers yet.',
+		noFollowing: 'Not following anyone yet.',
 		yourProfile: 'Your profile',
 		guestBody: 'Create an account to publish stories, save your favourites and see your stats.',
 		yourStories: 'Your stories',

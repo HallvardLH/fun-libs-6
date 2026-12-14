@@ -57,6 +57,7 @@ export const de: Strings = {
 		stories: (c: number) => n(c, 'Geschichte', 'Geschichten'),
 		plays: (c: string) => `${c} Runden`,
 		followers: (c: number) => n(c, 'Follower', 'Follower'),
+		following: (c: number) => `${c} gefolgt`,
 		likesLabel: (): string => 'Likes',
 		storiesPublishedLabel: (c: number): string => (c === 1 ? 'Geschichte veröffentlicht' : 'Geschichten veröffentlicht'),
 		publishedStories: (c: number) => n(c, 'veröffentlichte Geschichte', 'veröffentlichte Geschichten'),
@@ -376,6 +377,10 @@ export const de: Strings = {
 		share: 'Teilen …',
 	},
 	profile: {
+		followersTitle: 'Follower',
+		followingTitle: 'Gefolgt',
+		noFollowers: 'Noch keine Follower.',
+		noFollowing: 'Folgt noch niemandem.',
 		yourProfile: 'Dein Profil',
 		guestBody: 'Erstelle ein Konto, um Geschichten zu veröffentlichen, deine Favoriten zu speichern und deine Statistiken zu sehen.',
 		yourStories: 'Deine Geschichten',

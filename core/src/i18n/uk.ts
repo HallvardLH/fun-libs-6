@@ -68,6 +68,7 @@ export const uk: Strings = {
 		stories: (c: number) => n(c, 'історія', 'історії', 'історій'),
 		plays: (c: string) => plays(c),
 		followers: (c: number) => n(c, 'підписник', 'підписники', 'підписників'),
+		following: (c: number) => n(c, 'підписка', 'підписки', 'підписок'),
 		likesLabel: (c: number): string => pick(c, 'вподобання', 'вподобання', 'вподобань'),
 		storiesPublishedLabel: (c: number): string => pick(c, 'опублікована історія', 'опубліковані історії', 'опублікованих історій'),
 		publishedStories: (c: number) => n(c, 'опублікована історія', 'опубліковані історії', 'опублікованих історій'),
@@ -388,6 +389,10 @@ export const uk: Strings = {
 		share: 'Поділитися…',
 	},
 	profile: {
+		followersTitle: 'Підписники',
+		followingTitle: 'Підписки',
+		noFollowers: 'Поки немає підписників.',
+		noFollowing: 'Підписок поки немає.',
 		yourProfile: 'Твій профіль',
 		guestBody: 'Створи акаунт, щоб публікувати історії, зберігати улюблені й дивитися свою статистику.',
 		yourStories: 'Твої історії',

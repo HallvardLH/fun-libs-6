@@ -183,7 +183,8 @@ private struct MyProfileView: View {
 			ProfileHero(
 				name: name,
 				spec: spec,
-				subtitle: stats.map { str.counts.followers($0.followers) } ?? str.profile.yourProfile,
+				subtitle: str.profile.yourProfile,
+				follows: stats.map { FollowCounts(userID: userID, followers: $0.followers, following: $0.following) },
 				editable: true,
 				plus: purchases.plus
 			)

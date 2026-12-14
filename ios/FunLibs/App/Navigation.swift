@@ -27,6 +27,8 @@ enum Route: Hashable {
 	case partySetup(Lib)
 	/// `/user/[id]`
 	case user(id: String)
+	/// Who follows someone (`following: false`) or whom they follow, opened from the counts in their profile header.
+	case follows(userID: String, following: Bool)
 	/// The published plays feed, or the plays of one story ("See how others played it").
 	case plays(libID: Int?, title: String?)
 	case search
@@ -107,6 +109,7 @@ struct RouteDestination: View {
 		case .play(let lib, let mode, let party): GameScreen(lib: lib, mode: mode, party: party)
 		case .partySetup(let lib): PartySetupScreen(lib: lib)
 		case .user(let id): UserScreen(userID: id)
+		case .follows(let userID, let following): FollowListScreen(userID: userID, following: following)
 		case .plays(let libID, let title): PlaysScreen(libID: libID, title: title)
 		case .search: SearchScreen()
 		case .drafts: DraftsScreen()

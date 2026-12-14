@@ -57,6 +57,7 @@ export const sv: Strings = {
 		stories: (c: number) => n(c, 'berättelse', 'berättelser'),
 		plays: (c: string) => `${c} omgångar`,
 		followers: (c: number) => n(c, 'följare', 'följare'),
+		following: (c: number) => `följer ${c}`,
 		likesLabel: (c: number): string => (c === 1 ? 'gillning' : 'gillningar'),
 		storiesPublishedLabel: (c: number): string => (c === 1 ? 'publicerad berättelse' : 'publicerade berättelser'),
 		publishedStories: (c: number) => n(c, 'publicerad berättelse', 'publicerade berättelser'),
@@ -376,6 +377,10 @@ export const sv: Strings = {
 		share: 'Dela…',
 	},
 	profile: {
+		followersTitle: 'Följare',
+		followingTitle: 'Följer',
+		noFollowers: 'Inga följare än.',
+		noFollowing: 'Följer ingen än.',
 		yourProfile: 'Din profil',
 		guestBody: 'Skapa ett konto för att publicera berättelser, spara dina favoriter och se din statistik.',
 		yourStories: 'Dina berättelser',

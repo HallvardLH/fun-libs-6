@@ -59,6 +59,7 @@ export const th: Strings = {
 		stories: (c: number) => n(c, 'เรื่อง'),
 		plays: (c: string) => `${c} ครั้ง`,
 		followers: (c: number) => `ผู้ติดตาม ${c} คน`,
+		following: (c: number) => `กำลังติดตาม ${c} คน`,
 		likesLabel: (c: number): string => (c === 1 ? 'ถูกใจ' : 'ถูกใจ'),
 		storiesPublishedLabel: (c: number): string => (c === 1 ? 'เรื่องที่เผยแพร่' : 'เรื่องที่เผยแพร่'),
 		publishedStories: (c: number) => `เผยแพร่แล้ว ${n(c, 'เรื่อง')}`,
@@ -378,6 +379,10 @@ export const th: Strings = {
 		share: 'แชร์…',
 	},
 	profile: {
+		followersTitle: 'ผู้ติดตาม',
+		followingTitle: 'กำลังติดตาม',
+		noFollowers: 'ยังไม่มีผู้ติดตาม',
+		noFollowing: 'ยังไม่ได้ติดตามใคร',
 		yourProfile: 'โปรไฟล์ของคุณ',
 		guestBody: 'สร้างบัญชีเพื่อเผยแพร่เรื่อง เก็บเรื่องโปรด และดูสถิติของคุณ',
 		yourStories: 'เรื่องของคุณ',
