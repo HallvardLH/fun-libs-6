@@ -103,8 +103,8 @@ struct PlayTab: View {
 			}
 		}
 		.animation(.smooth, value: scrolledDown)
-		.navigationBarTitleDisplayMode(.inline)
-		.toolbar { toolbar }
+		// No navigation bar: the store and moderation buttons sit beside the title, in the header.
+		.toolbar(.hidden, for: .navigationBar)
 		.task(id: feedKey) { await loadFeed() }
 		.task { await loadLookups() }
 		.onChange(of: FeedEvents.shared.stories) {
@@ -146,17 +146,28 @@ struct PlayTab: View {
 
 	private var header: some View {
 		VStack(alignment: .leading, spacing: 12) {
-			// "Good evening" on top, then the title, like the AI tab's heading.
-			VStack(alignment: .leading, spacing: 4) {
-				Text(greeting.uppercased())
-					.font(.footnote.weight(.bold))
-					.foregroundStyle(Color.ink2)
-				Text(str.play.title)
-					.font(.largeTitle.weight(.heavy))
-					.foregroundStyle(Color.ink)
-					.accessibilityAddTraits(.isHeader)
+			// "Good evening" on top, then the title, like the AI tab's heading, with the store and moderation
+			// buttons beside them. Both lines shrink to fit rather than wrap, for languages with long words.
+			HStack(spacing: 8) {
+				VStack(alignment: .leading, spacing: 4) {
+					Text(greeting.uppercased())
+						.font(.footnote.weight(.bold))
+						.foregroundStyle(Color.ink2)
+						.lineLimit(1)
+						.minimumScaleFactor(0.7)
+					Text(str.play.title)
+						.font(.largeTitle.weight(.heavy))
+						.foregroundStyle(Color.ink)
+						.lineLimit(1)
+						.minimumScaleFactor(0.35)
+						.accessibilityAddTraits(.isHeader)
+				}
+				.frame(maxWidth: .infinity, alignment: .leading)
+				headerButtons
 			}
-			.padding(.horizontal, 20)
+			.padding(.leading, 20)
+			.padding(.trailing, 16)
+			.padding(.top, 12)
 
 			// Search first, with the sort and filter button beside it, like the Expo app.
 			HStack(spacing: 8) {
@@ -290,46 +301,51 @@ struct PlayTab: View {
 		}
 	}
 
-	@ToolbarContentBuilder
-	private var toolbar: some ToolbarContent {
-		// Kids mode has no profile, so its settings open from here. Everyone else finds them under
-		// Profile's gear: the app has no side menu. Moderators and admins get the moderation screen here instead.
-		if age.isKid {
-			ToolbarItem(placement: .topBarLeading) {
-				Button { menuOpen = true } label: {
-					Label(str.common.openMenu, systemImage: "gearshape")
+	/// The buttons beside the title. Kids mode has no profile, so its settings open from here; everyone else finds
+	/// them under Profile's gear. Moderators and admins get the moderation screen, left of the store. On a phone the
+	/// store is a labelled button; on iPad it's a tab (`SideBarTabs`).
+	@ViewBuilder
+	private var headerButtons: some View {
+		HStack(spacing: 8) {
+			if age.isKid {
+				iconButton(str.common.openMenu, systemImage: "gearshape") { menuOpen = true }
+				iconButton(str.play.store, systemImage: "bag") { router.push(.store) }
+			} else {
+				if session.isModerator {
+					iconButton(str.moderation.title, systemImage: "checkmark.shield") { router.push(.moderation) }
 				}
-			}
-		} else if session.isModerator {
-			ToolbarItem(placement: .topBarLeading) {
-				Button { router.push(.moderation) } label: {
-					Label(str.moderation.title, systemImage: "checkmark.shield")
-				}
-			}
-		}
-		// On a phone the store opens from a labelled button at the top right. Profile is a tab, so there's no
-		// avatar button here. On iPad the store is a tab (`SideBarTabs`); Kids mode keeps it as a bag.
-		if age.isKid {
-			ToolbarItem(placement: .topBarTrailing) {
-				Button { router.push(.store) } label: {
-					Label(str.play.store, systemImage: "bag")
-				}
-			}
-		} else if sizeClass != .regular {
-			ToolbarItem(placement: .topBarTrailing) {
-				// An icon and the word, as one label: a toolbar shows a plain Label as just its icon.
-				Button { router.push(.store) } label: {
-					HStack(spacing: 6) {
-						Image(systemName: "bag")
-						Text(str.store.title)
+				if sizeClass != .regular {
+					Button { router.push(.store) } label: {
+						HStack(spacing: 6) {
+							Image(systemName: "bag")
+							Text(str.store.title)
+								.lineLimit(1)
+						}
+						.fontWeight(.semibold)
+						.foregroundStyle(Color.ink)
+						.frame(height: 44)
+						.padding(.horizontal, 6)
 					}
-					.fontWeight(.semibold)
-					.padding(.horizontal, 4)
+					.buttonStyle(.glass)
+					.accessibilityLabel(str.store.title)
 				}
-				.accessibilityLabel(str.store.title)
 			}
 		}
+		.fixedSize()
 	}
+
+	private func iconButton(_ label: String, systemImage: String, action: @escaping () -> Void) -> some View {
+		Button(action: action) {
+			Image(systemName: systemImage)
+				.font(.body.weight(.semibold))
+				.foregroundStyle(Color.ink)
+				.frame(width: 44, height: 44)
+		}
+		.buttonStyle(.glass)
+		.buttonBorderShape(.circle)
+		.accessibilityLabel(label)
+	}
+
 
 	// MARK: - Loading
 

@@ -46,8 +46,6 @@ import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.SmallFloatingActionButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -70,6 +68,11 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.windowInsetsTopHeight
 import app.funlibs.app.Entry
 import app.funlibs.app.LocalRouter
 import app.funlibs.app.LocalWide
@@ -185,32 +188,8 @@ fun PlayTab() {
     androidx.compose.material3.Scaffold(
         containerColor = Fun.colors.ground,
         contentWindowInsets = androidx.compose.foundation.layout.WindowInsets(0, 0, 0, 0),
-        topBar = {
-            TopAppBar(
-                title = {},
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Fun.colors.ground, scrolledContainerColor = Fun.colors.ground),
-                navigationIcon = {
-                    // Kids mode has no profile, so its settings open from here. Moderators and admins get the
-                    // moderation screen here instead.
-                    if (age.isKid) {
-                        IconButton(onClick = { menuOpen = true }) { Icon(Icons.Outlined.Settings, contentDescription = str.common.openMenu, tint = Fun.colors.ink) }
-                    } else if (session.isModerator) {
-                        IconButton(onClick = { router.push(Route.Moderation) }) { Icon(Icons.Outlined.VerifiedUser, contentDescription = str.moderation.title, tint = Fun.colors.ink) }
-                    }
-                },
-                actions = {
-                    // On a phone the store opens from a labelled button at the top right. On tablets the store is a tab.
-                    if (age.isKid) {
-                        IconButton(onClick = { router.push(Route.Store) }) { Icon(Icons.Outlined.ShoppingBag, contentDescription = str.play.store, tint = Fun.colors.ink) }
-                    } else if (!wide) {
-                        TextButton(onClick = { router.push(Route.Store) }) {
-                            Icon(Icons.Outlined.ShoppingBag, contentDescription = null, tint = Fun.colors.ink, modifier = Modifier.size(20.dp))
-                            Text(str.store.title, fontWeight = FontWeight.SemiBold, color = Fun.colors.ink, modifier = Modifier.padding(start = 6.dp))
-                        }
-                    }
-                },
-            )
-        },
+        // No top bar: the store and moderation buttons sit beside the title, in the header.
+        topBar = { Spacer(Modifier.windowInsetsTopHeight(androidx.compose.foundation.layout.WindowInsets.statusBars)) },
         floatingActionButton = {
             AnimatedVisibility(scrolledDown, enter = scaleIn() + fadeIn(), exit = scaleOut() + fadeOut()) {
                 SmallFloatingActionButton(
@@ -249,6 +228,7 @@ fun PlayTab() {
                         onSegment = { segment = it },
                         onOpenFilters = { filtersOpen = true },
                         onFilters = { feedFilters[feedTab] = it },
+                        onMenu = { menuOpen = true },
                     )
                 }
                 if (shownSegment == PlaySegment.packs) {
@@ -285,6 +265,7 @@ private fun PlayHeader(
     onSegment: (PlaySegment) -> Unit,
     onOpenFilters: () -> Unit,
     onFilters: (FeedFilters) -> Unit,
+    onMenu: () -> Unit,
 ) {
     val router = LocalRouter.current
     val age = LocalAge.current
@@ -294,11 +275,31 @@ private fun PlayHeader(
         Modifier.widthIn(max = feedMaxWidth).fillMaxWidth().padding(top = 4.dp, bottom = if (showChips) 0.dp else 14.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        // "Good evening" on top, then the title, like the AI tab's heading.
-        Column(Modifier.padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            // Just "Good evening", without the username.
-            Text(str.play.greeting(Calendar.getInstance().get(Calendar.HOUR_OF_DAY)).uppercase(), style = FunType.footnote, fontWeight = FontWeight.Bold, color = Fun.colors.ink2)
-            Text(str.play.title, style = FunType.largeTitle, color = Fun.colors.ink, modifier = Modifier.semantics { heading() })
+        // "Good evening" on top, then the title, like the AI tab's heading, with the store and moderation buttons
+        // beside them. Both lines shrink to fit rather than wrap, for languages with long words.
+        Row(Modifier.padding(start = 20.dp, end = 12.dp, top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                // Just "Good evening", without the username.
+                Text(
+                    str.play.greeting(Calendar.getInstance().get(Calendar.HOUR_OF_DAY)).uppercase(),
+                    style = FunType.footnote,
+                    fontWeight = FontWeight.Bold,
+                    color = Fun.colors.ink2,
+                    maxLines = 1,
+                    softWrap = false,
+                    autoSize = TextAutoSize.StepBased(minFontSize = 9.sp, maxFontSize = FunType.footnote.fontSize),
+                )
+                Text(
+                    str.play.title,
+                    style = FunType.largeTitle,
+                    color = Fun.colors.ink,
+                    maxLines = 1,
+                    softWrap = false,
+                    autoSize = TextAutoSize.StepBased(minFontSize = 12.sp, maxFontSize = FunType.largeTitle.fontSize),
+                    modifier = Modifier.semantics { heading() },
+                )
+            }
+            HeaderButtons(onMenu)
         }
         // Search first, with the sort and filter button beside it.
         Row(Modifier.padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -341,6 +342,35 @@ private fun PlayHeader(
             }
         }
         if (showChips) Chips(filters, onFilters)
+    }
+}
+
+/**
+ * The buttons beside the title. Kids mode has no profile, so its settings open from here; moderators and admins
+ * get the moderation screen, left of the store. On a phone the store is a labelled button; on tablets it's a tab.
+ */
+@Composable
+private fun HeaderButtons(onMenu: () -> Unit) {
+    val router = LocalRouter.current
+    val age = LocalAge.current
+    val session = LocalSession.current
+    val wide = LocalWide.current
+    val str = LocalStrings.current
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        if (age.isKid) {
+            IconButton(onClick = onMenu) { Icon(Icons.Outlined.Settings, contentDescription = str.common.openMenu, tint = Fun.colors.ink) }
+            IconButton(onClick = { router.push(Route.Store) }) { Icon(Icons.Outlined.ShoppingBag, contentDescription = str.play.store, tint = Fun.colors.ink) }
+        } else {
+            if (session.isModerator) {
+                IconButton(onClick = { router.push(Route.Moderation) }) { Icon(Icons.Outlined.VerifiedUser, contentDescription = str.moderation.title, tint = Fun.colors.ink) }
+            }
+            if (!wide) {
+                TextButton(onClick = { router.push(Route.Store) }) {
+                    Icon(Icons.Outlined.ShoppingBag, contentDescription = null, tint = Fun.colors.ink, modifier = Modifier.size(20.dp))
+                    Text(str.store.title, fontWeight = FontWeight.SemiBold, color = Fun.colors.ink, maxLines = 1, modifier = Modifier.padding(start = 6.dp))
+                }
+            }
+        }
     }
 }
 
