@@ -210,11 +210,18 @@ export function storyText(lib: ParsedLib, userInput?: string[]): string {
 	return storySegments(lib, userInput).map((s) => s.text).join('');
 }
 
-/** The opening of a lib with blanks marked, for card previews: ["One ", null, " afternoon"…]. */
+/**
+ * The opening of a lib with blanks marked, for card previews: ["One ", null, " afternoon"…]. Line breaks become
+ * spaces, so a story that opens with a short line or a blank line still fills the preview's lines with text.
+ */
 export function previewSegments(lib: ParsedLib, maxSegments = 9): (string | null)[] {
 	// Some languages keep hidden markers in the story text (Russian case markers); previews show it without them.
 	const clean = (rulesFor(lib.language_code) as { clean?: (text: string) => string } | null)?.clean ?? ((t: string) => t);
-	return lib.parsed_text.slice(0, maxSegments).map((t, i) => (i % 2 === 1 ? null : clean(t)));
+	const flat = (t: string) => t.replace(/[ \t]*(\r?\n[ \t]*)+/g, ' ');
+	return lib.parsed_text
+		.slice(0, maxSegments)
+		.map((t, i) => (i % 2 === 1 ? null : flat(clean(t))))
+		.map((t, i) => (i === 0 && t !== null ? t.trimStart() : t));
 }
 
 function closestKey(baseForm: string, keys: string[]): string {

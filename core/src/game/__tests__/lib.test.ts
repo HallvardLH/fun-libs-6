@@ -54,6 +54,11 @@ describe('playing', () => {
 		expect(previewSegments(lib, 3)).toEqual(['One ', null, ' day, ']);
 	});
 
+	it('turns line breaks into spaces in previews', () => {
+		const lines = parseTextToLib('\nThis year, I, (Name), promise to:\n\n1. (Verb) more');
+		expect(previewSegments(lines, 5)).toEqual(['This year, I, ', null, ', promise to: 1. ', null, ' more']);
+	});
+
 	it('strips repeat numbers for display', () => {
 		expect(displayPrompt('Body part 1')).toBe('Body part');
 	});
