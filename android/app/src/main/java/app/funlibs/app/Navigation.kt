@@ -30,6 +30,7 @@ import app.funlibs.views.game.PartySetupScreen
 import app.funlibs.views.moderation.ModerationLogScreen
 import app.funlibs.views.moderation.ModerationScreen
 import app.funlibs.views.moderation.TeamScreen
+import app.funlibs.views.play.PackScreen
 import app.funlibs.views.play.PlayTab
 import app.funlibs.views.play.PlaysScreen
 import app.funlibs.views.play.SearchScreen
@@ -60,6 +61,9 @@ sealed interface Route {
 
     /** A story already in hand: party, test and AI games, or a feed card. */
     data class Play(val lib: Lib, val mode: GameMode = GameMode.solo, val party: PartyConfig? = null) : Route
+
+    /** One story pack: what it is and its stories, opened from its card in the Packs segment. */
+    data class Pack(val pack: PackID) : Route
 
     /** `/party/setup` */
     data class PartySetup(val lib: Lib) : Route
@@ -115,7 +119,7 @@ class AppRouter {
     var tab by mutableStateOf(MainTab.play)
     val stacks: Map<MainTab, BackStack> = MainTab.entries.associateWith { backStackOf(Route.Root(it)) }
 
-    /** Set to open the Play tab on a pack (the store's "See stories"). */
+    /** Set to open a pack's screen in the Play tab (the store's "See stories"). */
     var openPack by mutableStateOf<PackID?>(null)
 
     /** Set by "Save" at the end of a test play: the Create tab opens its share sheet, then clears it. */
@@ -202,6 +206,7 @@ fun RouteDestination(route: Route) {
             MainTab.profile -> ProfileTab()
         }
         is Route.LibById -> LibLoaderScreen(route.id, route.pack)
+        is Route.Pack -> PackScreen(route.pack)
         is Route.Play -> GameScreen(route.lib, route.mode, route.party)
         is Route.PartySetup -> PartySetupScreen(route.lib)
         is Route.User -> UserScreen(route.id)

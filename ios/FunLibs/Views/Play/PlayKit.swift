@@ -136,6 +136,17 @@ enum PackActions {
 		return await PurchaseService.prices(for: [id])[id]
 	}
 
+	/// Several packs' prices at once, for the pack list. Packs the store hasn't priced are left out.
+	static func prices(_ packs: [PackID]) async -> [PackID: String] {
+		guard !packs.isEmpty else { return [:] }
+		let found = await PurchaseService.prices(for: packs.map { PurchaseService.Products.pack($0) })
+		var result: [PackID: String] = [:]
+		for pack in packs {
+			if let price = found[PurchaseService.Products.pack(pack)] { result[pack] = price }
+		}
+		return result
+	}
+
 	/// Asks a grown-up in Kids mode, then buys. Returns true when bought, and what to tell the buyer.
 	static func buy(_ pack: PackID, strings: Strings) async -> (bought: Bool, notice: BrowseNotice?) {
 		guard await ParentalGate.shared.ask() else { return (false, nil) }

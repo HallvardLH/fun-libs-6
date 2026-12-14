@@ -23,6 +23,8 @@ enum Route: Hashable {
 	case lib(id: Int, pack: PackID? = nil)
 	/// A story already in hand: party, test and AI games, or a feed card.
 	case play(Lib, mode: GameMode = .solo, party: PartyConfig? = nil)
+	/// One story pack: what it is and its stories, opened from its card in the Packs segment.
+	case pack(PackID)
 	/// `/party/setup`
 	case partySetup(Lib)
 	/// `/user/[id]`
@@ -61,7 +63,7 @@ enum MainTab: Hashable {
 final class AppRouter {
 	var tab: MainTab = .play
 	var paths: [MainTab: [Route]] = [:]
-	/// Set to open the Play tab on a pack (the store's "See stories").
+	/// Set to open a pack's screen in the Play tab (the store's "See stories").
 	var openPack: PackID?
 	/// Set by "Save" at the end of a test play: the Create tab opens its share sheet, then clears it.
 	var openShareSheet = false
@@ -107,6 +109,7 @@ struct RouteDestination: View {
 		switch route {
 		case .lib(let id, let pack): LibLoaderScreen(id: id, pack: pack)
 		case .play(let lib, let mode, let party): GameScreen(lib: lib, mode: mode, party: party)
+		case .pack(let pack): PackScreen(pack: pack)
 		case .partySetup(let lib): PartySetupScreen(lib: lib)
 		case .user(let id): UserScreen(userID: id)
 		case .follows(let userID, let following): FollowListScreen(userID: userID, following: following)

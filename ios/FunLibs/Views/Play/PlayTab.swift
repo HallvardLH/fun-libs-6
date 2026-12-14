@@ -20,8 +20,6 @@ struct PlayTab: View {
 	@State private var segment: PlaySegment = .funlibs
 	/// Filters for each feed, kept while the app runs (the Expo app's filter store).
 	@State private var filters: [FeedTab: FeedFilters] = [:]
-	/// The pack picked in the Packs segment; nil shows the first one.
-	@State private var pack: PackID?
 	@State private var loader = FeedLoader<Lib>()
 	@State private var usedTags: [String] = []
 	@State private var languageCounts: [API.LanguageCount] = []
@@ -56,7 +54,7 @@ struct PlayTab: View {
 			VStack(alignment: .leading, spacing: 0) {
 				header
 				if shownSegment == .packs {
-					PackSection(picked: $pack, reloadToken: packsReload)
+					PackSection(reloadToken: packsReload)
 				} else {
 					FeedRows(
 						loader: loader,
@@ -119,7 +117,7 @@ struct PlayTab: View {
 			guard let opened else { return }
 			router.openPack = nil
 			segment = .packs
-			pack = opened
+			router.paths[.play, default: []].append(.pack(opened))
 		}
 		.onChange(of: router.openPlays != nil, initial: true) { _, hasPlays in
 			guard hasPlays, let target = router.openPlays else { return }
@@ -186,7 +184,6 @@ struct PlayTab: View {
 
 			Picker(str.play.title, selection: Binding(get: { shownSegment }, set: { new in
 				segment = new
-				pack = nil
 			})) {
 				Text(str.play.funLibs).tag(PlaySegment.funlibs)
 				if !age.isKid {
