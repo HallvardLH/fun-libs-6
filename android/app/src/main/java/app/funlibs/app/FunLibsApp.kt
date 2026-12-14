@@ -296,7 +296,12 @@ private fun Tabs() {
             unselectedTextColor = c.ink2,
         ),
     )
+    // The game, a story loading for it, and party setup have no tab bar, like iOS. Under the keyboard the bar
+    // would still take its height, leaving a gap between the game's Back and Next row and the keyboard.
+    val top = router.stack(router.tab).lastOrNull()?.route
+    val immersive = top is Route.Play || top is Route.LibById || top is Route.PartySetup
     NavigationSuiteScaffold(
+        layoutType = if (immersive) NavigationSuiteType.None else NavigationSuiteScaffoldDefaults.calculateFromAdaptiveInfo(adaptive),
         navigationSuiteItems = {
             items.forEach { item ->
                 item(
