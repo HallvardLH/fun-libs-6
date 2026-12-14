@@ -42,6 +42,10 @@ object Core {
         bridge?.let { return it }
         QuickJSLoader.init()
         val ctx = QuickJSContext.create()
+        // QuickJS measures its stack from where the context was made, and its default limit is small. A string
+        // looked up deep inside a Compose layout or draw pass then failed with "stack overflow". The main thread
+        // has 8 MB; allow half of it.
+        ctx.setMaxStackSize(4 * 1024 * 1024)
         val script = appContext.assets.open("FunLibsCore.js").bufferedReader().use { it.readText() }
         ctx.evaluate(script, "FunLibsCore.js")
         val fn = ctx.globalObject.getJSObject("FunLibsCore").getJSFunction("json")
@@ -67,9 +71,10 @@ object Core {
     fun string(language: String, path: String, args: List<Any?>): String {
         val key = "$language|$path"
         if (args.isEmpty()) stringCache[key]?.let { return it }
-        val value = (call("t", listOf(language, path, args)) as? JsonPrimitive)?.contentOrNull ?: path
-        if (args.isEmpty()) stringCache[key] = value
-        return value
+        val found = (call("t", listOf(language, path, args)) as? JsonPrimitive)?.contentOrNull
+        // A failed call shows the key, but isn't cached: the next lookup tries again.
+        if (found != null && args.isEmpty()) stringCache[key] = found
+        return found ?: path
     }
 
     fun value(language: String, path: String): JsonElement = call("value", listOf(language, path))
