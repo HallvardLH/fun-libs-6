@@ -2,16 +2,16 @@
 import SwiftUI
 import UIKit
 
-/// The anchored banner under the tabs, on every screen of the app, like Fun Libs 4 had it (its root
-/// `_layout.tsx`). It is as wide as the window and picks its own height (anchored adaptive). It shows once
-/// consent allows ads, not once "Remove ads" is owned, and never while the keyboard is up, so a tap meant
-/// for the keyboard or the text field above it can't land on the ad. It takes no room until an ad has loaded.
+/// The anchored banner at the top of the app, above every screen, the game included. Fun Libs 4 had it on
+/// every screen too (its root `_layout.tsx`, at the bottom). At the top it stays in view while typing and sits
+/// far from the keyboard, so a tap meant for a key can't land on the ad. It is as wide as the window and picks
+/// its own height (anchored adaptive). It shows once consent allows ads, not once "Remove ads" is owned, and
+/// takes no room until an ad has loaded.
 struct AdBanner: View {
 	@Environment(PurchaseStore.self) private var purchases
 	@Environment(AgeStore.self) private var age
 	/// The loaded ad's height, nil until one has loaded.
 	@State private var height: CGFloat?
-	@State private var keyboardUp = false
 
 	// Google's test unit for now. The real iOS unit from the Expo app (`src/lib/ads.native.ts`):
 	//   banner        ca-app-pub-5996643289244524/9071474453
@@ -21,7 +21,7 @@ struct AdBanner: View {
 
 	var body: some View {
 		Group {
-			if NativeAds.allowed(purchases: purchases, age: age), !keyboardUp {
+			if NativeAds.allowed(purchases: purchases, age: age) {
 				GeometryReader { proxy in
 					let size = currentOrientationAnchoredAdaptiveBanner(width: proxy.size.width)
 					BannerSlot(size: size, height: $height)
@@ -32,12 +32,6 @@ struct AdBanner: View {
 				.background(Color.ground)
 				.clipped()
 			}
-		}
-		.onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { _ in
-			keyboardUp = true
-		}
-		.onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in
-			keyboardUp = false
 		}
 	}
 }

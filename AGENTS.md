@@ -6,9 +6,26 @@ Fun Libs: one product, two native apps. `ios/` is SwiftUI (iOS 26+, Liquid Glass
 
 Background: AdMob moved from Asgeir's account to the owner's (playiagogames) in Expo app 5.0.3 (Dec 4). Only installs on 5.0.3 or later earn for the new account; on Dec 14 Play showed the latest release on 32% of installs. funlibs.app now shows a registrar parking page and won't be back for now, so Fun Libs' privacy policy and terms are copied to https://iagogames.com/fun-libs/privacy.html and https://iagogames.com/fun-libs/terms.html (static files in the `iago-games-web` repo, `public/fun-libs/`), which name Iago Games (Hetlelid Consulting) as publisher. Whimsical Works was the old publisher and is being phased out. The AdMob "Fun Libs consent" EU message (published Dec 14, with a "Do not consent" button in every country) links there.
 
-1. **Release the native apps (6.0.0) to both stores** (owner's plan, mid-December 2026). This is what moves users off the old versions; the Expo over-the-air updates (`ota/5.0.2-update-prompt`, `ota/5.0.3-privacy-url` in `../fun-libs-5`) were built but won't be published. **Before the iOS release**, switch the iOS app identity (`docs/parity.md`, "App identity"): bundle ID `com.asgalb.FunLibs` (it is still the TestFlight app `com.asgalb.FunLibs.native`, which can't update the App Store app), the real `GADApplicationIdentifier` in `ios/project.yml`, and the real ad units in `Ads.swift`, `NativeAds.swift` and `Views/Components/AdBanner.swift` (test units in Debug, like Android). Without that the iOS app earns nothing. App Store Connect already has version 6.0.0 (Prepare for Submission) with marketing URL https://iagogames.com (fixes app-ads.txt once live), support URL https://iagogames.com/contact, copyright "2026 Iago Games", and the privacy policy URL on iagogames.com. Still for the owner: ask Asgeir to keep his Fun Libs AdMob app and ad units alive until old installs fade, and agree on the income his account still gets from them.
+1. **Release the native apps (6.0.0) to both stores** (owner's plan, mid-December 2026). This is what moves users off the old versions; the Expo over-the-air updates (`ota/5.0.2-update-prompt`, `ota/5.0.3-privacy-url` in `../fun-libs-5`) were built but won't be published. Ask Asgeir to keep his Fun Libs AdMob app and ad units alive until old installs fade, and agree on the income his account still gets from them (owner).
+
+   **Before either store gets 6.0.0, every box below must be ticked. Do these first when the owner talks about releasing, and don't upload a store build while one is open.** Without them the app earns nothing, can't update the existing store listing, or sign-in breaks.
+
+   iOS (the app is still set up as the TestFlight test app):
+   - [ ] Bundle ID `com.asgalb.FunLibs` (the App Store app, id 6462502166) instead of `com.asgalb.FunLibs.native`, in `ios/project.yml`. Remake the App ID's capabilities (Sign in with Apple, push) and the CI provisioning profile for it, and add it to Supabase's Apple client IDs: `docs/sign-in-with-apple-and-google.md`.
+   - [ ] Real AdMob app ID in `ios/project.yml`: `GADApplicationIdentifier` = `ca-app-pub-5996643289244524~1404525399` (now Google's sample ID).
+   - [ ] Real ad units in Release builds, Google's test units in Debug (like Android): `Services/Ads.swift` (interstitial `…/7758392788`, rewarded `…/4725035336`, app open `…/1212953707`), `Services/NativeAds.swift` (native `…/8121330182`), `Views/Components/AdBanner.swift` (banner `…/9071474453`); all `ca-app-pub-5996643289244524/…`.
+   - [ ] App Store products set up for the real bundle ID in RevenueCat / App Store Connect (`ios/README.md`).
+   - [ ] App Store Connect: version 6.0.0 already exists with the iagogames.com marketing, support and privacy URLs and "2026 Iago Games" copyright (set Dec 14); pick the build there and submit.
+
+   Android (already uses the real package, AdMob app ID and ad units in release builds):
+   - [ ] Release signing: the Expo app's upload key in GitHub's secrets (`android/README.md`).
+   - [ ] Run it on a phone and check every screen against iOS, ads included (README, "Not done yet").
+
+   Both:
+   - [ ] Sign in with Apple and Google tested end to end (`docs/sign-in-with-apple-and-google.md`).
+   - [ ] On a release build, check that the EU consent message appears (with "Do not consent"), then that the top banner, interstitials, app-open and rewarded ads show real ads, and that the banner stays while typing.
 2. **Publish the Play privacy policy change (owner).** On Dec 14 the Play Store privacy policy was changed from an old freeprivacypolicy.com page to https://iagogames.com/fun-libs/privacy.html and sent for review. Managed publishing is on, so press Publish in Play Console's Publishing overview once Google approves it.
-3. **More ad income.** Since Dec 14 both apps show an anchored banner under the tabs on every screen, as Fun Libs 4 did (5.x showed it only on the tab screens, and banner income fell from $49 in June to $6 in November). Watch AdMob after the 6.0.0 release, and consider bidding networks (AppLovin, Meta, Unity) through AdMob mediation.
+3. **More ad income.** Since Dec 14 both apps show an anchored banner at the top of every screen, visible while typing, as Fun Libs 4 had one on every screen (5.x showed it only on the tab screens, and banner income fell from $49 in June to $6 in November). Watch AdMob after the 6.0.0 release, and consider bidding networks (AppLovin, Meta, Unity) through AdMob mediation.
 4. **funlibs.app itself.** Restore or retire the domain. If it comes back, update `funlibs-web`'s privacy and terms pages to name Iago Games, so they match the iagogames.com copies.
 
 ## The parity rule

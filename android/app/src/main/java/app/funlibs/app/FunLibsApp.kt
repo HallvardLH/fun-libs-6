@@ -19,7 +19,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountCircle
@@ -244,14 +244,14 @@ private data class TabItem(val tab: MainTab, val title: String, val icon: ImageV
  */
 @Composable
 fun MainTabs() {
-    // The banner sits under the tabs, so every screen of every tab has it, the game included. While it shows,
-    // it takes the system navigation bar's space, so the tabs above it don't pad for that bar again.
+    // The banner sits above the tabs, so every screen of every tab has it, the game included. While it shows,
+    // it takes the status bar's space, so the screens under it don't pad for that bar again.
     val banner = adBannerShown()
     Column(Modifier.fillMaxSize().background(Fun.colors.ground)) {
-        Box(Modifier.weight(1f).then(if (banner) Modifier.consumeWindowInsets(WindowInsets.navigationBars) else Modifier)) {
+        AdBanner()
+        Box(Modifier.weight(1f).then(if (banner) Modifier.consumeWindowInsets(WindowInsets.statusBars) else Modifier)) {
             Tabs()
         }
-        AdBanner()
     }
 }
 

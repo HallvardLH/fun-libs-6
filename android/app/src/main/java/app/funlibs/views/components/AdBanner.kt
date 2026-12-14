@@ -2,12 +2,9 @@ package app.funlibs.views.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.isImeVisible
-import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -35,25 +32,23 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /**
- * The anchored banner under the tabs, on every screen of the app, like Fun Libs 4 had it (its root
- * `_layout.tsx`), and like the iOS `AdBanner`. It is as wide as the window and picks its own height (anchored
- * adaptive). It shows once consent allows ads, not once "Remove ads" is owned, and never while the keyboard is
- * up, so a tap meant for the keyboard or the text field above it can't land on the ad. It takes no room until an
- * ad has loaded.
+ * The anchored banner at the top of the app, above every screen, the game included, like the iOS `AdBanner`.
+ * Fun Libs 4 had it on every screen too (its root `_layout.tsx`, at the bottom). At the top it stays in view
+ * while typing and sits far from the keyboard, so a tap meant for a key can't land on the ad. It is as wide as
+ * the window and picks its own height (anchored adaptive). It shows once consent allows ads, not once
+ * "Remove ads" is owned, and takes no room until an ad has loaded.
  */
 private val bannerUnit =
     if (BuildConfig.DEBUG) "ca-app-pub-3940256099942544/9214589741" else "ca-app-pub-5996643289244524/3627576086"
 
-/** True while the banner takes room at the bottom of the window (it then sits over the system navigation bar). */
-@OptIn(ExperimentalLayoutApi::class)
+/** True while the banner takes room at the top of the window (it then sits under the status bar). */
 @Composable
-fun adBannerShown(): Boolean =
-    NativeAds.allowed(LocalPurchases.current, LocalAge.current) && !WindowInsets.isImeVisible
+fun adBannerShown(): Boolean = NativeAds.allowed(LocalPurchases.current, LocalAge.current)
 
 @Composable
 fun AdBanner() {
     if (!adBannerShown()) return
-    BoxWithConstraints(Modifier.fillMaxWidth().background(Fun.colors.ground).navigationBarsPadding()) {
+    BoxWithConstraints(Modifier.fillMaxWidth().background(Fun.colors.ground).statusBarsPadding()) {
         val width = maxWidth.value.toInt()
         BannerSlot(width)
     }
