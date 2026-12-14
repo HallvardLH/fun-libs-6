@@ -150,7 +150,59 @@ export function storySegments(lib: ParsedLib, userInput?: string[]): StorySegmen
 			return before + (article[0] === 'A' ? fixed[0].toUpperCase() + fixed.slice(1) : fixed) + space;
 		});
 	}
+	// "(Number) dogs" filled with 1 becomes "1 dog".
+	const answered = (s: StorySegment) => s.kind === 'word' && s.promptIndex >= 0 && !!userInput?.[s.promptIndex];
+	for (let i = 0; i < segments.length; i++) {
+		if (answered(segments[i]) && SINGLE_COUNT.test(segments[i].text.trim())) singularizeAfter(segments, i + 1, answered);
+	}
 	return segments;
+}
+
+/** Answers that count exactly one thing. */
+const SINGLE_COUNT = /^(?:1|one|a single|single|just one|only one)$/i;
+
+/**
+ * Makes the plural noun after a count of one singular: "1 dogs" → "1 dog", "one big hairy dogs" → "one big hairy dog".
+ * Reads the words that follow, across text and filled blanks, up to the first punctuation, skipping adjectives.
+ */
+function singularizeAfter(segments: StorySegment[], start: number, answered: (s: StorySegment) => boolean): void {
+	const words: { segment: number; index: number; word: string }[] = [];
+	scan: for (let s = start; s < segments.length && words.length < 4; s++) {
+		const seg = segments[s];
+		if (seg.kind === 'word' && !answered(seg)) break;
+		const re = /(\s*)([^\s]*)/gy;
+		let m: RegExpExecArray | null;
+		while ((m = re.exec(seg.text)) && m[0] !== '') {
+			if (!m[2]) continue;
+			if (!/^[\p{L}][\p{L}'’-]*$/u.test(m[2])) {
+				// A word followed by punctuation ("dogs.") is the last one read.
+				const head = m[2].match(/^[\p{L}][\p{L}'’-]*/u);
+				if (head) words.push({ segment: s, index: m.index + m[1].length, word: head[0] });
+				break scan;
+			}
+			words.push({ segment: s, index: m.index + m[1].length, word: m[2] });
+			if (words.length >= 4) break scan;
+		}
+	}
+	if (!words.length) return;
+	// Tag with a plural count in front, so "buses" reads as a noun, not a verb.
+	const terms = nlp(`two ${words.map((w) => w.word).join(' ')}`).terms().json() as { terms: { normal: string; tags: string[] }[] }[];
+	const tags = terms.slice(1).map((t) => t.terms[0]);
+	if (tags.length !== words.length) return;
+	for (let k = 0; k < words.length; k++) {
+		const t = tags[k].tags;
+		if (t.includes('Noun') && t.includes('Plural')) {
+			const single = (nlp(`two ${tags[k].normal}`).nouns().toSingular().text('normal') as string).replace(/^two /, '');
+			if (!single || single.includes(' ') || single === tags[k].normal) return;
+			const { segment, index, word } = words[k];
+			const fixed = word[0] === word[0].toUpperCase() ? single[0].toUpperCase() + single.slice(1) : single;
+			const seg = segments[segment];
+			seg.text = seg.text.slice(0, index) + fixed + seg.text.slice(index + word.length);
+			return;
+		}
+		// Only adjectives are skipped ("1 big dogs"; compromise tags colours like "Purple" as proper nouns). A singular noun stops it: in "1 dog chases cats" the word after it may be a verb.
+		if (!t.includes('Adjective') && !(t.includes('ProperNoun') && !t.includes('Singular'))) return;
+	}
 }
 
 /** The finished story as plain text. */
