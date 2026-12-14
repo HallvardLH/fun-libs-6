@@ -203,6 +203,8 @@ struct LabelledOpening: View {
 			.multilineTextAlignment(.leading)
 			.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
 			.clipped()
+			// The last lines fade out instead of being cut through the middle.
+			.mask(LinearGradient(stops: [.init(color: .black, location: 0.5), .init(color: .clear, location: 1)], startPoint: .top, endPoint: .bottom))
 			.accessibilityHidden(true)
 	}
 

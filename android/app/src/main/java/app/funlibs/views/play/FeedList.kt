@@ -48,6 +48,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -300,15 +306,24 @@ fun LabelledOpening(lib: Lib, modifier: Modifier = Modifier, size: Float = 15f) 
             }
         }
     }
-    HighlightedText(
-        opening,
-        fontFamily = FontFamily.Serif,
-        fontSize = size.sp,
-        lineHeight = (size * 1.8f).sp,
-        color = PlayPalette.tintInk,
-        overflow = TextOverflow.Clip,
-        modifier = modifier.clearAndSetSemantics { },
-    )
+    // The last lines fade out instead of being cut through the middle.
+    Box(modifier.clearAndSetSemantics { }) {
+        HighlightedText(
+            opening,
+            fontFamily = FontFamily.Serif,
+            fontSize = size.sp,
+            lineHeight = (size * 1.8f).sp,
+            color = PlayPalette.tintInk,
+            overflow = TextOverflow.Clip,
+            modifier = Modifier
+                .fillMaxSize()
+                .graphicsLayer(compositingStrategy = CompositingStrategy.Offscreen)
+                .drawWithContent {
+                    drawContent()
+                    drawRect(Brush.verticalGradient(0.5f to Color.Black, 1f to Color.Transparent), blendMode = BlendMode.DstIn)
+                },
+        )
+    }
 }
 
 /**
