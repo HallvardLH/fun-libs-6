@@ -16,7 +16,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountCircle
@@ -80,6 +83,8 @@ import app.funlibs.theme.Fun
 import app.funlibs.theme.FunLibsTheme
 import app.funlibs.theme.FunType
 import app.funlibs.views.auth.AgeGuard
+import app.funlibs.views.components.AdBanner
+import app.funlibs.views.components.adBannerShown
 import app.funlibs.views.auth.AgeScreen
 import app.funlibs.views.auth.ParentalGateHost
 import app.funlibs.views.auth.WelcomeScreen
@@ -239,6 +244,19 @@ private data class TabItem(val tab: MainTab, val title: String, val icon: ImageV
  */
 @Composable
 fun MainTabs() {
+    // The banner sits under the tabs, so every screen of every tab has it, the game included. While it shows,
+    // it takes the system navigation bar's space, so the tabs above it don't pad for that bar again.
+    val banner = adBannerShown()
+    Column(Modifier.fillMaxSize().background(Fun.colors.ground)) {
+        Box(Modifier.weight(1f).then(if (banner) Modifier.consumeWindowInsets(WindowInsets.navigationBars) else Modifier)) {
+            Tabs()
+        }
+        AdBanner()
+    }
+}
+
+@Composable
+private fun Tabs() {
     val router = LocalRouter.current
     val age = LocalAge.current
     val str = LocalStrings.current

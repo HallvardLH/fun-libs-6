@@ -6,7 +6,7 @@ import UIKit
 // MARK: - Loading
 
 /// Native ads for the Play feed, one per feed slot, so a slot keeps its ad while it scrolls in and out of
-/// view. They replace the anchored banner: Google hands over the headline, image and button, and the card
+/// view. They come on top of the anchored banner (`AdBanner`): Google hands over the headline, image and button, and the card
 /// draws them in the app's own style, so the ad looks like it belongs in light and dark mode.
 @Observable
 final class NativeAds {

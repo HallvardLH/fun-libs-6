@@ -118,11 +118,16 @@ struct MainTabs: View {
 	@Environment(\.str) private var str
 
 	var body: some View {
-		if sizeClass == .regular && !age.isKid {
-			SideBarTabs()
-		} else {
-			tabBar
+		// The banner sits under the tabs, so every screen of every tab has it, the game included.
+		VStack(spacing: 0) {
+			if sizeClass == .regular && !age.isKid {
+				SideBarTabs()
+			} else {
+				tabBar
+			}
+			AdBanner()
 		}
+		.background(Color.ground)
 	}
 
 	private var tabBar: some View {

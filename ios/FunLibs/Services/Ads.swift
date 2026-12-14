@@ -15,7 +15,7 @@ enum Ads {
 	// MARK: Ad units
 
 	// Google's test units for now. The real iOS units from the Expo app (`src/lib/ads.native.ts`):
-	//   banner        ca-app-pub-5996643289244524/9071474453 (unused: the feed shows native ads instead, see NativeAds)
+	//   banner        ca-app-pub-5996643289244524/9071474453 (in `AdBanner`)
 	//   interstitial  ca-app-pub-5996643289244524/7758392788
 	//   rewarded      ca-app-pub-5996643289244524/4725035336
 	//   app open      ca-app-pub-5996643289244524/1212953707
