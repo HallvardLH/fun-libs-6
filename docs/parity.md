@@ -37,5 +37,4 @@ These follow each platform's conventions. The behaviour behind them (what happen
 | --- | --- | --- |
 | The Android app has only been opened as far as the Welcome screen | `android/` | Go through every screen on the emulator next to the iOS app. Compose layout, sizes and spacing were ported from the Swift code but not checked by eye. |
 | `https://funlibs.app/…` links | both | iOS: associated-domains entitlement and AASA. Android: `assetlinks.json` on funlibs.app with the release key's SHA-256. Only `funlibs://` works today on both. |
-| App identity | `ios/project.yml`, `ios/FunLibs/Services/Ads.swift`, `NativeAds.swift` | Android already uses the live ID (`com.asgalb.FunLibs`) and real ad units in release builds. iOS still uses the TestFlight test app (`com.asgalb.FunLibs.native`) and test ad units (`Ads.swift`, `NativeAds.swift`, `Views/Components/AdBanner.swift`); switch when it's ready to replace the Expo app, keeping test units in Debug like Android. |
 | "Download my data" | both | Not built on either platform (README roadmap). |

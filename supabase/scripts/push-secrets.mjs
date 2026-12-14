@@ -31,7 +31,7 @@ const env = [
   `PUSH_SECRET='${secret}'`,
   `APNS_KEY_ID='${keyId}'`,
   `APNS_TEAM_ID='${teamId}'`,
-  `APNS_TOPIC='com.asgalb.FunLibs.native'`,
+  `APNS_TOPIC='com.asgalb.FunLibs'`,
   `APNS_PRIVATE_KEY='${p8.trim().replace(/\r?\n/g, " ")}'`,
   `FCM_SERVICE_ACCOUNT='${JSON.stringify(account)}'`,
 ].join("\n");

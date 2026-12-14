@@ -14,15 +14,18 @@ import UIKit
 enum Ads {
 	// MARK: Ad units
 
-	// Google's test units for now. The real iOS units from the Expo app (`src/lib/ads.native.ts`):
-	//   banner        ca-app-pub-5996643289244524/9071474453 (in `AdBanner`)
-	//   interstitial  ca-app-pub-5996643289244524/7758392788
-	//   rewarded      ca-app-pub-5996643289244524/4725035336
-	//   app open      ca-app-pub-5996643289244524/1212953707
-	// They only serve with the real app ID (GADApplicationIdentifier) and the real bundle ID.
+	// The Expo app's iOS units (fun-libs-5 `src/lib/ads.native.ts`) in release builds, like Android. Debug builds
+	// use Google's test units, so taps while developing never count against the real account. The banner's
+	// units are in `AdBanner`, the native ad's in `NativeAds`.
+	#if DEBUG
 	static let interstitialUnit = "ca-app-pub-3940256099942544/4411468910"
 	static let rewardedUnit = "ca-app-pub-3940256099942544/1712485313"
 	static let appOpenUnit = "ca-app-pub-3940256099942544/5575463023"
+	#else
+	static let interstitialUnit = "ca-app-pub-5996643289244524/7758392788"
+	static let rewardedUnit = "ca-app-pub-5996643289244524/4725035336"
+	static let appOpenUnit = "ca-app-pub-5996643289244524/1212953707"
+	#endif
 
 	/// Like the Expo app: child-directed, non-personalised ads in Kids mode.
 	static let adsInKidsMode = true

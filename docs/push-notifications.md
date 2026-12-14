@@ -28,9 +28,9 @@ Nobody is asked at launch. The app explains first and then shows the system prom
 
 ### 1. Apple (iOS)
 
-1. In the Apple Developer account, Identifiers → the app's App ID (`com.asgalb.FunLibs.native` today, `com.asgalb.FunLibs` once iOS takes over the live listing): turn on **Push Notifications**.
+1. In the Apple Developer account, Identifiers → the app's App ID (`com.asgalb.FunLibs` since Dec 14 2026; Push Notifications is on there; before that `com.asgalb.FunLibs.native`): turn on **Push Notifications**.
 2. Keys → **+** → Apple Push Notifications service (APNs). Download the `.p8` file (only once!) and note its Key ID and your Team ID. Keep the file out of the repo.
-3. The App ID changed, so regenerate the **FunLibs Native AppStore CI** provisioning profile and update the CI secret with the new one. The app now has the `aps-environment` entitlement: the next TestFlight archive fails until the profile includes Push Notifications.
+3. The App ID changed, so regenerate the CI provisioning profile (**FunLibs AppStore CI** since Dec 14 2026) and update the CI secret with the new one. The app now has the `aps-environment` entitlement: the next TestFlight archive fails until the profile includes Push Notifications.
 
 ### 2. Firebase (Android)
 

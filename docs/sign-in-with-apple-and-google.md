@@ -23,14 +23,14 @@ Why the Google sheet is private (`prefersEphemeralWebBrowserSession = true`): wi
 - **Apple, in the simulator:** the button opens Apple's flow, then iOS says the simulator has no Apple Account. Nothing past that was tested.
 - **Google, in the simulator:** the sheet opens and Supabase answers `{"code":400,"error_code":"validation_failed","msg":"Unsupported provider: missing OAuth secret"}`. The Google provider is not turned on in Supabase.
 - The Supabase project is `eslrohuhvzvuxvueuziv` (see `Config.supabaseURL` in `FunLibs/Services/Backend.swift`).
-- Bundle ID of this app: `com.asgalb.FunLibs.native`. The real Fun Libs bundle ID is different; repeat the Apple steps for it when the app switches (README, "Not done yet").
+- Bundle ID of this app: `com.asgalb.FunLibs` since 14 Dec 2026 (before that the TestFlight app `com.asgalb.FunLibs.native`). Both are set up below.
 
 ## Done on 13 December 2026
 
-- **Supabase, Apple (step 3):** enabled, Client IDs `com.asgalb.FunLibs.native`, no secret (native ID-token sign-in only; Android's web flow still needs a Services ID and key).
+- **Supabase, Apple (step 3):** enabled, Client IDs `com.asgalb.FunLibs.native,com.asgalb.FunLibs`, no secret (native ID-token sign-in only; Android's web flow still needs a Services ID and key).
 - **Google Cloud (step 4):** in project `fun-libs-d0721` (the old Firebase project, "Fun Libs"): consent screen made (External, home `https://funlibs.app`, privacy `/privacy`, terms `/terms`, authorized domains `funlibs.app` and the Supabase host, no logo) and **published to production**. Web client "Fun Libs Supabase", ID `1044688507277-eh7tki72bhb3htot6880qklhe3h1dgp2.apps.googleusercontent.com`, redirect URI the Supabase callback.
 - **Supabase, Google (step 5):** that client ID is first in Client IDs, its secret is saved. The older ID `960757043969-…` stays second; it's from a Google Cloud project the owner's account can't open, origin unknown. `funlibs://auth-callback` was already in the redirect URLs. `/auth/v1/authorize?provider=google` now redirects to Google instead of "missing OAuth secret".
-- **Apple Developer (steps 1–2):** Sign In with Apple enabled (primary App ID) on `com.asgalb.FunLibs.native`. Profile "FunLibs Native AppStore CI" regenerated (same certificate, expires 2027-12-09, carries `com.apple.developer.applesignin`) and put in the `PROFILE_BASE64` GitHub secret. When iOS moves to the real bundle ID `com.asgalb.FunLibs`, that App ID needs the same capability and its profile remade.
+- **Apple Developer (steps 1–2):** Sign In with Apple enabled (primary App ID) on `com.asgalb.FunLibs.native`. Profile "FunLibs Native AppStore CI" regenerated (same certificate, expires 2027-12-09, carries `com.apple.developer.applesignin`) and put in the `PROFILE_BASE64` GitHub secret. On Dec 14 2026 Sign In with Apple was also enabled on `com.asgalb.FunLibs` (it already had Push Notifications), and a new App Store profile **"FunLibs AppStore CI"** was made for it (same certificate, expires 2027-12-09); CI now uses that one (`project.yml`, `ci/ExportOptions.plist`). Turning the capability on invalidated the Expo app's `*[expo] com.asgalb.FunLibs AppStore` profile; EAS remakes it on its next build, and the live app is unaffected.
 - **Not done:** neither sign-in has been tested in the app yet. Android's Apple sign-in (web flow) still needs a Services ID and a `.p8` key in Supabase.
 
 ## Steps only the owner can do (dashboards)
@@ -44,16 +44,16 @@ An agent can't do these: they need the owner's logins. Ask the owner to do them,
 
 ### 2. Apple Developer: remake the App Store profile, or TestFlight builds break
 
-Release builds in CI sign manually with the profile **"FunLibs Native AppStore CI"** (`project.yml`, `PROVISIONING_PROFILE_SPECIFIER`). A profile made before step 1 doesn't include the new entitlement, so **the next CI archive will fail to sign** until this is done.
+Release builds in CI sign manually with the profile **"FunLibs AppStore CI"** (`project.yml`, `PROVISIONING_PROFILE_SPECIFIER`). A profile made before step 1 doesn't include the new entitlement, so **the next CI archive will fail to sign** until this is done.
 
-1. Profiles → "FunLibs Native AppStore CI" → Edit → Save (or Generate) so it picks up Sign in with Apple. Keep the same name.
+1. Profiles → "FunLibs AppStore CI" → Edit → Save (or Generate) so it picks up Sign in with Apple. Keep the same name.
 2. Download it, base64 it (`base64 -i profile.mobileprovision | pbcopy`) and replace the GitHub secret **`PROFILE_BASE64`**.
 3. Debug builds use automatic signing and pick it up by themselves.
 
 ### 3. Supabase: turn on Apple
 
 Supabase dashboard → Authentication → Sign In / Providers → **Apple** → enable.
-- **Client IDs:** `com.asgalb.FunLibs.native` (comma-separate, and add the real bundle ID later).
+- **Client IDs:** `com.asgalb.FunLibs.native,com.asgalb.FunLibs`.
 - Native sign-in with an ID token needs only the client ID. The "Secret Key (for OAuth)" fields are for web sign-in and can stay empty.
 
 ### 4. Google Cloud: make an OAuth client
@@ -94,4 +94,4 @@ Check each of these against the backend in `supabase/` (migrations and edge func
 - After each sign-in: the Profile tab shows the user (not the guest view), a username exists, publishing and liking work, and signing out and back in returns the same account.
 - From a guest tab (Create, AI or Profile): "Create a free account" → Apple or Google should land on Play signed in.
 - From a guest: sign in with each and see whether likes and plays carried over (they won't until item 2 is done).
-- Simulator log: `xcrun simctl spawn booted log stream --predicate 'subsystem == "com.asgalb.FunLibs.native"' --level info` shows the `AppleSignIn` and `GoogleSignIn` lines.
+- Simulator log: `xcrun simctl spawn booted log stream --predicate 'subsystem == "com.asgalb.FunLibs"' --level info` shows the `AppleSignIn` and `GoogleSignIn` lines.

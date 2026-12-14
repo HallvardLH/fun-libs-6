@@ -54,7 +54,7 @@ struct AppleSignInButton: View {
 		.clipShape(.capsule)
 	}
 
-	private static let log = Logger(subsystem: "com.asgalb.FunLibs.native", category: "AppleSignIn")
+	private static let log = Logger(subsystem: "com.asgalb.FunLibs", category: "AppleSignIn")
 
 	nonisolated private static func randomNonce(length: Int = 32) -> String {
 		let charset = Array("0123456789ABCDEFGHIJKLMNOPQRSTUVXYZabcdefghijklmnopqrstuvwxyz-._")

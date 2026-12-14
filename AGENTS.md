@@ -8,13 +8,11 @@ Background: AdMob moved from Asgeir's account to the owner's (playiagogames) in 
 
 1. **Release the native apps (6.0.0) to both stores** (owner's plan, mid-December 2026). This is what moves users off the old versions; the Expo over-the-air updates (`ota/5.0.2-update-prompt`, `ota/5.0.3-privacy-url` in `../fun-libs-5`) were built but won't be published. Ask Asgeir to keep his Fun Libs AdMob app and ad units alive until old installs fade, and agree on the income his account still gets from them (owner).
 
-   **Before either store gets 6.0.0, every box below must be ticked. Do these first when the owner talks about releasing, and don't upload a store build while one is open.** Without them the app earns nothing, can't update the existing store listing, or sign-in breaks.
+   **Before either store gets 6.0.0, every box below must be ticked. Do these first when the owner talks about releasing, and don't upload a store build while one is open.** Without them the app can't be built for the store, earns nothing, or sign-in breaks.
 
-   iOS (the app is still set up as the TestFlight test app):
-   - [ ] Bundle ID `com.asgalb.FunLibs` (the App Store app, id 6462502166) instead of `com.asgalb.FunLibs.native`, in `ios/project.yml`. Remake the App ID's capabilities (Sign in with Apple, push) and the CI provisioning profile for it, and add it to Supabase's Apple client IDs: `docs/sign-in-with-apple-and-google.md`.
-   - [ ] Real AdMob app ID in `ios/project.yml`: `GADApplicationIdentifier` = `ca-app-pub-5996643289244524~1404525399` (now Google's sample ID).
-   - [ ] Real ad units in Release builds, Google's test units in Debug (like Android): `Services/Ads.swift` (interstitial `…/7758392788`, rewarded `…/4725035336`, app open `…/1212953707`), `Services/NativeAds.swift` (native `…/8121330182`), `Views/Components/AdBanner.swift` (banner `…/9071474453`); all `ca-app-pub-5996643289244524/…`.
-   - [ ] App Store products set up for the real bundle ID in RevenueCat / App Store Connect (`ios/README.md`).
+   iOS (switched to the real identity on Dec 14 2026: bundle ID `com.asgalb.FunLibs`, the real AdMob app ID, real ad units in Release and test units in Debug, Sign In with Apple on the App ID, `com.asgalb.FunLibs` in Supabase's Apple client IDs, a new "FunLibs AppStore CI" profile):
+   - [ ] Put the "FunLibs AppStore CI" profile in the `PROFILE_BASE64` GitHub secret (developer.apple.com → Profiles → download → `base64 -w0`), then merge `claude/ios-identity`. Until then the TestFlight job can't sign builds of the new bundle ID.
+   - [ ] A TestFlight build of 6.0.0 from `main` appears under the Fun Libs app (id 6462502166) and runs: purchases (sandbox), sign-in, push, ads.
    - [ ] App Store Connect: version 6.0.0 already exists with the iagogames.com marketing, support and privacy URLs and "2026 Iago Games" copyright (set Dec 14); pick the build there and submit.
 
    Android (already uses the real package, AdMob app ID and ad units in release builds):

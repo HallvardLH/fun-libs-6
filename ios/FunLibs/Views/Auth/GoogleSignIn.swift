@@ -14,7 +14,7 @@ struct GoogleSignInButton: View {
 	@Environment(\.str) private var str
 	@State private var busy = false
 
-	private static let log = Logger(subsystem: "com.asgalb.FunLibs.native", category: "GoogleSignIn")
+	private static let log = Logger(subsystem: "com.asgalb.FunLibs", category: "GoogleSignIn")
 
 	var body: some View {
 		Button(action: signIn) {

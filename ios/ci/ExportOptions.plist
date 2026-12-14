@@ -17,7 +17,7 @@
 	<string>TEAM_ID_PLACEHOLDER</string>
 	<key>provisioningProfiles</key>
 	<dict>
-		<key>com.asgalb.FunLibs.native</key>
+		<key>com.asgalb.FunLibs</key>
 		<string>PROFILE_NAME_PLACEHOLDER</string>
 	</dict>
 	<key>manageAppVersionAndBuildNumber</key>

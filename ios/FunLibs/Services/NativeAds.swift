@@ -12,11 +12,13 @@ import UIKit
 final class NativeAds {
 	static let shared = NativeAds()
 
-	// Google's test unit for now. The real iOS unit, "Feed native (iOS)" (Native advanced, images and videos):
-	//   native        ca-app-pub-5996643289244524/8121330182
-	// It is swapped in with the other real units in `Ads` before release; it only serves with the real
-	// app ID (GADApplicationIdentifier) and the real bundle ID.
+	// "Feed native (iOS)" (Native advanced, images and videos) in release builds, Google's test unit in debug
+	// builds (like `Ads`).
+	#if DEBUG
 	static let unit = "ca-app-pub-3940256099942544/3986624511"
+	#else
+	static let unit = "ca-app-pub-5996643289244524/8121330182"
+	#endif
 
 	/// Google treats a loaded native ad as expired after an hour; a little sooner leaves room to show it.
 	private static let maxAge: TimeInterval = 55 * 60

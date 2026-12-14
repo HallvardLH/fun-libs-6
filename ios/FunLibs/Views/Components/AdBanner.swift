@@ -13,11 +13,12 @@ struct AdBanner: View {
 	/// The loaded ad's height, nil until one has loaded.
 	@State private var height: CGFloat?
 
-	// Google's test unit for now. The real iOS unit from the Expo app (`src/lib/ads.native.ts`):
-	//   banner        ca-app-pub-5996643289244524/9071474453
-	// It is swapped in with the other real units in `Ads` before release; it only serves with the real
-	// app ID (GADApplicationIdentifier) and the real bundle ID.
+	// The Expo app's iOS banner unit in release builds, Google's test unit in debug builds (like `Ads`).
+	#if DEBUG
 	static let unit = "ca-app-pub-3940256099942544/2435281174"
+	#else
+	static let unit = "ca-app-pub-5996643289244524/9071474453"
+	#endif
 
 	var body: some View {
 		Group {
