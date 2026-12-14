@@ -241,6 +241,13 @@ object PackActions {
         return PurchaseService.prices(listOf(id))[id]
     }
 
+    /** Several packs' prices at once, for the pack list. Packs the store hasn't priced are left out. */
+    suspend fun prices(packs: List<PackID>): Map<PackID, String> {
+        if (packs.isEmpty()) return emptyMap()
+        val found = PurchaseService.prices(packs.map { PurchaseService.Products.pack(it) })
+        return packs.mapNotNull { pack -> found[PurchaseService.Products.pack(pack)]?.let { pack to it } }.toMap()
+    }
+
     /** Asks a grown-up in Kids mode, then buys. Returns true when bought, and what to tell the buyer. */
     suspend fun buy(pack: PackID, strings: Strings): Pair<Boolean, BrowseNotice?> {
         if (!ParentalGate.ask()) return false to null

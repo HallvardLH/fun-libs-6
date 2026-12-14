@@ -164,7 +164,7 @@ fun PlayTab() {
         val opened = router.openPack ?: return@LaunchedEffect
         router.openPack = null
         segment = PlaySegment.packs
-        packs.picked = opened
+        router.stack(MainTab.play).add(Entry(Route.Pack(opened)))
     }
     LaunchedEffect(router.openPlays) {
         val target = router.openPlays ?: return@LaunchedEffect
@@ -178,7 +178,7 @@ fun PlayTab() {
     }
 
     val feedModel = rememberFeedRows(loader, packPromos = true)
-    LoadMoreOnScroll(listState, if (shownSegment == PlaySegment.packs) packs.loader else loader)
+    if (shownSegment != PlaySegment.packs) LoadMoreOnScroll(listState, loader)
     // How far down the list has to be scrolled before the scroll-to-top button shows.
     val scrolledDown by remember { derivedStateOf { listState.firstVisibleItemIndex > 3 } }
 
@@ -246,10 +246,7 @@ fun PlayTab() {
                         shownSegment = shownSegment,
                         filters = currentFilters,
                         hasActiveFilters = hasActiveFilters,
-                        onSegment = {
-                            segment = it
-                            packs.picked = null
-                        },
+                        onSegment = { segment = it },
                         onOpenFilters = { filtersOpen = true },
                         onFilters = { feedFilters[feedTab] = it },
                     )
