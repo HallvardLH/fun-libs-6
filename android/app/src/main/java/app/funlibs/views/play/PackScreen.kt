@@ -17,7 +17,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -84,6 +84,7 @@ import app.funlibs.views.components.FunSheet
 import app.funlibs.views.components.LibCard
 import app.funlibs.views.components.ProminentButton
 import app.funlibs.views.components.SecondaryButton
+import app.funlibs.views.components.StoryCover
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -156,7 +157,7 @@ fun PackScreen(pack: PackID) {
                         Text(str.packs.peekInside, style = FunType.title3, fontWeight = FontWeight.Bold, color = Fun.colors.ink, modifier = Modifier.feedItem().padding(bottom = 12.dp))
                     }
                 }
-                itemsIndexed(loader.items.toList(), key = { _, lib -> "pack-${lib.id}" }) { index, lib ->
+                items(loader.items.toList(), key = { lib -> "pack-${lib.id}" }) { lib ->
                     Box(Modifier.feedItem().padding(bottom = 16.dp)) {
                         val expires = passes.expires[lib.id]
                         when {
@@ -169,7 +170,7 @@ fun PackScreen(pack: PackID) {
                                 }
                                 LibCard(lib, hideByline = true)
                             }
-                            else -> LockedCard(state, lib, index) { router.push(Route.LibById(lib.id, lib.pack)) }
+                            else -> LockedCard(state, lib) { router.push(Route.LibById(lib.id, lib.pack)) }
                         }
                     }
                 }
@@ -274,11 +275,10 @@ private suspend fun watchAd(state: PackScreenState, lib: Lib, passes: StoryPassS
 
 /** A locked story: its opening with word types, and the ways to play it. Tapping the top opens the preview. */
 @Composable
-private fun LockedCard(state: PackScreenState, lib: Lib, index: Int, play: () -> Unit) {
+private fun LockedCard(state: PackScreenState, lib: Lib, play: () -> Unit) {
     val str = LocalStrings.current
     val passes = LocalStoryPasses.current
     val scope = rememberCoroutineScope()
-    val tints = PlayPalette.packPreviewTints
     val count = state.count ?: 0
     val shape = RoundedCornerShape(22.dp)
     Column(Modifier.fillMaxWidth().shadow(8.dp, shape, ambientColor = Fun.colors.navy.copy(alpha = 0.3f), spotColor = Fun.colors.navy.copy(alpha = 0.3f)).clip(shape).background(Fun.colors.surface)) {
@@ -292,7 +292,7 @@ private fun LockedCard(state: PackScreenState, lib: Lib, index: Int, play: () ->
                     onClick { if (state.watching == null) state.preview = lib; true }
                 },
         ) {
-            LabelledOpening(lib, Modifier.fillMaxWidth().height(150.dp).background(tints[index % tints.size]).padding(horizontal = 18.dp, vertical = 16.dp))
+            StoryCover(lib)
             Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(lib.title, style = FunType.headline, color = Fun.colors.ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {

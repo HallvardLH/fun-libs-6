@@ -47,8 +47,8 @@ struct PackScreen: View {
 						.padding(.bottom, 12)
 				}
 				LazyVStack(spacing: 16) {
-					ForEach(Array(loader.items.enumerated()), id: \.element.id) { index, lib in
-						storyRow(lib, index: index)
+					ForEach(loader.items, id: \.id) { lib in
+						storyRow(lib)
 							.onAppear { loader.loadMoreIfLast(lib) }
 					}
 					if loader.isLoadingMore {
@@ -122,7 +122,7 @@ struct PackScreen: View {
 
 	/// One story: a card when the pack is owned or the story was unlocked by an ad, a preview card otherwise.
 	@ViewBuilder
-	private func storyRow(_ lib: Lib, index: Int) -> some View {
+	private func storyRow(_ lib: Lib) -> some View {
 		if owned {
 			LibCard(lib: lib, hideByline: true)
 		} else if let expires = passes.expires[lib.id], expires > now {
@@ -135,7 +135,7 @@ struct PackScreen: View {
 				LibCard(lib: lib, hideByline: true)
 			}
 		} else {
-			lockedCard(lib, index: index)
+			lockedCard(lib)
 		}
 	}
 
@@ -199,15 +199,10 @@ struct PackScreen: View {
 		.clipShape(.rect(cornerRadius: 26))
 	}
 
-	private func lockedCard(_ lib: Lib, index: Int) -> some View {
-		let tints = PlayPalette.packPreviewTints
-		return VStack(alignment: .leading, spacing: 0) {
+	private func lockedCard(_ lib: Lib) -> some View {
+		VStack(alignment: .leading, spacing: 0) {
 			VStack(alignment: .leading, spacing: 0) {
-				LabelledOpening(lib: lib)
-					.padding(.horizontal, 18)
-					.padding(.vertical, 16)
-					.frame(height: 150)
-					.background(tints[index % tints.count])
+				StoryCover(lib: lib)
 				VStack(alignment: .leading, spacing: 4) {
 					Text(lib.title)
 						.font(.headline)

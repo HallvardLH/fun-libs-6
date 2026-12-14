@@ -39,9 +39,6 @@ enum PlayPalette {
 		return all[abs(id) % all.count]
 	}
 
-	/// Tints for the locked pack previews, in turn.
-	static var packPreviewTints: [Color] { [red, mint, lemon, sky, peach, lilac] }
-
 	/// Each pack's dot colour, from the Expo app's `PACKS`.
 	static func dot(_ pack: PackID) -> Color {
 		switch pack {

@@ -104,9 +104,6 @@ object PlayPalette {
         return all[abs(id) % all.size]
     }
 
-    /** Tints for the locked pack previews, in turn. */
-    val packPreviewTints: List<Color> @Composable get() = listOf(red, mint, lemon, sky, peach, lilac)
-
     /** Each pack's dot colour, from the Expo app's `PACKS`. */
     fun dot(pack: PackID): Color = rgb(
         when (pack) {
