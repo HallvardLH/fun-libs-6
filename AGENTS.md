@@ -1,4 +1,4 @@
-Fun Libs: one product, two native apps. `ios/` is SwiftUI (iOS 26+, Liquid Glass), `android/` is Kotlin with Jetpack Compose (Material 3 Expressive). They share the game rules and every UI string through `core/`, and one Supabase backend in `supabase/`. The Expo app in `../fun-libs-5` is the old version: it's still the one in the stores until these replace it, but nothing new is built there.
+Fun Libs: one product, two native apps. `ios/` is SwiftUI (iOS 26+, Liquid Glass), `android/` is Kotlin with Jetpack Compose (Material 3 Expressive). They share the game rules and every UI string through `core/`, and one Supabase backend in `supabase/`. The Expo app in `../fun-libs-5` is retired: it stays in the stores only until 6.0.0 of these apps replaces it, and nothing is built, released or updated there any more (no store builds, no over-the-air updates).
 
 ## Top priority: ad income and the funlibs.app outage (open since 14 Dec 2026)
 
@@ -6,7 +6,7 @@ Fun Libs: one product, two native apps. `ios/` is SwiftUI (iOS 26+, Liquid Glass
 
 Background: AdMob moved from Asgeir's account to the owner's (playiagogames) in Expo app 5.0.3 (Dec 4). Only installs on 5.0.3 or later earn for the new account; on Dec 14 Play showed the latest release on 32% of installs. funlibs.app now shows a registrar parking page and won't be back for now, so Fun Libs' privacy policy and terms are copied to https://iagogames.com/fun-libs/privacy.html and https://iagogames.com/fun-libs/terms.html (static files in the `iago-games-web` repo, `public/fun-libs/`), which name Iago Games (Hetlelid Consulting) as publisher. Whimsical Works was the old publisher and is being phased out. The AdMob "Fun Libs consent" EU message (published Dec 14, with a "Do not consent" button in every country) links there.
 
-1. **Release the native apps (6.0.0) to both stores** (owner's plan, mid-December 2026). This is what moves users off the old versions; the Expo over-the-air updates (`ota/5.0.2-update-prompt`, `ota/5.0.3-privacy-url` in `../fun-libs-5`) were built but won't be published. Ask Asgeir to keep his Fun Libs AdMob app and ad units alive until old installs fade, and agree on the income his account still gets from them (owner).
+1. **Release the native apps (6.0.0) to both stores** (owner's plan, mid-December 2026). This is what moves users off the old versions (the Expo app is retired: no more Expo releases). Ask Asgeir to keep his Fun Libs AdMob app and ad units alive until old installs fade, and agree on the income his account still gets from them (owner).
 
    **Before either store gets 6.0.0, every box below must be ticked. Do these first when the owner talks about releasing, and don't upload a store build while one is open.** Without them the app can't be built for the store, earns nothing, or sign-in breaks.
 
