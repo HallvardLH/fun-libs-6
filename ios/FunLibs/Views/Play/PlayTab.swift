@@ -35,7 +35,12 @@ struct PlayTab: View {
 	private var shownSegment: PlaySegment { age.isKid && segment == .community ? .funlibs : segment }
 	/// The feed the filters belong to; the packs keep the Fun Libs feed's settings meanwhile.
 	private var feedTab: FeedTab { shownSegment == .community ? .community : .funlibs }
-	private var currentFilters: FeedFilters { filters[feedTab] ?? FeedFilters() }
+	private var currentFilters: FeedFilters {
+		var current = filters[feedTab] ?? FeedFilters()
+		// Kids mode has no "Kid-friendly only" switch, so one left on before switching to it doesn't count.
+		if age.isKid { current.kidFriendly = false }
+		return current
+	}
 
 	private var feedKey: String {
 		guard shownSegment != .packs else { return "packs" }

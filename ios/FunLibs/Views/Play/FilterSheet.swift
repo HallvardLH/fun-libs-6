@@ -12,6 +12,7 @@ struct FilterSheet: View {
 	let onApply: (FeedFilters) -> Void
 
 	@Environment(SessionStore.self) private var session
+	@Environment(AgeStore.self) private var age
 	@Environment(LanguageSettings.self) private var languages
 	@Environment(\.dismiss) private var dismiss
 	@Environment(\.str) private var str
@@ -104,19 +105,24 @@ struct FilterSheet: View {
 						}
 					}
 
-					Section {
-						if !session.isGuest && following {
-							Toggle(isOn: $filters.followingOnly) {
-								ToggleText(title: str.filters.onlyFollowing, subtitle: str.filters.onlyFollowingSub)
+					// Kids mode only has the official stories, so it has no "Kid-friendly only", and a guest there no switches at all.
+					if !session.isGuest || !age.isKid {
+						Section {
+							if !session.isGuest && following {
+								Toggle(isOn: $filters.followingOnly) {
+									ToggleText(title: str.filters.onlyFollowing, subtitle: str.filters.onlyFollowingSub)
+								}
 							}
-						}
-						if !session.isGuest {
-							Toggle(isOn: $filters.hidePlayed) {
-								ToggleText(title: str.filters.hidePlayed, subtitle: nil)
+							if !session.isGuest {
+								Toggle(isOn: $filters.hidePlayed) {
+									ToggleText(title: str.filters.hidePlayed, subtitle: nil)
+								}
 							}
-						}
-						Toggle(isOn: $filters.kidFriendly) {
-							ToggleText(title: str.filters.kidFriendlyOnly, subtitle: str.filters.kidFriendlySub)
+							if !age.isKid {
+								Toggle(isOn: $filters.kidFriendly) {
+									ToggleText(title: str.filters.kidFriendlyOnly, subtitle: str.filters.kidFriendlySub)
+								}
+							}
 						}
 					}
 				}

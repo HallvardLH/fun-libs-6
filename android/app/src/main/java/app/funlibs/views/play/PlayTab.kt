@@ -134,7 +134,8 @@ fun PlayTab() {
     val shownSegment = if (age.isKid && segment == PlaySegment.community) PlaySegment.funlibs else segment
     // The feed the filters belong to; the packs keep the Fun Libs feed's settings meanwhile.
     val feedTab = if (shownSegment == PlaySegment.community) FeedTab.community else FeedTab.funlibs
-    val currentFilters = feedFilters[feedTab] ?: FeedFilters()
+    // Kids mode has no "Kid-friendly only" switch, so one left on before switching to it doesn't count.
+    val currentFilters = (feedFilters[feedTab] ?: FeedFilters()).let { if (age.isKid) it.copy(kidFriendly = false) else it }
     val defaults = FeedFilters()
     // Any filter set away from its default (story languages aside: they're one setting for every feed).
     val hasActiveFilters = currentFilters.sort != defaults.sort || currentFilters.length != defaults.length || currentFilters.tags.isNotEmpty() ||

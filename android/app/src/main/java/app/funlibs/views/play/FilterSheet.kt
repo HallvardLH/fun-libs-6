@@ -47,6 +47,7 @@ import app.funlibs.core.languages
 import app.funlibs.services.API
 import app.funlibs.services.FeedFilters
 import app.funlibs.services.LengthKey
+import app.funlibs.services.LocalAge
 import app.funlibs.services.LocalLanguages
 import app.funlibs.services.LocalSession
 import app.funlibs.services.SortKey
@@ -82,6 +83,7 @@ fun FilterSheet(
     onApply: (FeedFilters) -> Unit,
 ) {
     val session = LocalSession.current
+    val age = LocalAge.current
     val languages = LocalLanguages.current
     val str = LocalStrings.current
     var filters by remember { mutableStateOf(initial) }
@@ -181,14 +183,19 @@ fun FilterSheet(
                     }
                 }
             }
-            ListSection {
-                if (!session.isGuest && following) {
-                    ToggleRow(str.filters.onlyFollowing, str.filters.onlyFollowingSub, filters.followingOnly) { filters = filters.copy(followingOnly = it) }
+            // Kids mode only has the official stories, so it has no "Kid-friendly only", and a guest there no switches at all.
+            if (!session.isGuest || !age.isKid) {
+                ListSection {
+                    if (!session.isGuest && following) {
+                        ToggleRow(str.filters.onlyFollowing, str.filters.onlyFollowingSub, filters.followingOnly) { filters = filters.copy(followingOnly = it) }
+                    }
+                    if (!session.isGuest) {
+                        ToggleRow(str.filters.hidePlayed, null, filters.hidePlayed) { filters = filters.copy(hidePlayed = it) }
+                    }
+                    if (!age.isKid) {
+                        ToggleRow(str.filters.kidFriendlyOnly, str.filters.kidFriendlySub, filters.kidFriendly) { filters = filters.copy(kidFriendly = it) }
+                    }
                 }
-                if (!session.isGuest) {
-                    ToggleRow(str.filters.hidePlayed, null, filters.hidePlayed) { filters = filters.copy(hidePlayed = it) }
-                }
-                ToggleRow(str.filters.kidFriendlyOnly, str.filters.kidFriendlySub, filters.kidFriendly) { filters = filters.copy(kidFriendly = it) }
             }
         }
         Box(Modifier.padding(horizontal = 20.dp, vertical = 8.dp)) {
