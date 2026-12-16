@@ -114,6 +114,10 @@ fun SignUpForm(padding: PaddingValues, header: @Composable ColumnScope.() -> Uni
             alert = AlertMessage(str.common.error, str.auth.chooseUsername)
             return
         }
+        if (!isUsernameLongEnough(username)) {
+            alert = AlertMessage(str.common.error, str.auth.usernameLength)
+            return
+        }
         if (password.length < 6) {
             alert = AlertMessage(str.common.error, str.auth.passwordLength)
             return

@@ -487,6 +487,7 @@ export const nl: Strings = {
 		invalidEmail: 'Dat e-mailadres is niet geldig',
 		chooseUsername: 'Kies een gebruikersnaam',
 		passwordLength: 'Gebruik minstens 6 tekens voor je wachtwoord',
+		usernameLength: 'Gebruik minstens 3 tekens voor je gebruikersnaam',
 		checkInbox: 'Kijk in je inbox',
 		checkInboxSub: 'Bevestig je e-mailadres om je account af te maken.',
 		username: 'Gebruikersnaam',

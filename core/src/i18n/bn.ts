@@ -489,6 +489,7 @@ export const bn: Strings = {
 		invalidEmail: 'ইমেলটা ঠিক নয়',
 		chooseUsername: 'একটা ইউজারনেম বেছে নাও',
 		passwordLength: 'পাসওয়ার্ডে অন্তত 6টি অক্ষর রাখো',
+		usernameLength: 'ইউজারনেমে অন্তত 3টি অক্ষর রাখো',
 		checkInbox: 'তোমার ইনবক্স দেখো',
 		checkInboxSub: 'অ্যাকাউন্ট খোলা শেষ করতে তোমার ইমেল কনফার্ম করো।',
 		username: 'ইউজারনেম',

@@ -55,7 +55,8 @@ struct FunLibsApp: App {
 }
 
 /// First launch asks for an age; then Kids mode goes straight to the stories, and everyone else
-/// signs in, creates an account or continues as a guest. Like the Expo app's `(tabs)/_layout.tsx`.
+/// signs in, creates an account or continues as a guest. An account with no username (a new Apple or Google
+/// one) picks that before anything else.
 struct RootView: View {
 	@Environment(SessionStore.self) private var session
 	@Environment(AgeStore.self) private var age
@@ -70,6 +71,8 @@ struct RootView: View {
 					.background(Color.ground)
 			} else if session.session == nil && !age.isKid {
 				WelcomeScreen()
+			} else if session.needsUsername && !age.isKid {
+				ChooseUsernameScreen()
 			} else {
 				MainTabs()
 			}
@@ -82,6 +85,7 @@ struct RootView: View {
 		}
 		.animation(.smooth, value: age.band)
 		.animation(.smooth, value: session.session == nil)
+		.animation(.smooth, value: session.needsUsername)
 		.animation(.smooth(duration: 0.25), value: session.signingIn)
 	}
 }

@@ -486,6 +486,7 @@ export const vi: Strings = {
 		invalidEmail: 'Email không hợp lệ',
 		chooseUsername: 'Chọn tên người dùng',
 		passwordLength: 'Mật khẩu cần ít nhất 6 ký tự',
+		usernameLength: 'Tên người dùng cần ít nhất 3 ký tự',
 		checkInbox: 'Hãy kiểm tra hộp thư',
 		checkInboxSub: 'Xác nhận email để hoàn tất việc tạo tài khoản.',
 		username: 'Tên người dùng',

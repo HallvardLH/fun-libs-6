@@ -487,6 +487,7 @@ export const de: Strings = {
 		invalidEmail: 'Die E-Mail-Adresse ist ungültig',
 		chooseUsername: 'Wähle einen Nutzernamen',
 		passwordLength: 'Verwende mindestens 6 Zeichen für dein Passwort',
+		usernameLength: 'Verwende mindestens 3 Zeichen für deinen Nutzernamen',
 		checkInbox: 'Schau in dein Postfach',
 		checkInboxSub: 'Bestätige deine E-Mail-Adresse, um dein Konto fertig zu erstellen.',
 		username: 'Nutzername',

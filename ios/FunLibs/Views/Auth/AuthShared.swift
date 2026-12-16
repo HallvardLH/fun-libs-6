@@ -208,6 +208,11 @@ extension SessionStore {
 	}
 }
 
+/// The database refuses usernames under 3 characters (`username_length` on `profiles`), counted like Postgres does.
+func isUsernameLongEnough(_ username: String) -> Bool {
+	username.trimmingCharacters(in: .whitespaces).unicodeScalars.count >= 3
+}
+
 /// After signing in, signing up or going on as a guest: back to Play, like `router.replace('/play')`.
 @MainActor func finishAuth(router: AppRouter, authPath: Binding<[Route]>?) {
 	authPath?.wrappedValue = []

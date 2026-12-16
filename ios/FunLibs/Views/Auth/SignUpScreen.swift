@@ -165,6 +165,10 @@ struct SignUpForm<Header: View, Footer: View>: View {
 			alert = AuthAlertMessage(title: str.common.error, message: str.auth.chooseUsername)
 			return
 		}
+		if !isUsernameLongEnough(username) {
+			alert = AuthAlertMessage(title: str.common.error, message: str.auth.usernameLength)
+			return
+		}
 		if password.count < 6 {
 			alert = AuthAlertMessage(title: str.common.error, message: str.auth.passwordLength)
 			return

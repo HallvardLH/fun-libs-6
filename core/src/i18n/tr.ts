@@ -492,6 +492,7 @@ export const tr: Strings = {
 		invalidEmail: 'E-posta adresi geçerli değil',
 		chooseUsername: 'Bir kullanıcı adı seç',
 		passwordLength: 'Şifren en az 6 karakter olmalı',
+		usernameLength: 'Kullanıcı adın en az 3 karakter olmalı',
 		checkInbox: 'Gelen kutunu kontrol et',
 		checkInboxSub: 'Hesabını oluşturmayı bitirmek için e-posta adresini onayla.',
 		username: 'Kullanıcı adı',

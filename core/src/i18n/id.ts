@@ -486,6 +486,7 @@ export const id: Strings = {
 		invalidEmail: 'Email tidak valid',
 		chooseUsername: 'Pilih nama pengguna',
 		passwordLength: 'Kata sandi minimal 6 karakter',
+		usernameLength: 'Nama pengguna minimal 3 karakter',
 		checkInbox: 'Cek kotak masukmu',
 		checkInboxSub: 'Konfirmasi emailmu untuk menyelesaikan pembuatan akun.',
 		username: 'Nama pengguna',

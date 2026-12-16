@@ -488,6 +488,7 @@ export const zh: Strings = {
 		invalidEmail: '邮箱格式不正确',
 		chooseUsername: '请设置用户名',
 		passwordLength: '密码至少需要 6 个字符',
+		usernameLength: '用户名至少需要 3 个字符',
 		checkInbox: '去看看你的邮箱',
 		checkInboxSub: '确认邮箱后即可完成注册。',
 		username: '用户名',

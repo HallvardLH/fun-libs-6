@@ -500,6 +500,7 @@ export const pl: Strings = {
 		invalidEmail: 'Nieprawidłowy adres e-mail',
 		chooseUsername: 'Wybierz nazwę użytkownika',
 		passwordLength: 'Hasło musi mieć co najmniej 6 znaków',
+		usernameLength: 'Nazwa użytkownika musi mieć co najmniej 3 znaki',
 		checkInbox: 'Sprawdź skrzynkę',
 		checkInboxSub: 'Potwierdź adres e-mail, żeby dokończyć rejestrację.',
 		username: 'Nazwa użytkownika',

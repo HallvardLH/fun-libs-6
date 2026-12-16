@@ -500,6 +500,7 @@ export const uk: Strings = {
 		invalidEmail: 'Неправильна адреса e-mail',
 		chooseUsername: 'Придумай ім’я користувача',
 		passwordLength: 'Пароль має містити щонайменше 6 символів',
+		usernameLength: 'Ім’я користувача має містити щонайменше 3 символи',
 		checkInbox: 'Перевір пошту',
 		checkInboxSub: 'Підтверди e-mail, щоб завершити реєстрацію.',
 		username: 'Ім’я користувача',

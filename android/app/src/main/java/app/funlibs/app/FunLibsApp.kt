@@ -87,6 +87,7 @@ import app.funlibs.views.components.AdBanner
 import app.funlibs.views.components.adBannerShown
 import app.funlibs.views.auth.AgeScreen
 import app.funlibs.views.auth.ParentalGateHost
+import app.funlibs.views.auth.ChooseUsernameScreen
 import app.funlibs.views.auth.WelcomeScreen
 import io.github.jan.supabase.auth.handleDeeplinks
 
@@ -190,7 +191,8 @@ class MainActivity : ComponentActivity() {
 
 /**
  * First launch asks for an age; then Kids mode goes straight to the stories, and everyone else
- * signs in, creates an account or continues as a guest. Like the iOS `RootView`.
+ * signs in, creates an account or continues as a guest. An account with no username (a new Apple or Google
+ * one) picks that before anything else. Like the iOS `RootView`.
  */
 @Composable
 fun RootView() {
@@ -200,7 +202,8 @@ fun RootView() {
         age.band == null -> 0
         !session.ready -> 1
         session.session == null && !age.isKid -> 2
-        else -> 3
+        session.needsUsername && !age.isKid -> 3
+        else -> 4
     }
     Box(Modifier.fillMaxSize().background(Fun.colors.ground)) {
         AnimatedContent(targetState = screen, transitionSpec = { fadeIn() togetherWith fadeOut() }, label = "root") { s ->
@@ -208,6 +211,7 @@ fun RootView() {
                 0 -> AgeScreen()
                 1 -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = Fun.colors.ink) }
                 2 -> WelcomeScreen()
+                3 -> ChooseUsernameScreen()
                 else -> MainTabs()
             }
         }

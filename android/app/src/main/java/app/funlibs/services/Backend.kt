@@ -19,6 +19,7 @@ import app.funlibs.models.flexibleInt
 import app.funlibs.models.promptsToJson
 import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.auth.Auth
+import io.github.jan.supabase.auth.ExternalAuthAction
 import io.github.jan.supabase.auth.FlowType
 import io.github.jan.supabase.auth.auth
 import io.github.jan.supabase.createSupabaseClient
@@ -88,6 +89,8 @@ val supabase: SupabaseClient = createSupabaseClient(Config.supabaseURL, Config.s
         flowType = FlowType.PKCE
         scheme = "funlibs"
         host = "auth-callback"
+        // Google and Apple sign-in open over the app, like the iOS browser sheet; the default is the full browser app.
+        defaultExternalAuthAction = ExternalAuthAction.CustomTabs()
     }
     install(Postgrest)
     httpConfig {
@@ -454,6 +457,11 @@ object API {
     suspend fun updateAvatar(userID: String, avatar: String) {
         supabase.auth.updateUser { data = buildJsonObject { put("avatar", avatar) } }
         supabase.from("profiles").update(buildJsonObject { put("avatar", avatar) }) { filter { eq("id", userID) } }
+    }
+
+    suspend fun updateUsername(userID: String, username: String) {
+        supabase.from("profiles").update(buildJsonObject { put("username", username) }) { filter { eq("id", userID) } }
+        supabase.auth.updateUser { data = buildJsonObject { put("username", username) } }
     }
 
     suspend fun searchAuthors(text: String, kidMode: Boolean): List<Profile> {

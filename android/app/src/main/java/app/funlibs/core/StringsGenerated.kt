@@ -591,6 +591,7 @@ class AuthGroup(private val s: Strings) {
     val invalidEmail: String get() = s.t("auth.invalidEmail")
     val chooseUsername: String get() = s.t("auth.chooseUsername")
     val passwordLength: String get() = s.t("auth.passwordLength")
+    val usernameLength: String get() = s.t("auth.usernameLength")
     val checkInbox: String get() = s.t("auth.checkInbox")
     val checkInboxSub: String get() = s.t("auth.checkInboxSub")
     val username: String get() = s.t("auth.username")

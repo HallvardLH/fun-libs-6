@@ -486,6 +486,7 @@ export const ms: Strings = {
 		invalidEmail: 'E-mel tidak sah',
 		chooseUsername: 'Pilih nama pengguna',
 		passwordLength: 'Kata laluan mestilah sekurang-kurangnya 6 aksara',
+		usernameLength: 'Nama pengguna mestilah sekurang-kurangnya 3 aksara',
 		checkInbox: 'Semak peti masuk anda',
 		checkInboxSub: 'Sahkan e-mel anda untuk melengkapkan pendaftaran akaun.',
 		username: 'Nama pengguna',

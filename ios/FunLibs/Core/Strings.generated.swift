@@ -604,6 +604,7 @@ extension Strings {
 		var invalidEmail: String { core.t("auth.invalidEmail") }
 		var chooseUsername: String { core.t("auth.chooseUsername") }
 		var passwordLength: String { core.t("auth.passwordLength") }
+		var usernameLength: String { core.t("auth.usernameLength") }
 		var checkInbox: String { core.t("auth.checkInbox") }
 		var checkInboxSub: String { core.t("auth.checkInboxSub") }
 		var username: String { core.t("auth.username") }

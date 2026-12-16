@@ -485,6 +485,7 @@ export const nb: Strings = {
 		invalidEmail: 'E-postadressen er ikke gyldig',
 		chooseUsername: 'Velg et brukernavn',
 		passwordLength: 'Bruk minst 6 tegn i passordet',
+		usernameLength: 'Bruk minst 3 tegn i brukernavnet',
 		checkInbox: 'Sjekk innboksen din',
 		checkInboxSub: 'Bekreft e-posten din for å fullføre kontoen.',
 		username: 'Brukernavn',

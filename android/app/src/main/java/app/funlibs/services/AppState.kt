@@ -92,6 +92,13 @@ class SessionStore {
     val metadataUsername: String?
         get() = (user?.userMetadata?.get("username") as? JsonPrimitive)?.contentOrNull
 
+    /**
+     * A real account with no username, which is how Apple and Google accounts start. The root shows
+     * `ChooseUsernameScreen` until it has one. False while the profile hasn't loaded.
+     */
+    val needsUsername: Boolean
+        get() = !isGuest && profile?.let { it.id.lowercase() == userID && it.username.isNullOrBlank() } == true
+
     /** The avatar kept in the account's metadata, falling back to the loaded profile. */
     val metadataAvatar: AvatarSpec
         get() {
@@ -154,6 +161,11 @@ class SessionStore {
                 waited++
             }
             delay(450)
+            // The profile says whether the account still needs a username: wait for it, so Play doesn't show first.
+            while (!isGuest && profile == null && waited < 30) {
+                delay(100)
+                waited++
+            }
             signingIn = false
         }
     }
@@ -244,6 +256,14 @@ class SessionStore {
         }
         // No session after signing up means the email has to be confirmed first.
         return supabase.auth.currentSessionOrNull() == null
+    }
+
+    /** Gives an account without a username one. The profile goes first: that's where others see it. */
+    suspend fun chooseUsername(rawUsername: String) {
+        val id = userID ?: return
+        val username = rawUsername.trim()
+        API.updateUsername(id, username)
+        profile = profile?.copy(username = username)
     }
 
     /** Signs out. A guest has no account to come back to, so leaving also deletes the guest's data. */

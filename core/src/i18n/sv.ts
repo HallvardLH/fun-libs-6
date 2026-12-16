@@ -487,6 +487,7 @@ export const sv: Strings = {
 		invalidEmail: 'E-postadressen är inte giltig',
 		chooseUsername: 'Välj ett användarnamn',
 		passwordLength: 'Använd minst 6 tecken i lösenordet',
+		usernameLength: 'Använd minst 3 tecken i användarnamnet',
 		checkInbox: 'Kolla din inkorg',
 		checkInboxSub: 'Bekräfta din e-postadress för att slutföra kontot.',
 		username: 'Användarnamn',

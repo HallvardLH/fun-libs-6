@@ -490,6 +490,7 @@ export const ja: Strings = {
 		invalidEmail: 'メールアドレスが正しくありません',
 		chooseUsername: 'ユーザー名を決めてください',
 		passwordLength: 'パスワードは 6 文字以上にしてください',
+		usernameLength: 'ユーザー名は 3 文字以上にしてください',
 		checkInbox: 'メールを確認してください',
 		checkInboxSub: 'メールアドレスを確認すると、アカウントの作成が完了します。',
 		username: 'ユーザー名',

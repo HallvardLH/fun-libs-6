@@ -488,6 +488,7 @@ export const pt: Strings = {
 		invalidEmail: 'O e-mail não é válido',
 		chooseUsername: 'Escolha um nome de perfil',
 		passwordLength: 'Use pelo menos 6 caracteres na senha',
+		usernameLength: 'Use pelo menos 3 caracteres no nome de perfil',
 		checkInbox: 'Veja a sua caixa de entrada',
 		checkInboxSub: 'Confirme o e-mail para acabar de criar a conta.',
 		username: 'Nome de perfil',

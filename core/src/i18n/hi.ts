@@ -488,6 +488,7 @@ export const hi: Strings = {
 		invalidEmail: 'ईमेल सही नहीं है',
 		chooseUsername: 'यूज़रनेम चुनें',
 		passwordLength: 'पासवर्ड में कम से कम 6 अक्षर रखें',
+		usernameLength: 'यूज़रनेम में कम से कम 3 अक्षर रखें',
 		checkInbox: 'अपना इनबॉक्स देखें',
 		checkInboxSub: 'अकाउंट बनाना पूरा करने के लिए अपना ईमेल कन्फ़र्म करें।',
 		username: 'यूज़रनेम',

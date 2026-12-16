@@ -489,6 +489,7 @@ export const th: Strings = {
 		invalidEmail: 'อีเมลไม่ถูกต้อง',
 		chooseUsername: 'ตั้งชื่อผู้ใช้',
 		passwordLength: 'รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร',
+		usernameLength: 'ชื่อผู้ใช้ต้องมีอย่างน้อย 3 ตัวอักษร',
 		checkInbox: 'เช็กกล่องจดหมายของคุณ',
 		checkInboxSub: 'ยืนยันอีเมลเพื่อสร้างบัญชีให้เสร็จ',
 		username: 'ชื่อผู้ใช้',

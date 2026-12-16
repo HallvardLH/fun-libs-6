@@ -31,7 +31,14 @@ Why the Google sheet is private (`prefersEphemeralWebBrowserSession = true`): wi
 - **Google Cloud (step 4):** in project `fun-libs-d0721` (the old Firebase project, "Fun Libs"): consent screen made (External, home `https://funlibs.app`, privacy `/privacy`, terms `/terms`, authorized domains `funlibs.app` and the Supabase host, no logo) and **published to production**. Web client "Fun Libs Supabase", ID `1044688507277-eh7tki72bhb3htot6880qklhe3h1dgp2.apps.googleusercontent.com`, redirect URI the Supabase callback.
 - **Supabase, Google (step 5):** that client ID is first in Client IDs, its secret is saved. The older ID `960757043969-…` stays second; it's from a Google Cloud project the owner's account can't open, origin unknown. `funlibs://auth-callback` was already in the redirect URLs. `/auth/v1/authorize?provider=google` now redirects to Google instead of "missing OAuth secret".
 - **Apple Developer (steps 1–2):** Sign In with Apple enabled (primary App ID) on `com.asgalb.FunLibs.native`. Profile "FunLibs Native AppStore CI" regenerated (same certificate, expires 2027-12-09, carries `com.apple.developer.applesignin`) and put in the `PROFILE_BASE64` GitHub secret. On Dec 14 2026 Sign In with Apple was also enabled on `com.asgalb.FunLibs` (it already had Push Notifications), and a new App Store profile **"FunLibs AppStore CI"** was made for it (same certificate, expires 2027-12-09); CI now uses that one (`project.yml`, `ci/ExportOptions.plist`). Turning the capability on invalidated the retired Expo app's `*[expo] com.asgalb.FunLibs AppStore` profile, which nothing needs any more.
-- **Not done:** neither sign-in has been tested in the app yet. Android's Apple sign-in (web flow) still needs a Services ID and a `.p8` key in Supabase.
+- **Not done:** Google on either platform and Apple on iOS haven't been tested all the way through yet. Apple on Android has (16 December).
+
+## Done on 16 December 2026
+
+- **Apple on Android (step 3b):** Services ID `com.asgalb.FunLibs.web`, key "Fun Libs Sign In" (ID `3RADF8T6GV`; the owner keeps the `.p8`), client IDs and secret saved in Supabase. The button opens Apple's "sign in to Fun Libs" page in the emulator, and a full sign-in worked: Supabase linked Apple to the existing account with the same email. **The secret stops working on 14 June 2027**: renew it before then (step 3b, 4 and 5).
+- **Google on Android:** the button opens Google's account picker.
+- **Username step:** an account with no username gets `ChooseUsernameScreen` before anything else (both apps). Not yet tried with a brand-new Apple or Google account.
+- Both open in a Custom Tab over the app (`defaultExternalAuthAction` in `Backend.kt`).
 
 ## Steps only the owner can do (dashboards)
 
@@ -54,7 +61,20 @@ Release builds in CI sign manually with the profile **"FunLibs AppStore CI"** (`
 
 Supabase dashboard → Authentication → Sign In / Providers → **Apple** → enable.
 - **Client IDs:** `com.asgalb.FunLibs.native,com.asgalb.FunLibs`.
-- Native sign-in with an ID token needs only the client ID. The "Secret Key (for OAuth)" fields are for web sign-in and can stay empty.
+- Native sign-in with an ID token (iOS) needs only the client ID. The "Secret Key (for OAuth)" is for web sign-in, which Android uses: step 3b.
+
+### 3b. Apple's web sign-in, for Android
+
+Without this, "Continue with Apple" on Android stops at Supabase's "Unsupported provider: missing OAuth secret" (seen Dec 16 2026).
+
+1. developer.apple.com → Certificates, Identifiers & Profiles → Identifiers → **+** → **Services IDs**. Description `Fun Libs` (people see it on Apple's page), identifier `com.asgalb.FunLibs.web`. Register.
+2. Open the new Services ID → tick **Sign In with Apple** → Configure. Primary App ID `com.asgalb.FunLibs`, domain `eslrohuhvzvuxvueuziv.supabase.co`, return URL `https://eslrohuhvzvuxvueuziv.supabase.co/auth/v1/callback`. Next, Done, Continue, **Save**.
+3. Keys → **+** → name `Fun Libs Sign In`, tick **Sign In with Apple** → Configure → primary App ID `com.asgalb.FunLibs` → Save → Continue → Register → Download. Apple lets you download the `.p8` only once; keep it safe, outside the repo.
+4. `node supabase/scripts/apple-secret.mjs <AuthKey_KEYID.p8>` puts the secret on the clipboard.
+5. Supabase → Authentication → Sign In / Providers → Apple: **Client IDs** `com.asgalb.FunLibs.web,com.asgalb.FunLibs.native,com.asgalb.FunLibs` (the Services ID first: web sign-in uses the first one), paste the secret in **Secret Key (for OAuth)**, Save.
+6. Check: `/auth/v1/authorize?provider=apple` redirects to appleid.apple.com with `client_id=com.asgalb.FunLibs.web`.
+
+**The secret expires after 180 days** (Apple's limit is six months). Then Apple sign-in on Android stops working until steps 4 and 5 are done again with the same key. iOS isn't affected.
 
 ### 4. Google Cloud: make an OAuth client
 
@@ -80,7 +100,7 @@ Ask the owner which they want before doing either.
 
 Check each of these against the backend in `supabase/` (migrations and edge functions).
 
-1. **Profiles for Apple and Google users.** Email sign-up puts `username`, `email` and `avatar` in user metadata (`SessionStore.signUp`), and the backend creates the `profiles` row from it. Apple and Google users have none of these (Google gives `full_name`, `avatar_url`, `email`; Apple gives `full_name` only the first time and maybe a private relay email). Find the trigger that creates profiles in `supabase/migrations` and check what it does with missing `username`. If it fails or makes an empty name, either send new social users to a "pick a username and avatar" step (there's `AvatarPickerScreen.swift`), or fix the trigger with a new migration. **Test this first once sign-in works; it's the most likely thing to break.**
+1. **Profiles for Apple and Google users.** Done: `handle_new_user` makes their `profiles` row without a username, and the root then shows `ChooseUsernameScreen` (`SessionStore.needsUsername`) until there is one. It covers any account without a username, old ones too. Usernames need at least 3 characters (`username_length` on `profiles`), which the email sign-up now checks as well. The avatar starts as a colour with the initial and can be changed on the profile.
 2. **Guests lose their data.** A guest (anonymous user) who taps Apple or Google gets a new account, so their likes and plays are left behind. Email sign-up upgrades the anonymous account instead. To match, link the identity to the anonymous user: for Google, `supabase.auth.linkIdentity(provider: .google, redirectTo:)` (it also takes a `launchFlow` or `configure` closure, like `signInWithOAuth`: keep the sheet private); for Apple, `supabase.auth.linkIdentityWithIdToken(credentials: OpenIDConnectCredentials(provider: .apple, idToken:, nonce:))`. Both exist in the supabase-swift version this app builds with. Manual linking must be turned on in Supabase (Authentication → Settings). If the Apple/Google account already exists, linking fails: fall back to a normal sign-in.
 3. **Kids mode.** Kids never see the welcome screen, so the buttons don't reach them. Keep it that way.
 4. **Account deletion and Apple.** App Store rules require revoking the Apple token when an Apple user deletes their account. `delete-user` (`supabase/functions/delete-user`) doesn't do that yet. It needs the Apple authorization code (from `ASAuthorizationAppleIDCredential.authorizationCode`) or a stored refresh token, plus an Apple private key on the server. Plan this before shipping to the App Store.

@@ -489,6 +489,7 @@ export const it: Strings = {
 		invalidEmail: 'L’indirizzo e-mail non è valido',
 		chooseUsername: 'Scegli un nome utente',
 		passwordLength: 'Usa almeno 6 caratteri per la password',
+		usernameLength: 'Usa almeno 3 caratteri per il nome utente',
 		checkInbox: 'Controlla la posta in arrivo',
 		checkInboxSub: 'Conferma la tua e-mail per completare l’account.',
 		username: 'Nome utente',

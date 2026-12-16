@@ -380,6 +380,11 @@ enum API {
 		try await supabase.from("profiles").update(["avatar": avatar]).eq("id", value: userID).execute()
 	}
 
+	static func updateUsername(userID: String, username: String) async throws {
+		try await supabase.from("profiles").update(["username": username]).eq("id", value: userID).execute()
+		_ = try await supabase.auth.update(user: UserAttributes(data: ["username": .string(username)]))
+	}
+
 	static func searchAuthors(_ text: String, kidMode: Bool) async throws -> [Profile] {
 		let s = clean(text)
 		guard !kidMode, !s.isEmpty else { return [] }

@@ -167,6 +167,9 @@ fun LegalNotice(color: Color = Fun.colors.ink3, modifier: Modifier = Modifier) {
     Text(text, style = FunType.footnote, color = color, textAlign = TextAlign.Center, modifier = modifier.fillMaxWidth())
 }
 
+/** The database refuses usernames under 3 characters (`username_length` on `profiles`), counted like Postgres does. */
+fun isUsernameLongEnough(username: String): Boolean = username.trim().let { it.codePointCount(0, it.length) } >= 3
+
 /** After signing in, signing up or going on as a guest: back to Play, like the iOS `finishAuth`. */
 fun finishAuth(router: AppRouter, authPath: BackStack?) {
     authPath?.let { while (it.size > 1) it.removeAt(it.lastIndex) }

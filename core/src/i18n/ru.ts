@@ -500,6 +500,7 @@ export const ru: Strings = {
 		invalidEmail: 'Неверный адрес e-mail',
 		chooseUsername: 'Придумай имя пользователя',
 		passwordLength: 'Пароль должен быть не короче 6 символов',
+		usernameLength: 'Имя пользователя должно быть не короче 3 символов',
 		checkInbox: 'Проверь почту',
 		checkInboxSub: 'Подтверди e-mail, чтобы завершить регистрацию.',
 		username: 'Имя пользователя',

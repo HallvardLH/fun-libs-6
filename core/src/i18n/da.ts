@@ -489,6 +489,7 @@ export const da: Strings = {
 		invalidEmail: 'E-mailadressen er ikke gyldig',
 		chooseUsername: 'Vælg et brugernavn',
 		passwordLength: 'Brug mindst 6 tegn i adgangskoden',
+		usernameLength: 'Brug mindst 3 tegn i brugernavnet',
 		checkInbox: 'Tjek din indbakke',
 		checkInboxSub: 'Bekræft din e-mail for at gøre kontoen færdig.',
 		username: 'Brugernavn',

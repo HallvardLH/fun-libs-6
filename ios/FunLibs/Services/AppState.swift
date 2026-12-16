@@ -30,6 +30,13 @@ final class SessionStore {
 		return user.newEmail
 	}
 
+	/// A real account with no username, which is how Apple and Google accounts start. The root shows
+	/// `ChooseUsernameScreen` until it has one. False while the profile hasn't loaded.
+	var needsUsername: Bool {
+		guard !isGuest, let profile, profile.id.lowercased() == userID else { return false }
+		return (profile.username ?? "").trimmingCharacters(in: .whitespaces).isEmpty
+	}
+
 	/// Starts following the auth state. Call once from the app root.
 	func listen() async {
 		for await (_, session) in supabase.auth.authStateChanges {
@@ -72,6 +79,11 @@ final class SessionStore {
 				waited += 1
 			}
 			try? await Task.sleep(for: .milliseconds(450))
+			// The profile says whether the account still needs a username: wait for it, so Play doesn't show first.
+			while !isGuest, profile == nil, waited < 30 {
+				try? await Task.sleep(for: .milliseconds(100))
+				waited += 1
+			}
 			signingIn = false
 		}
 	}
@@ -154,6 +166,14 @@ final class SessionStore {
 		}
 		let response = try await supabase.auth.signUp(email: email, password: password, data: metadata)
 		return response.session == nil
+	}
+
+	/// Gives an account without a username one. The profile goes first: that's where others see it.
+	@MainActor func chooseUsername(_ rawUsername: String) async throws {
+		guard let userID else { return }
+		let username = rawUsername.trimmingCharacters(in: .whitespaces)
+		try await API.updateUsername(userID: userID, username: username)
+		profile?.username = username
 	}
 
 	/// Signs out. A guest has no account to come back to, so leaving also deletes the guest's data.

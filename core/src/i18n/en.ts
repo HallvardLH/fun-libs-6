@@ -488,6 +488,7 @@ export const en = {
 		invalidEmail: 'Email is not valid',
 		chooseUsername: 'Choose a username',
 		passwordLength: 'Use at least 6 characters for your password',
+		usernameLength: 'Use at least 3 characters for your username',
 		checkInbox: 'Check your inbox',
 		checkInboxSub: 'Confirm your email to finish creating your account.',
 		username: 'Username',

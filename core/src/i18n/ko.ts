@@ -492,6 +492,7 @@ export const ko: Strings = {
 		invalidEmail: '올바른 이메일이 아니에요',
 		chooseUsername: '사용자 이름을 정해 주세요',
 		passwordLength: '비밀번호는 6자 이상으로 해 주세요',
+		usernameLength: '사용자 이름은 3자 이상으로 해 주세요',
 		checkInbox: '메일함을 확인해 주세요',
 		checkInboxSub: '이메일을 인증하면 계정 만들기가 끝나요.',
 		username: '사용자 이름',
