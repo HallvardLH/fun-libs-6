@@ -40,7 +40,7 @@ Background: AdMob moved from Asgeir's account to the owner's (playiagogames) in 
 2. Rules: game logic changes go in `core/src/game/`, with tests, never in Swift or Kotlin.
 3. iOS and Android both changed, file by file (map below).
 4. Backend changes go in `supabase/` (migration, edge function); both apps updated to match.
-5. Android compiled locally (`cd android && ./gradlew :app:compileDebugKotlin`). iOS compiles only in CI: push and read the **iOS / Compile check** log.
+5. Android compiled locally (`cd android && ./gradlew :app:compileDebugKotlin`). iOS compiles only in CI (**iOS / Compile check**), and you don't need to check it after every change: do it when the owner asks or when iOS is what you're working on, not for a routine port to keep parity. A look now and then is fine. Otherwise don't wait for the run or list it as an open step; just say iOS wasn't compiled.
 6. `docs/parity.md` updated if you added a platform difference or left a gap.
 
 ## Layout

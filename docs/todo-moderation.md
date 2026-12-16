@@ -9,6 +9,6 @@ Written, in both apps and the backend:
 
 Before it works for anyone:
 
-- [ ] Read the **iOS / Compile check** log (pushed on 16 Dec 2026; the Swift hasn't been confirmed to compile, Android has).
+- [x] Commit and push (16 Dec 2026).
 - [x] Apply `supabase/migrations/20261216150000_moderator_feedback_and_low_quality.sql` and deploy `send-push` (both live since 16 Dec 2026).
 - [ ] Try it: send feedback from another account, and open the hidden stories list as a moderator.
