@@ -4,11 +4,13 @@ import app.funlibs.BuildConfig
 import android.content.Context
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
+import android.text.TextUtils
 import android.util.Log
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
+import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -134,13 +136,14 @@ fun NativeAdSlot(slot: String) {
 
 /**
  * The ad's own views, inside Google's `NativeAdView` (it has to be Android views so the ads SDK can track the
- * views and taps): the image on top like a story's cover, then the icon, headline and advertiser, the text, and
- * the button in the Play button's colours.
+ * views and taps): a wide image on top like a story's cover, then the icon and headline, the text, and a bottom
+ * row like a story's, with the ad badge and advertiser beside the button in the Play button's colours.
  */
 private class NativeAdCardView(context: Context) {
     val root = NativeAdView(context).also { it.tag = this }
     private val resources = context.resources
     private val media = MediaView(context)
+    private val mediaFrame = AspectFrame(context)
     private val icon = ImageView(context)
     private val headline = TextView(context)
     private val advertiser = TextView(context)
@@ -153,49 +156,54 @@ private class NativeAdCardView(context: Context) {
 
     init {
         val column = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
-        media.layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
-        media.setImageScaleType(ImageView.ScaleType.CENTER_CROP)
-        column.addView(media)
+        // The whole image always shows: one that isn't wide enough gets bars at the sides, not a crop.
+        media.setImageScaleType(ImageView.ScaleType.FIT_CENTER)
+        mediaFrame.addView(media, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+        column.addView(mediaFrame, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
 
         val content = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(18), dp(14), dp(16), dp(14))
         }
-        val top = LinearLayout(context).apply { orientation = LinearLayout.HORIZONTAL }
+        val top = LinearLayout(context).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
         icon.layoutParams = LinearLayout.LayoutParams(dp(40), dp(40)).apply { marginEnd = dp(12) }
         icon.scaleType = ImageView.ScaleType.CENTER_CROP
         icon.clipToOutline = true
         icon.background = GradientDrawable().apply { cornerRadius = dp(10).toFloat() }
         top.addView(icon)
-        val titles = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
         headline.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f)
         headline.typeface = Typeface.DEFAULT_BOLD
         headline.maxLines = 2
-        titles.addView(headline)
-        val byline = LinearLayout(context).apply {
+        headline.ellipsize = TextUtils.TruncateAt.END
+        top.addView(headline, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        content.addView(top)
+        bodyText.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
+        bodyText.maxLines = 2
+        bodyText.ellipsize = TextUtils.TruncateAt.END
+        content.addView(bodyText, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(10) })
+        val bottom = LinearLayout(context).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
         }
         badge.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
         badge.typeface = Typeface.DEFAULT_BOLD
         badge.setPadding(dp(6), dp(2), dp(6), dp(2))
-        byline.addView(badge, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginEnd = dp(6) })
+        bottom.addView(badge, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginEnd = dp(6) })
         advertiser.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
-        byline.addView(advertiser)
-        titles.addView(byline, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(4) })
-        top.addView(titles, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
-        content.addView(top)
-        bodyText.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
-        bodyText.maxLines = 3
-        content.addView(bodyText, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(10) })
+        advertiser.maxLines = 1
+        advertiser.ellipsize = TextUtils.TruncateAt.END
+        bottom.addView(advertiser, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        // Pushes the button to the end, also when the ad names no advertiser.
+        bottom.addView(View(context), LinearLayout.LayoutParams(0, 0, 1f))
         // Taps are the ads SDK's to handle: the button only shows the call to action.
         action.setTextSize(TypedValue.COMPLEX_UNIT_SP, 17f)
         action.typeface = Typeface.DEFAULT_BOLD
         action.setPadding(dp(18), dp(10), dp(18), dp(10))
-        content.addView(action, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
-            topMargin = dp(10)
-            gravity = Gravity.END
-        })
+        bottom.addView(action, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginStart = dp(10) })
+        content.addView(bottom, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(10) })
         column.addView(content)
         root.addView(column, android.widget.FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
         root.mediaView = media
@@ -222,13 +230,9 @@ private class NativeAdCardView(context: Context) {
         if (shown === ad) return
         shown = ad
 
-        // The image's own shape, kept between square and wide so the card stays a feed card.
+        // The image's own shape, but never taller than 16:9, so a square ad doesn't fill the screen.
         val ratio = ad.mediaContent?.aspectRatio?.takeIf { it > 0 } ?: (16f / 9f)
-        val aspect = ratio.coerceIn(1f, 2f)
-        media.post {
-            val w = media.width.takeIf { it > 0 } ?: return@post
-            media.layoutParams = media.layoutParams.apply { height = (w / aspect).toInt() }
-        }
+        mediaFrame.aspect = ratio.coerceIn(16f / 9f, 2f)
         media.mediaContent = ad.mediaContent
 
         headline.text = ad.headline
@@ -249,5 +253,20 @@ private class NativeAdCardView(context: Context) {
 
         // Last, once the asset views are filled in: this registers them with the ads SDK.
         root.setNativeAd(ad)
+    }
+}
+
+/** Holds the ad's image at a set shape: as wide as the card, and as tall as `aspect` makes it. */
+private class AspectFrame(context: Context) : FrameLayout(context) {
+    var aspect = 16f / 9f
+        set(value) {
+            if (field == value) return
+            field = value
+            requestLayout()
+        }
+
+    override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
+        val height = (MeasureSpec.getSize(widthMeasureSpec) / aspect).toInt()
+        super.onMeasure(widthMeasureSpec, MeasureSpec.makeMeasureSpec(height, MeasureSpec.EXACTLY))
     }
 }

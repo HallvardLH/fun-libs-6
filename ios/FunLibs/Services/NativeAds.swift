@@ -141,8 +141,8 @@ struct NativeAdSlot: View {
 }
 
 /// The ad's own views, inside Google's `NativeAdView` (it has to be UIKit so the ads SDK can track the
-/// views and taps): the image on top like a story's cover, then the icon, headline and advertiser,
-/// the text, and the button in the Play button's colours.
+/// views and taps): a wide image on top like a story's cover, then the icon and headline, the text, and a
+/// bottom row like a story's, with the ad badge and advertiser beside the button in the Play button's colours.
 private struct NativeAdCard: UIViewRepresentable {
 	let ad: NativeAd
 	let label: String
@@ -189,7 +189,8 @@ private final class NativeAdCardView: NativeAdView {
 		backgroundColor = Self.surface
 
 		media.translatesAutoresizingMaskIntoConstraints = false
-		media.contentMode = .scaleAspectFill
+		// The whole image always shows: one that isn't wide enough gets bars at the sides, not a crop.
+		media.contentMode = .scaleAspectFit
 		media.clipsToBounds = true
 		media.backgroundColor = Self.track
 
@@ -208,6 +209,7 @@ private final class NativeAdCardView: NativeAdView {
 		advertiser.font = .preferredFont(forTextStyle: .subheadline)
 		advertiser.textColor = Self.ink2
 		advertiser.adjustsFontForContentSizeCategory = true
+		advertiser.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
 
 		badge.font = Self.font(.caption1, bold: true)
 		badge.textColor = Self.navy
@@ -221,7 +223,7 @@ private final class NativeAdCardView: NativeAdView {
 
 		bodyText.font = .preferredFont(forTextStyle: .subheadline)
 		bodyText.textColor = Self.ink2
-		bodyText.numberOfLines = 3
+		bodyText.numberOfLines = 2
 		bodyText.adjustsFontForContentSizeCategory = true
 
 		// Taps are the ads SDK's to handle: the button only shows the call to action.
@@ -231,17 +233,17 @@ private final class NativeAdCardView: NativeAdView {
 		action.configuration?.cornerStyle = .capsule
 		action.configuration?.contentInsets = NSDirectionalEdgeInsets(top: 10, leading: 18, bottom: 10, trailing: 18)
 		action.setContentHuggingPriority(.required, for: .horizontal)
+		action.setContentCompressionResistancePriority(.required, for: .horizontal)
 
-		let byline = UIStackView(arrangedSubviews: [badge, advertiser])
-		byline.spacing = 6
-		byline.alignment = .center
-		let titles = UIStackView(arrangedSubviews: [headline, byline])
-		titles.axis = .vertical
-		titles.spacing = 4
-		let top = UIStackView(arrangedSubviews: [icon, titles])
+		let top = UIStackView(arrangedSubviews: [icon, headline])
 		top.spacing = 12
-		top.alignment = .top
-		let bottom = UIStackView(arrangedSubviews: [UIView(), action])
+		top.alignment = .center
+		// The empty view pushes the button to the end, also when the ad names no advertiser.
+		let spacer = UIView()
+		spacer.setContentHuggingPriority(.init(1), for: .horizontal)
+		let bottom = UIStackView(arrangedSubviews: [badge, advertiser, spacer, action])
+		bottom.spacing = 6
+		bottom.alignment = .center
 		let content = UIStackView(arrangedSubviews: [top, bodyText, bottom])
 		content.axis = .vertical
 		content.spacing = 10
@@ -278,8 +280,8 @@ private final class NativeAdCardView: NativeAdView {
 		shown = ad
 
 		media.mediaContent = ad.mediaContent
-		// The image's own shape, kept between square and wide so the card stays a feed card.
-		let aspect = min(max(ad.mediaContent.aspectRatio > 0 ? ad.mediaContent.aspectRatio : 16 / 9, 1), 2)
+		// The image's own shape, but never taller than 16:9, so a square ad doesn't fill the screen.
+		let aspect = min(max(ad.mediaContent.aspectRatio, 16 / 9), 2)
 		mediaRatio?.isActive = false
 		mediaRatio = media.heightAnchor.constraint(equalTo: media.widthAnchor, multiplier: 1 / aspect)
 		mediaRatio?.isActive = true
