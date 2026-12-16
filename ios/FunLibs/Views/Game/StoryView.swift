@@ -103,7 +103,7 @@ struct FinishedStoryView: View {
 					.shadow(color: Color.navy.opacity(0.08), radius: 14, y: 8)
 
 				if mode != .test, lib.takesReactions {
-					ReactionBar(target: .lib(lib.id))
+					ReactionChip(target: .lib(lib.id), labelled: true)
 				}
 
 				if showRemoveAds {

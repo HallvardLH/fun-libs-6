@@ -1,10 +1,13 @@
 import SwiftUI
 
-/// Emoji reactions on a story or a published play: who reacted so far (opens the list of people) and a button
-/// that opens the six emoji in place. Filled, colourful pills, so it doesn't read as the outlined like button.
-/// Guests are asked to make an account first. Kids mode shows none of it.
-struct ReactionBar: View {
+/// Emoji reactions on a story or a published play: a small chip with the most used emoji and how many reacted, or
+/// a smiley when nobody has. Tapping it opens the six emoji in a popover over the card, so nothing moves, with the
+/// way to who reacted at its end. Guests can look, and are asked to make an account when they react. Kids mode
+/// shows none of it.
+struct ReactionChip: View {
 	let target: ReactionTarget
+	/// Says "React" beside the smiley, where the chip stands on its own.
+	let labelled: Bool
 
 	@Environment(SessionStore.self) private var session
 	@Environment(AgeStore.self) private var age
@@ -14,132 +17,160 @@ struct ReactionBar: View {
 	@State private var showingPeople = false
 	@State private var picks = 0
 	@State private var notice: BrowseNotice?
+	/// What to show once the popover is gone: a sheet or an alert can't open while it's still closing.
+	@State private var next: Next?
+
+	private enum Next { case people, guest }
 
 	private var store: ReactionStore { .shared }
 	private var summary: ReactionSummary { store.summaries[target] ?? ReactionSummary() }
+	private var guest: Bool { session.isGuest || session.userID == nil }
 
-	init(target: ReactionTarget) {
+	init(target: ReactionTarget, labelled: Bool = false) {
 		self.target = target
+		self.labelled = labelled
 	}
 
 	var body: some View {
 		if !age.isKid {
-			VStack(alignment: .leading, spacing: 8) {
-				HStack(spacing: 8) {
-					if summary.total > 0 { peopleButton }
-					reactButton
-				}
-				if picking {
+			chip
+				.popover(isPresented: $picking, attachmentAnchor: .rect(.bounds), arrowEdge: .top) {
 					picker
-						.transition(.scale(scale: 0.9, anchor: .topLeading).combined(with: .opacity))
+						.presentationCompactAdaptation(.popover)
+						.onDisappear(perform: showNext)
 				}
-			}
-			.frame(maxWidth: .infinity, alignment: .leading)
-			.sensoryFeedback(.selection, trigger: picks)
-			.task(id: "\(session.userID ?? "")|\(store.epoch)") { store.load(target, userID: session.userID) }
-			.sheet(isPresented: $showingPeople) {
-				ReactionsSheet(target: target)
-			}
-			.browseNotice($notice)
+				.sensoryFeedback(.selection, trigger: picks)
+				.task(id: "\(session.userID ?? "")|\(store.epoch)") { store.load(target, userID: session.userID) }
+				.sheet(isPresented: $showingPeople) {
+					ReactionsSheet(target: target)
+				}
+				.browseNotice($notice)
 		}
 	}
 
-	/// The most used emoji, overlapping, and how many reacted.
-	private var peopleButton: some View {
-		Button { showingPeople = true } label: {
-			HStack(spacing: 6) {
-				HStack(spacing: -4) {
-					ForEach(summary.used.prefix(3)) { reaction in
-						Text(reaction.emoji).font(.system(size: 19))
-					}
-				}
-				Text(BrowseFormat.number(summary.total, language: str.language))
-					.font(.subheadline.weight(.heavy))
-					.foregroundStyle(PlayPalette.tintInk)
-					.monospacedDigit()
-			}
-			.padding(.horizontal, 12)
-			.frame(height: 38)
-			.background(PlayPalette.lilac, in: .capsule)
-			.contentShape(.capsule)
-		}
-		.buttonStyle(.plain)
-		.accessibilityLabel(str.reactions.seeWho(summary.total))
-	}
-
-	private var reactButton: some View {
+	/// Quiet like a tag until you react; then lilac with a violet outline.
+	private var chip: some View {
 		let mine = summary.mine
 		return Button {
-			if session.isGuest || session.userID == nil {
+			// With nothing to look at, a guest goes straight to the account question.
+			if guest && summary.total == 0 {
 				notice = BrowseNotice(str.reactions.guest)
 			} else {
-				withAnimation(.snappy) { picking.toggle() }
+				picking = true
 			}
 		} label: {
-			HStack(spacing: 6) {
-				if let mine {
-					Text(mine.emoji).font(.system(size: 19))
+			HStack(spacing: 5) {
+				if summary.total > 0 {
+					HStack(spacing: -3) {
+						ForEach(summary.used.prefix(2)) { reaction in
+							Text(reaction.emoji).font(.system(size: 16))
+						}
+					}
+					Text(BrowseFormat.number(summary.total, language: str.language))
+						.font(.subheadline.weight(.bold))
+						.foregroundStyle(Color.ink)
+						.monospacedDigit()
 				} else {
 					Image(systemName: "face.smiling")
-						.font(.system(size: 17, weight: .bold))
+						.font(.system(size: 17, weight: .semibold))
+						.foregroundStyle(Color.ink2)
+					if labelled {
+						Text(str.reactions.react)
+							.font(.subheadline.weight(.bold))
+							.foregroundStyle(Color.ink)
+					}
 				}
-				Text(mine.map { name($0) } ?? str.reactions.react)
-					.font(.subheadline.weight(.bold))
-					.lineLimit(1)
 			}
-			.foregroundStyle(PlayPalette.tintInk)
-			.padding(.horizontal, 14)
-			.frame(height: 38)
-			.background(PlayPalette.lilac, in: .capsule)
-			.overlay { if mine != nil { Capsule().strokeBorder(PlayPalette.violet, lineWidth: 2) } }
-			.contentShape(.capsule)
+			.lineLimit(1)
+			.fixedSize()
+			.padding(.horizontal, 10)
+			.frame(minWidth: 40, minHeight: 32)
+			.background(mine != nil ? PlayPalette.lilac : PlayPalette.surface2, in: .capsule)
+			.overlay { Capsule().strokeBorder(mine != nil ? PlayPalette.violet : PlayPalette.line, lineWidth: mine != nil ? 2 : 1) }
+			.frame(minWidth: 44, minHeight: 44)
+			.contentShape(.rect)
 		}
 		.buttonStyle(.plain)
 		.accessibilityLabel(mine.map { str.reactions.yours(name($0)) } ?? str.reactions.react)
+		.accessibilityValue(summary.total > 0 ? String(summary.total) : "")
 	}
 
-	/// The six emoji with their counts. Picking the one you already chose removes it.
+	/// The six emoji, and the way to who reacted. Picking the one you already chose removes it.
 	private var picker: some View {
-		HStack(spacing: 0) {
+		let total = summary.total
+		return HStack(spacing: 0) {
 			ForEach(Reaction.allCases) { reaction in
-				let count = summary.counts[reaction] ?? 0
 				let selected = summary.mine == reaction
 				Button { pick(reaction) } label: {
-					VStack(spacing: 0) {
-						Text(reaction.emoji).font(.system(size: 27))
-						Text(count > 0 ? BrowseFormat.number(count, language: str.language) : " ")
-							.font(.caption2.weight(.bold))
-							.foregroundStyle(PlayPalette.tintInk)
-							.monospacedDigit()
-					}
-					.frame(maxWidth: .infinity, minHeight: 52)
-					.background(selected ? Color.surface : Color.clear, in: .rect(cornerRadius: 16))
-					.overlay { if selected { RoundedRectangle(cornerRadius: 16).strokeBorder(PlayPalette.violet, lineWidth: 2) } }
-					.contentShape(.rect)
+					Text(reaction.emoji)
+						.font(.system(size: 27))
+						.frame(maxWidth: .infinity, minHeight: 44)
+						.background(selected ? PlayPalette.lilac : Color.clear, in: .capsule)
+						.overlay { if selected { Capsule().strokeBorder(PlayPalette.violet, lineWidth: 2) } }
+						.contentShape(.rect)
 				}
 				.buttonStyle(.plain)
 				.accessibilityLabel(name(reaction))
-				.accessibilityValue(String(count))
+				.accessibilityValue(String(summary.counts[reaction] ?? 0))
 				.accessibilityAddTraits(selected ? .isSelected : [])
 			}
+			if total > 0 {
+				Rectangle()
+					.fill(PlayPalette.line)
+					.frame(width: 1, height: 24)
+					.padding(.leading, 4)
+				Button {
+					next = .people
+					picking = false
+				} label: {
+					HStack(spacing: 3) {
+						Text(BrowseFormat.number(total, language: str.language))
+							.font(.subheadline.weight(.bold))
+							.monospacedDigit()
+						Image(systemName: "chevron.right")
+							.font(.system(size: 11, weight: .bold))
+					}
+					.foregroundStyle(Color.ink2)
+					.lineLimit(1)
+					.fixedSize()
+					.padding(.horizontal, 8)
+					.frame(minWidth: 44, minHeight: 44)
+					.contentShape(.rect)
+				}
+				.buttonStyle(.plain)
+				.accessibilityLabel(str.reactions.seeWho(total))
+			}
 		}
-		.padding(4)
-		.frame(maxWidth: 360)
-		.background(PlayPalette.lilac, in: .rect(cornerRadius: 20))
+		.padding(.horizontal, 6)
+		.padding(.vertical, 4)
+		.frame(width: total > 0 ? 328 : 276)
 	}
 
 	private func name(_ reaction: Reaction) -> String {
 		str.dynamic("reactions.names.\(reaction.rawValue)")
 	}
 
+	private func showNext() {
+		switch next {
+		case .people: showingPeople = true
+		case .guest: notice = BrowseNotice(str.reactions.guest)
+		case nil: break
+		}
+		next = nil
+	}
+
 	private func pick(_ reaction: Reaction) {
-		guard let me = session.userID else { return }
-		let next = summary.mine == reaction ? nil : reaction
+		guard !guest, let me = session.userID else {
+			next = .guest
+			picking = false
+			return
+		}
+		let chosen = summary.mine == reaction ? nil : reaction
 		picks += 1
-		withAnimation(.snappy) { picking = false }
+		picking = false
 		Task {
 			do {
-				try await store.react(target, next, userID: me)
+				try await store.react(target, chosen, userID: me)
 			} catch {
 				notice = BrowseNotice(str.common.error, error.localizedDescription)
 			}

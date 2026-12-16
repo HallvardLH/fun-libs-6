@@ -7,8 +7,9 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -33,6 +34,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -66,7 +68,7 @@ import app.funlibs.views.play.StoryMenuButton
 
 /**
  * A story in a feed, like the iOS `LibCard`: the opening on the story's tint with the blanks marked, the title
- * and "⋯" story menu, who wrote it and when, words and tags, reactions, likes and plays, and Play.
+ * and "⋯" story menu, who wrote it and when, words and tags, likes, plays and reactions, and Play.
  */
 @Composable
 fun LibCard(
@@ -125,26 +127,63 @@ fun LibCard(
                     Text(str.counts.words(lib.wordCount), style = FunType.footnote, fontWeight = FontWeight.Bold, color = Fun.colors.ink, modifier = Modifier.padding(end = 2.dp))
                     lib.tagList.forEach { TagPill(str.dynamic("tags.$it")) }
                 }
-                if (lib.takesReactions) ReactionBar(ReactionTarget.Lib(lib.id), Modifier.padding(top = 2.dp))
-                Row(Modifier.padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Row(
-                        Modifier.clearAndSetSemantics { contentDescription = str.card.statsLabel(lib.likeCount, lib.plays) },
-                        horizontalArrangement = Arrangement.spacedBy(14.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        if (lib.pack == null) Stat(Icons.Outlined.FavoriteBorder, BrowseFormat.number(lib.likeCount, str.language))
-                        Stat(Icons.Outlined.Visibility, BrowseFormat.number(lib.plays, str.language))
-                    }
-                    Spacer(Modifier.weight(1f).size(8.dp))
-                    Button(
-                        onClick = { push(Route.LibById(lib.id, lib.pack)) },
-                        colors = ButtonDefaults.buttonColors(containerColor = Fun.colors.marker, contentColor = Fun.colors.navy),
-                        modifier = Modifier.semantics { contentDescription = str.common.playTitle(lib.title) },
-                    ) {
-                        Icon(Icons.Filled.PlayArrow, contentDescription = null, modifier = Modifier.size(20.dp))
-                        Text(str.common.play, fontWeight = FontWeight.Bold, modifier = Modifier.padding(start = 4.dp, end = 6.dp))
-                    }
-                }
+                CardFooter(
+                    Modifier.padding(top = 2.dp),
+                    leading = {
+                        Row(
+                            Modifier.clearAndSetSemantics { contentDescription = str.card.statsLabel(lib.likeCount, lib.plays) },
+                            horizontalArrangement = Arrangement.spacedBy(14.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            if (lib.pack == null) Stat(Icons.Outlined.FavoriteBorder, BrowseFormat.number(lib.likeCount, str.language))
+                            Stat(Icons.Outlined.Visibility, BrowseFormat.number(lib.plays, str.language))
+                        }
+                        if (lib.takesReactions) ReactionChip(ReactionTarget.Lib(lib.id), Modifier.padding(start = 12.dp))
+                    },
+                    trailing = {
+                        Button(
+                            onClick = { push(Route.LibById(lib.id, lib.pack)) },
+                            colors = ButtonDefaults.buttonColors(containerColor = Fun.colors.marker, contentColor = Fun.colors.navy),
+                            contentPadding = PaddingValues(start = 16.dp, end = 20.dp),
+                            modifier = Modifier.semantics { contentDescription = str.common.playTitle(lib.title) },
+                        ) {
+                            Icon(Icons.Filled.PlayArrow, contentDescription = null, modifier = Modifier.size(20.dp))
+                            Text(str.common.play, fontWeight = FontWeight.Bold, maxLines = 1, modifier = Modifier.padding(start = 4.dp))
+                        }
+                    },
+                )
+            }
+        }
+    }
+}
+
+/**
+ * The bottom row of a card, like the iOS `CardFooter`: what it says at the start, its buttons at the end. When they
+ * don't fit side by side (small phones, big counts, long words for Play) the buttons go on a line of their own.
+ */
+@Composable
+fun CardFooter(modifier: Modifier = Modifier, leading: @Composable RowScope.() -> Unit, trailing: @Composable RowScope.() -> Unit) {
+    Layout(
+        content = {
+            Row(verticalAlignment = Alignment.CenterVertically, content = leading)
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp), content = trailing)
+        },
+        modifier = modifier.fillMaxWidth(),
+    ) { measurables, constraints ->
+        val loose = constraints.copy(minWidth = 0, minHeight = 0)
+        val start = measurables[0].measure(loose)
+        val end = measurables[1].measure(loose)
+        val width = constraints.maxWidth
+        if (start.width + 8.dp.roundToPx() + end.width <= width) {
+            val height = maxOf(start.height, end.height)
+            layout(width, height) {
+                start.placeRelative(0, (height - start.height) / 2)
+                end.placeRelative(width - end.width, (height - end.height) / 2)
+            }
+        } else {
+            layout(width, start.height + end.height) {
+                start.placeRelative(0, 0)
+                end.placeRelative(width - end.width, start.height)
             }
         }
     }

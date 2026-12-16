@@ -138,7 +138,7 @@ struct PlaysScreen: View {
 }
 
 /// A published play, like the Expo app's `components/PlayCard.tsx`: the whole finished story with the player's
-/// words, reactions, who played it and when, a heart, and the play's menu (`PlayMenu.tsx`).
+/// words, who played it and when, reactions, a heart, and the play's menu (`PlayMenu.tsx`).
 struct PlayCard: View {
 	let play: PlayItem
 	let liked: Bool
@@ -200,9 +200,7 @@ struct PlayCard: View {
 					.frame(maxWidth: .infinity, alignment: .leading)
 			}
 
-			ReactionBar(target: .play(play.id))
-
-			HStack(spacing: 10) {
+			CardFooter {
 				Button { router.push(.user(id: play.userID)) } label: {
 					HStack(spacing: 8) {
 						AvatarView(
@@ -210,11 +208,17 @@ struct PlayCard: View {
 							spec: AvatarSpec(avatar: play.playerAvatar, avatarURL: play.playerAvatarURL, username: name),
 							size: 26
 						)
-						Text(byline)
-							.font(.subheadline)
-							.foregroundStyle(Color.ink2)
-							.lineLimit(1)
-						Spacer(minLength: 0)
+						VStack(alignment: .leading, spacing: 0) {
+							Text(byline)
+								.font(.subheadline)
+							let when = BrowseFormat.timeAgo(play.createdAt, language: str.language)
+							if !when.isEmpty {
+								Text(when)
+									.font(.footnote)
+							}
+						}
+						.foregroundStyle(Color.ink2)
+						.lineLimit(1)
 					}
 					.frame(minHeight: 44)
 					.contentShape(.rect)
@@ -222,20 +226,24 @@ struct PlayCard: View {
 				.buttonStyle(.plain)
 				.accessibilityLabel(str.card.playedByLabel(name))
 
-				Button(action: onLike) {
-					HStack(spacing: 6) {
-						Image(systemName: liked ? "heart.fill" : "heart")
-							.foregroundStyle(liked ? PlayPalette.heart : Color.ink)
-						Text(BrowseFormat.number(likeCount, language: str.language))
-							.fontWeight(.bold)
-							.foregroundStyle(Color.ink)
-							.monospacedDigit()
+				HStack(spacing: 8) {
+					ReactionChip(target: .play(play.id))
+
+					Button(action: onLike) {
+						HStack(spacing: 6) {
+							Image(systemName: liked ? "heart.fill" : "heart")
+								.foregroundStyle(liked ? PlayPalette.heart : Color.ink)
+							Text(BrowseFormat.number(likeCount, language: str.language))
+								.fontWeight(.bold)
+								.foregroundStyle(Color.ink)
+								.monospacedDigit()
+						}
 					}
+					.buttonStyle(.glass)
+					.accessibilityLabel(liked ? str.common.unlike : str.common.like)
+					.accessibilityValue(String(likeCount))
+					.accessibilityAddTraits(liked ? .isSelected : [])
 				}
-				.buttonStyle(.glass)
-				.accessibilityLabel(liked ? str.common.unlike : str.common.like)
-				.accessibilityValue(String(likeCount))
-				.accessibilityAddTraits(liked ? .isSelected : [])
 			}
 		}
 		.padding(.top, 14)
@@ -324,8 +332,6 @@ struct PlayCard: View {
 		bold.swiftUI.font = .subheadline.weight(.bold)
 		bold.swiftUI.foregroundColor = Color.ink
 		result += bold
-		let when = BrowseFormat.timeAgo(play.createdAt, language: str.language)
-		if !when.isEmpty { result += AttributedString(" · \(when)") }
 		return result
 	}
 

@@ -98,7 +98,8 @@ import app.funlibs.views.components.AvatarView
 import app.funlibs.views.components.ConfirmDialog
 import app.funlibs.views.components.EmptyState
 import app.funlibs.views.components.FunScreen
-import app.funlibs.views.components.ReactionBar
+import app.funlibs.views.components.CardFooter
+import app.funlibs.views.components.ReactionChip
 import kotlinx.coroutines.launch
 
 /**
@@ -226,8 +227,8 @@ fun PlaysScreen(libID: Int?, title: String?) {
 }
 
 /**
- * A published play, like the iOS `PlayCard`: the whole finished story with the player's words, reactions, who
- * played it and when, a heart, and the play's menu.
+ * A published play, like the iOS `PlayCard`: the whole finished story with the player's words, who
+ * played it and when, reactions, a heart, and the play's menu.
  */
 @Composable
 fun PlayCard(play: PlayItem, liked: Boolean, likeCount: Int, onLike: () -> Unit, onRemoved: () -> Unit) {
@@ -334,43 +335,50 @@ fun PlayCard(play: PlayItem, liked: Boolean, likeCount: Int, onLike: () -> Unit,
             }
             HighlightedText(story, fontFamily = FontFamily.Serif, fontSize = 17.sp, lineHeight = 24.sp, color = Fun.colors.ink, modifier = Modifier.padding(end = 8.dp))
         }
-        ReactionBar(ReactionTarget.Play(play.id), Modifier.padding(end = 8.dp))
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(end = 8.dp)) {
-            val whenText = BrowseFormat.timeAgo(play.createdAt, str.language)
-            Row(
-                Modifier
-                    .weight(1f)
-                    .heightIn(min = 44.dp)
-                    .clickable { router.push(Route.User(play.userID)) }
-                    .clearAndSetSemantics { contentDescription = str.card.playedByLabel(name) },
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                AvatarView(name, AvatarSpec.from(play.playerAvatar, play.playerAvatarURL, name), size = 26.dp)
-                Text(
-                    buildAnnotatedString {
-                        append(str.card.playedBy + " ")
-                        withStyle(SpanStyle(fontWeight = FontWeight.Bold, color = ink)) { append(name) }
-                        if (whenText.isNotEmpty()) append(" · $whenText")
+        val whenText = BrowseFormat.timeAgo(play.createdAt, str.language)
+        CardFooter(
+            Modifier.padding(end = 8.dp),
+            leading = {
+                Row(
+                    Modifier
+                        .heightIn(min = 44.dp)
+                        .clickable { router.push(Route.User(play.userID)) }
+                        .clearAndSetSemantics { contentDescription = str.card.playedByLabel(name) },
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    AvatarView(name, AvatarSpec.from(play.playerAvatar, play.playerAvatarURL, name), size = 26.dp)
+                    Column {
+                        Text(
+                            buildAnnotatedString {
+                                append(str.card.playedBy + " ")
+                                withStyle(SpanStyle(fontWeight = FontWeight.Bold, color = ink)) { append(name) }
+                            },
+                            style = FunType.subheadline,
+                            color = Fun.colors.ink2,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                        if (whenText.isNotEmpty()) Text(whenText, style = FunType.footnote, color = Fun.colors.ink2, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    }
+                }
+            },
+            trailing = {
+                ReactionChip(ReactionTarget.Play(play.id))
+                OutlinedButton(
+                    onClick = onLike,
+                    contentPadding = PaddingValues(horizontal = 14.dp),
+                    modifier = Modifier.semantics {
+                        contentDescription = if (liked) str.common.unlike else str.common.like
+                        stateDescription = likeCount.toString()
+                        selected = liked
                     },
-                    style = FunType.subheadline,
-                    color = Fun.colors.ink2,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-            OutlinedButton(
-                onClick = onLike,
-                modifier = Modifier.semantics {
-                    contentDescription = if (liked) str.common.unlike else str.common.like
-                    stateDescription = likeCount.toString()
-                    selected = liked
-                },
-            ) {
-                Icon(if (liked) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder, contentDescription = null, tint = if (liked) PlayPalette.heart else Fun.colors.ink, modifier = Modifier.size(18.dp))
-                Text(BrowseFormat.number(likeCount, str.language), fontWeight = FontWeight.Bold, color = Fun.colors.ink, modifier = Modifier.padding(start = 6.dp))
-            }
-        }
+                ) {
+                    Icon(if (liked) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder, contentDescription = null, tint = if (liked) PlayPalette.heart else Fun.colors.ink, modifier = Modifier.size(18.dp))
+                    Text(BrowseFormat.number(likeCount, str.language), fontWeight = FontWeight.Bold, color = Fun.colors.ink, modifier = Modifier.padding(start = 6.dp))
+                }
+            },
+        )
     }
 
     report?.let { ReportSheet(it, onClose = { report = null }) }

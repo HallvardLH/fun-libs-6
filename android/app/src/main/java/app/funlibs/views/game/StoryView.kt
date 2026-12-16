@@ -100,7 +100,7 @@ import app.funlibs.views.components.AvatarView
 import app.funlibs.views.components.Byline
 import app.funlibs.views.components.FunScreen
 import app.funlibs.views.components.FunSheet
-import app.funlibs.views.components.ReactionBar
+import app.funlibs.views.components.ReactionChip
 import app.funlibs.views.components.SecondaryButton
 import app.funlibs.views.components.hexColor
 import app.funlibs.views.play.LikePill
@@ -288,7 +288,7 @@ fun FinishedStoryView(lib: Lib, mode: GameMode, party: PartyConfig?, inputs: Lis
                         wordColors = wordColors,
                         modifier = Modifier.shadow(8.dp, shape, ambientColor = FunColors.Navy.copy(alpha = 0.3f), spotColor = FunColors.Navy.copy(alpha = 0.3f)).background(Fun.colors.surface, shape).padding(20.dp),
                     )
-                    if (mode != GameMode.test && lib.takesReactions) ReactionBar(ReactionTarget.Lib(lib.id))
+                    if (mode != GameMode.test && lib.takesReactions) ReactionChip(ReactionTarget.Lib(lib.id), labelled = true)
                     if (showRemoveAds) RemoveAdsNudge { router.push(Route.Store) }
                 }
             }

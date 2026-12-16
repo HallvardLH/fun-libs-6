@@ -1,7 +1,8 @@
 import SwiftUI
 
 /// A story in a feed, like the Expo app's `components/LibCard.tsx`: the opening on the story's tint with the
-/// blanks marked, the title and "⋯" story menu, who wrote it and when, words and tags, reactions, likes and plays, and Play.
+/// blanks marked, the title and "⋯" story menu, who wrote it and when, words and tags, likes, plays and
+/// reactions, and Play.
 /// Cards are content, so they're solid; Liquid Glass is kept for the controls on them.
 struct LibCard: View {
 	let lib: Lib
@@ -66,29 +67,30 @@ struct LibCard: View {
 				}
 				.scrollBounceBehavior(.basedOnSize, axes: .horizontal)
 
-				if lib.takesReactions {
-					ReactionBar(target: .lib(lib.id))
-						.padding(.top, 2)
-				}
-
-				HStack {
-					HStack(spacing: 14) {
-						if lib.pack == nil {
-							Label(BrowseFormat.number(lib.likeCount, language: str.language), systemImage: "heart")
+				CardFooter {
+					HStack(spacing: 12) {
+						HStack(spacing: 14) {
+							if lib.pack == nil {
+								Label(BrowseFormat.number(lib.likeCount, language: str.language), systemImage: "heart")
+							}
+							Label(BrowseFormat.number(lib.plays, language: str.language), systemImage: "eye")
 						}
-						Label(BrowseFormat.number(lib.plays, language: str.language), systemImage: "eye")
-					}
-					.font(.subheadline.weight(.semibold))
-					.foregroundStyle(Color.ink2)
-					.labelStyle(.titleAndIcon)
-					.accessibilityElement(children: .ignore)
-					.accessibilityLabel(str.card.statsLabel(lib.likeCount, lib.plays))
+						.font(.subheadline.weight(.semibold))
+						.foregroundStyle(Color.ink2)
+						.labelStyle(.titleAndIcon)
+						.lineLimit(1)
+						.accessibilityElement(children: .ignore)
+						.accessibilityLabel(str.card.statsLabel(lib.likeCount, lib.plays))
 
-					Spacer(minLength: 8)
+						if lib.takesReactions {
+							ReactionChip(target: .lib(lib.id))
+						}
+					}
 
 					NavigationLink(value: Route.lib(id: lib.id, pack: lib.pack)) {
 						Label(str.common.play, systemImage: "play.fill")
 							.font(.body.weight(.bold))
+							.lineLimit(1)
 							.padding(.horizontal, 6)
 					}
 					.buttonStyle(.glassProminent)
@@ -117,6 +119,40 @@ struct LibCard: View {
 		}
 		.shadow(color: plus ? PlayPalette.gold.opacity(0.55) : Color.navy.opacity(0.08), radius: 14, x: 0, y: plus ? 0 : 8)
 		.accessibilityElement(children: .contain)
+	}
+}
+
+/// The bottom row of a card: what it says at the start, its buttons at the end (two views). When they don't fit side
+/// by side (small phones, big counts, long words for Play) the buttons go on a line of their own.
+struct CardFooter: Layout {
+	private let gap: CGFloat = 8
+
+	func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+		guard subviews.count == 2 else { return .zero }
+		let (start, end) = sizes(width: proposal.width, subviews)
+		let oneLine = start.width + gap + end.width
+		let width = proposal.width ?? oneLine
+		return CGSize(
+			width: width.isFinite ? width : oneLine,
+			height: oneLine <= width ? max(start.height, end.height) : start.height + gap + end.height
+		)
+	}
+
+	func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+		guard subviews.count == 2 else { return }
+		let (start, end) = sizes(width: bounds.width, subviews)
+		if start.width + gap + end.width <= bounds.width {
+			subviews[0].place(at: CGPoint(x: bounds.minX, y: bounds.midY), anchor: .leading, proposal: ProposedViewSize(start))
+			subviews[1].place(at: CGPoint(x: bounds.maxX, y: bounds.midY), anchor: .trailing, proposal: ProposedViewSize(end))
+		} else {
+			subviews[0].place(at: CGPoint(x: bounds.minX, y: bounds.minY), anchor: .topLeading, proposal: ProposedViewSize(start))
+			subviews[1].place(at: CGPoint(x: bounds.maxX, y: bounds.maxY), anchor: .bottomTrailing, proposal: ProposedViewSize(end))
+		}
+	}
+
+	private func sizes(width: CGFloat?, _ subviews: Subviews) -> (CGSize, CGSize) {
+		let proposal = ProposedViewSize(width: width, height: nil)
+		return (subviews[0].sizeThatFits(proposal), subviews[1].sizeThatFits(proposal))
 	}
 }
 

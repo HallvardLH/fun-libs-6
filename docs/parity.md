@@ -13,6 +13,7 @@ These follow each platform's conventions. The behaviour behind them (what happen
 | Sheets | `.sheet` with detents (`fittedSheet`) | `ModalBottomSheet` (`FunSheet`) |
 | Alerts | `.alert` | `AlertDialog` (`FunAlert`, `ConfirmDialog`) |
 | Menus | `Menu` | `DropdownMenu` |
+| Emoji bar of `ReactionChip` | A popover: the system's glass bubble with an arrow to the chip | A `Popup`: a solid capsule without an arrow |
 | Segmented pickers | `Picker(.segmented)` | `SingleChoiceSegmentedButtonRow` |
 | Tabs on tablets | Sidebar-adaptable tab view (`SideBarTabs.swift`), Store as a tab | `NavigationSuiteScaffold` (bottom bar, rail or drawer), Store as a destination |
 | Back | Swipe back and the navigation bar's back button | System back gesture/button and the top bar's arrow; from a finished story both go straight back to the tab's root |
