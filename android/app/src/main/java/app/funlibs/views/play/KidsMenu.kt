@@ -88,7 +88,10 @@ fun KidsMenu(onDismiss: () -> Unit) {
                 MenuItem(str.languages.title, Icons.Filled.Translate, PlayPalette.sky) { languageOpen = true }
             }
             ListSection(str.menu.support) {
-                MenuItem(str.menu.help, Icons.Filled.Email, PlayPalette.mint) { openExternal("mailto:${Config.supportEmail}") }
+                MenuItem(str.menu.help, Icons.Filled.Email, PlayPalette.mint) {
+                    // "Help and feedback" is for grown-ups, like the links out of the app.
+                    scope.launch { if (ParentalGate.ask()) close { router.push(Route.Feedback) } }
+                }
                 MenuItem(str.menu.discord, Icons.Filled.Forum, PlayPalette.lemon) { openExternal(Config.discordURL) }
             }
             ListSection(footer = {

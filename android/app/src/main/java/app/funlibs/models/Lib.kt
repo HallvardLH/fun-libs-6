@@ -240,6 +240,28 @@ data class StaffMember(
     val profile: Profile get() = Profile(userID, username, avatarURL, avatar)
 }
 
+/** A message sent from "Help and feedback", from the `admin_feedback` function. Admins only. */
+@Serializable
+data class FeedbackMessage(
+    val id: Int,
+    val message: String,
+    val email: String? = null,
+    val platform: String? = null,
+    @SerialName("app_version") val appVersion: String? = null,
+    val language: String? = null,
+    @SerialName("created_at") val createdAt: String? = null,
+    @SerialName("done_at") val doneAt: String? = null,
+    @SerialName("done_by_username") val doneByUsername: String? = null,
+    @SerialName("user_id") val userID: String? = null,
+    val username: String? = null,
+    val avatar: String? = null,
+    @SerialName("avatar_url") val avatarURL: String? = null,
+) {
+    val done: Boolean get() = doneAt != null
+    /** The sender's account, when they were signed in. */
+    val sender: Profile? get() = userID?.let { Profile(it, username, avatarURL, avatar) }
+}
+
 /**
  * An entry in the moderation log, from the `moderation_log_entries` function: who did what to which story,
  * play or person, and whether it has been undone.

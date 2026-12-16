@@ -924,6 +924,24 @@ class ModerationGroup(private val s: Strings) {
     fun didRemoveFromTeam(a0: Any?, a1: Any?): String = s.t("moderation.didRemoveFromTeam", listOf(a0, a1))
 }
 
+val Strings.feedback: FeedbackGroup get() = FeedbackGroup(this)
+class FeedbackGroup(private val s: Strings) {
+    val placeholder: String get() = s.t("feedback.placeholder")
+    val email: String get() = s.t("feedback.email")
+    val note: String get() = s.t("feedback.note")
+    val send: String get() = s.t("feedback.send")
+    val sent: String get() = s.t("feedback.sent")
+    val inbox: String get() = s.t("feedback.inbox")
+    val new: String get() = s.t("feedback.new")
+    val done: String get() = s.t("feedback.done")
+    val emptyNew: String get() = s.t("feedback.emptyNew")
+    val emptyNewSub: String get() = s.t("feedback.emptyNewSub")
+    val emptyDone: String get() = s.t("feedback.emptyDone")
+    val notSignedIn: String get() = s.t("feedback.notSignedIn")
+    val markDone: String get() = s.t("feedback.markDone")
+    fun doneBy(a0: Any?): String = s.t("feedback.doneBy", listOf(a0))
+}
+
 val Strings.push: PushGroup get() = PushGroup(this)
 class PushGroup(private val s: Strings) {
     val settings: String get() = s.t("push.settings")

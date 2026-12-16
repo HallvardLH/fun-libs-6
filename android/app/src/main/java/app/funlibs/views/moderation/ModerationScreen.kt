@@ -23,6 +23,7 @@ import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Group
 import androidx.compose.material.icons.outlined.History
+import androidx.compose.material.icons.outlined.Inbox
 import androidx.compose.material.icons.outlined.PersonOff
 import androidx.compose.material.icons.outlined.Verified
 import androidx.compose.material.icons.outlined.VerifiedUser
@@ -60,6 +61,7 @@ import app.funlibs.app.Route
 import app.funlibs.core.LocalStrings
 import app.funlibs.core.Strings
 import app.funlibs.core.common
+import app.funlibs.core.feedback
 import app.funlibs.core.moderation
 import app.funlibs.models.ModerationReport
 import app.funlibs.models.Profile
@@ -86,7 +88,7 @@ import kotlinx.coroutines.launch
  * Reports for moderators and admins: open ones to act on, resolved ones to look back at. Each card shows
  * who reported what, the story, play or user it's about, and the actions: hide or bring back the story or
  * play, ban or unban the person, mark resolved. The top bar opens the Log, where any of it can be undone,
- * and for admins the Team screen.
+ * and for admins the Feedback inbox and the Team screen.
  * Opened from the shield at the top left of Play, shown only to moderators and admins. Like the iOS `ModerationScreen`.
  */
 @Composable
@@ -185,6 +187,8 @@ fun ModerationScreen() {
         actions = {
             IconButton(onClick = { router.push(Route.ModerationLog) }) { Icon(Icons.Outlined.History, contentDescription = str.moderation.log, tint = Fun.colors.ink) }
             if (session.isAdmin) {
+                // Admins only: they maintain the app, so the messages from "Help and feedback" come to them.
+                IconButton(onClick = { router.push(Route.FeedbackInbox) }) { Icon(Icons.Outlined.Inbox, contentDescription = str.feedback.inbox, tint = Fun.colors.ink) }
                 IconButton(onClick = { router.push(Route.Team) }) { Icon(Icons.Outlined.Group, contentDescription = str.moderation.team, tint = Fun.colors.ink) }
             }
         },

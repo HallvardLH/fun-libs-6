@@ -355,7 +355,7 @@ fun ProfileSettingsSheet(onDismiss: () -> Unit, navigate: (Route) -> Unit) {
                 if (!purchases.adsRemoved) Row(str.menu.removeAds, Icons.Filled.Block) { navigate(Route.Store) }
             }
             ListSection(str.menu.support) {
-                Row(str.menu.help, Icons.Outlined.Email) { openExternal("mailto:${Config.supportEmail}") }
+                Row(str.menu.help, Icons.Outlined.Email) { navigate(Route.Feedback) }
                 Row(str.menu.discord, Icons.Outlined.ChatBubbleOutline) { openExternal(Config.discordURL) }
             }
             ListSection(footer = { Text(str.menu.version(version), style = FunType.footnote, color = Fun.colors.ink2) }) {

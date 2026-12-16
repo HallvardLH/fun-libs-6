@@ -14,6 +14,7 @@ struct KidsMenu: View {
 	@State private var languageOpen = false
 	@State private var gateForAge = false
 	@State private var gateForLink = false
+	@State private var gateForFeedback = false
 	@State private var pendingURL: URL?
 	@Environment(\.openURL) private var openURL
 
@@ -30,9 +31,7 @@ struct KidsMenu: View {
 					}
 
 					Section(str.menu.support) {
-						item(str.menu.help, "envelope.fill", PlayPalette.mint) {
-							if let url = URL(string: "mailto:\(Config.supportEmail)") { openExternal(url) }
-						}
+						item(str.menu.help, "envelope.fill", PlayPalette.mint) { gateForFeedback = true }
 						item(str.menu.discord, "bubble.left.and.bubble.right.fill", PlayPalette.lemon) {
 							openExternal(Config.discordURL)
 						}
@@ -80,6 +79,10 @@ struct KidsMenu: View {
 		.parentalGate(isPresented: $gateForLink) {
 			if let url = pendingURL { openURL(url) }
 			pendingURL = nil
+		}
+		// "Help and feedback" is for grown-ups, like the links out of the app.
+		.parentalGate(isPresented: $gateForFeedback) {
+			close { router.push(.feedback) }
 		}
 		.presentationDetents([.large])
 	}

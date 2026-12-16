@@ -1,10 +1,12 @@
 package app.funlibs.services
 
+import app.funlibs.BuildConfig
 import app.funlibs.core.Language
 import app.funlibs.core.Strings
 import app.funlibs.core.create
 import app.funlibs.core.visibility
 import app.funlibs.game.LibEngine
+import app.funlibs.models.FeedbackMessage
 import app.funlibs.models.Lib
 import app.funlibs.models.ModerationLogEntry
 import app.funlibs.models.ModerationReport
@@ -579,6 +581,28 @@ object API {
     /** Makes a user a moderator or admin, or takes their role away (null). Admins only. */
     suspend fun setRole(userID: String, role: String?) {
         supabase.postgrest.rpc("admin_set_role", buildJsonObject { put("p_user", userID); put("p_role", role) })
+    }
+
+    // MARK: Feedback
+
+    /** Sends a message from "Help and feedback". Works signed in, as a guest, or not signed in at all. */
+    suspend fun sendFeedback(message: String, email: String?, language: String) {
+        supabase.postgrest.rpc("send_feedback", buildJsonObject {
+            put("p_message", message.trim())
+            put("p_email", email?.trim()?.takeIf { it.isNotEmpty() })
+            put("p_platform", "android")
+            put("p_app_version", BuildConfig.VERSION_NAME)
+            put("p_language", language)
+        })
+    }
+
+    /** New or done feedback, newest first. Admins only. */
+    suspend fun feedback(done: Boolean, offset: Int): List<FeedbackMessage> =
+        supabase.postgrest.rpc("admin_feedback", buildJsonObject { put("p_done", done); put("p_limit", moderationPageSize); put("p_offset", offset) }).decodeList()
+
+    /** Marks feedback done, or new again. Admins only. */
+    suspend fun setFeedbackDone(feedbackID: Int, done: Boolean) {
+        supabase.postgrest.rpc("admin_set_feedback_done", buildJsonObject { put("p_feedback", feedbackID); put("p_done", done) })
     }
 
     // MARK: Push notifications

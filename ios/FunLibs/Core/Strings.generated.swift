@@ -952,6 +952,24 @@ extension Strings {
 		func didMakeAdmin(_ a0: Any, _ a1: Any) -> String { core.t("moderation.didMakeAdmin", [a0, a1]) }
 		func didRemoveFromTeam(_ a0: Any, _ a1: Any) -> String { core.t("moderation.didRemoveFromTeam", [a0, a1]) }
 	}
+	var feedback: FeedbackGroup { FeedbackGroup(core: core) }
+	struct FeedbackGroup {
+		let core: Strings
+		var placeholder: String { core.t("feedback.placeholder") }
+		var email: String { core.t("feedback.email") }
+		var note: String { core.t("feedback.note") }
+		var send: String { core.t("feedback.send") }
+		var sent: String { core.t("feedback.sent") }
+		var inbox: String { core.t("feedback.inbox") }
+		var new: String { core.t("feedback.new") }
+		var done: String { core.t("feedback.done") }
+		var emptyNew: String { core.t("feedback.emptyNew") }
+		var emptyNewSub: String { core.t("feedback.emptyNewSub") }
+		var emptyDone: String { core.t("feedback.emptyDone") }
+		var notSignedIn: String { core.t("feedback.notSignedIn") }
+		var markDone: String { core.t("feedback.markDone") }
+		func doneBy(_ a0: Any) -> String { core.t("feedback.doneBy", [a0]) }
+	}
 	var push: PushGroup { PushGroup(core: core) }
 	struct PushGroup {
 		let core: Strings

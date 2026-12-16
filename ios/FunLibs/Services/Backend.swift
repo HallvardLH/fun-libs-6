@@ -523,6 +523,33 @@ enum API {
 		try await supabase.rpc("admin_set_role", params: params).execute()
 	}
 
+	// MARK: Feedback
+
+	/// Sends a message from "Help and feedback". Works signed in, as a guest, or not signed in at all.
+	static func sendFeedback(message: String, email: String?, language: String) async throws {
+		let trimmed = email?.trimmingCharacters(in: .whitespacesAndNewlines)
+		let params: [String: AnyJSON] = [
+			"p_message": .string(message.trimmingCharacters(in: .whitespacesAndNewlines)),
+			"p_email": (trimmed?.isEmpty == false ? trimmed.map(AnyJSON.string) : nil) ?? .null,
+			"p_platform": .string("ios"),
+			"p_app_version": .string(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""),
+			"p_language": .string(language),
+		]
+		try await supabase.rpc("send_feedback", params: params).execute()
+	}
+
+	/// New or done feedback, newest first. Admins only.
+	static func feedback(done: Bool, offset: Int) async throws -> [FeedbackMessage] {
+		let params: [String: AnyJSON] = ["p_done": .bool(done), "p_limit": .integer(moderationPageSize), "p_offset": .integer(offset)]
+		return try await supabase.rpc("admin_feedback", params: params).execute().value
+	}
+
+	/// Marks feedback done, or new again. Admins only.
+	static func setFeedbackDone(_ feedbackID: Int, done: Bool) async throws {
+		let params: [String: AnyJSON] = ["p_feedback": .integer(feedbackID), "p_done": .bool(done)]
+		try await supabase.rpc("admin_set_feedback_done", params: params).execute()
+	}
+
 	// MARK: Push notifications
 
 	/// Saves this device's push token for the signed-in user, with the app language and time zone the

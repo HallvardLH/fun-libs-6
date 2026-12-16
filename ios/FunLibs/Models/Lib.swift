@@ -348,6 +348,37 @@ nonisolated struct StaffMember: Identifiable, Hashable, Sendable, Decodable {
 	}
 }
 
+/// A message sent from "Help and feedback", from the `admin_feedback` function. Admins only.
+nonisolated struct FeedbackMessage: Identifiable, Hashable, Sendable, Decodable {
+	let id: Int
+	let message: String
+	let email: String?
+	let platform: String?
+	let appVersion: String?
+	let language: String?
+	let createdAt: String?
+	let doneAt: String?
+	let doneByUsername: String?
+	let userID: String?
+	let username: String?
+	let avatar: String?
+	let avatarURL: String?
+
+	var done: Bool { doneAt != nil }
+	/// The sender's account, when they were signed in.
+	var sender: Profile? { userID.map { Profile(id: $0, username: username, avatarURL: avatarURL, avatar: avatar) } }
+
+	enum CodingKeys: String, CodingKey {
+		case id, message, email, platform, language, username, avatar
+		case appVersion = "app_version"
+		case createdAt = "created_at"
+		case doneAt = "done_at"
+		case doneByUsername = "done_by_username"
+		case userID = "user_id"
+		case avatarURL = "avatar_url"
+	}
+}
+
 /// An entry in the moderation log, from the `moderation_log_entries` function: who did what to which story,
 /// play or person, and whether it has been undone.
 nonisolated struct ModerationLogEntry: Identifiable, Hashable, Sendable, Decodable {

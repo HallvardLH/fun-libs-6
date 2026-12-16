@@ -3,7 +3,7 @@ import SwiftUI
 /// Reports for moderators and admins: open ones to act on, resolved ones to look back at. Each card shows
 /// who reported what, the story, play or user it's about, and the actions: hide or bring back the story or
 /// play, ban or unban the person, mark resolved. The toolbar opens the Log, where any of it can be undone,
-/// and for admins the Team screen.
+/// and for admins the Feedback inbox and the Team screen.
 /// Opened from the shield at the top left of Play, shown only to moderators and admins.
 struct ModerationScreen: View {
 	@Environment(SessionStore.self) private var session
@@ -75,6 +75,10 @@ struct ModerationScreen: View {
 				Button(str.moderation.log, systemImage: "clock.arrow.circlepath") { router.push(.moderationLog) }
 			}
 			if session.isAdmin {
+				// Admins only: they maintain the app, so the messages from "Help and feedback" come to them.
+				ToolbarItem(placement: .primaryAction) {
+					Button(str.feedback.inbox, systemImage: "tray") { router.push(.feedbackInbox) }
+				}
 				ToolbarItem(placement: .primaryAction) {
 					Button(str.moderation.team, systemImage: "person.2") { router.push(.team) }
 				}

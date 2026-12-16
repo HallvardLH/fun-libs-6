@@ -371,9 +371,7 @@ struct ProfileSettingsSheet: View {
 					}
 
 					Section(str.menu.support) {
-						row(str.menu.help, systemImage: "envelope") {
-							if let url = URL(string: "mailto:\(Config.supportEmail)") { openURL(url) }
-						}
+						row(str.menu.help, systemImage: "envelope") { navigate(.feedback) }
 						row(str.menu.discord, systemImage: "bubble.left.and.bubble.right") { openURL(Config.discordURL) }
 					}
 

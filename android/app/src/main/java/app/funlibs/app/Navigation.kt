@@ -17,6 +17,7 @@ import app.funlibs.models.PackID
 import app.funlibs.views.ai.AITab
 import app.funlibs.views.auth.AvatarPickerScreen
 import app.funlibs.views.auth.BlockedScreen
+import app.funlibs.views.profile.FeedbackScreen
 import app.funlibs.views.profile.FollowListScreen
 import app.funlibs.views.auth.CreateAccountScreen
 import app.funlibs.views.auth.DeleteAccountScreen
@@ -27,6 +28,7 @@ import app.funlibs.views.create.DraftsScreen
 import app.funlibs.views.game.GameScreen
 import app.funlibs.views.game.LibLoaderScreen
 import app.funlibs.views.game.PartySetupScreen
+import app.funlibs.views.moderation.FeedbackInboxScreen
 import app.funlibs.views.moderation.ModerationLogScreen
 import app.funlibs.views.moderation.ModerationScreen
 import app.funlibs.views.moderation.TeamScreen
@@ -86,10 +88,13 @@ sealed interface Route {
     data object Blocked : Route
     /** Which push notifications to get. */
     data object Notifications : Route
-    /** Moderators and admins only: reports, and (admins) the team. */
+    /** "Help and feedback": a message to the team, which admins read on `FeedbackInbox`. */
+    data object Feedback : Route
+    /** Moderators and admins only: reports, and (admins) the team and feedback. */
     data object Moderation : Route
     data object ModerationLog : Route
     data object Team : Route
+    data object FeedbackInbox : Route
     data object DeleteAccount : Route
     data object SignIn : Route
 
@@ -223,6 +228,8 @@ fun RouteDestination(route: Route) {
         Route.Moderation -> ModerationScreen()
         Route.ModerationLog -> ModerationLogScreen()
         Route.Team -> TeamScreen()
+        Route.Feedback -> FeedbackScreen()
+        Route.FeedbackInbox -> FeedbackInboxScreen()
         Route.DeleteAccount -> DeleteAccountScreen()
         Route.SignIn -> SignInScreen()
         Route.CreateAccount -> CreateAccountScreen()

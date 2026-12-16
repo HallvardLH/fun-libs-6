@@ -737,6 +737,23 @@ export const en = {
 		didMakeAdmin: (name: string, thing: string) => `${name} made ${thing} an admin`,
 		didRemoveFromTeam: (name: string, thing: string) => `${name} removed ${thing} from the team`,
 	},
+	/** "Help and feedback": the form everyone sends from, and the Feedback page on the moderation screen, for admins only. */
+	feedback: {
+		placeholder: 'Questions, ideas, bugs: tell us anything.',
+		email: 'Your email (optional)',
+		note: 'The Fun Libs team reads every message. Add your email if you’d like an answer.',
+		send: 'Send',
+		sent: 'Thanks! Your message has been sent.',
+		inbox: 'Feedback',
+		new: 'New',
+		done: 'Done',
+		emptyNew: 'No new feedback',
+		emptyNewSub: 'Messages sent from Help and feedback show up here.',
+		emptyDone: 'Nothing marked done yet',
+		notSignedIn: 'Not signed in',
+		markDone: 'Mark done',
+		doneBy: (name: string) => `Done by ${name}`,
+	},
 	/** Push notifications: the settings screen, the permission ask, and the notifications themselves, which the server writes in the app's language (supabase/functions/send-push). */
 	push: {
 		settings: 'Notifications',
