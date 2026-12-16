@@ -344,7 +344,7 @@ export const en = {
 	story: {
 		createToShare: 'Create an account to share your words',
 		shared: 'Shared with others',
-		sharedSub: 'Find it under Plays on the Play tab.',
+		sharedSub: 'Find it under Plays, in Search on the Play tab.',
 		testPlay: 'Test play',
 		partyStory: 'Party story',
 		yourAiStory: 'Your AI story',

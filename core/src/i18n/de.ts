@@ -343,7 +343,7 @@ export const de: Strings = {
 	story: {
 		createToShare: 'Erstelle ein Konto, um deine Wörter zu teilen',
 		shared: 'Mit anderen geteilt',
-		sharedSub: 'Du findest sie unter Runden im Tab Spielen.',
+		sharedSub: 'Du findest sie unter Runden in der Suche im Tab Spielen.',
 		testPlay: 'Testrunde',
 		partyStory: 'Party-Geschichte',
 		yourAiStory: 'Deine KI-Geschichte',

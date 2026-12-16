@@ -3,6 +3,7 @@ import SwiftUI
 
 /// Search for stories and authors, like the Expo app's `app/search.tsx`. The content of the search tab and
 /// a pushed screen: two letters start a search, authors first, then stories by most played.
+/// Until then it also links to Plays, the finished stories people shared.
 struct SearchScreen: View {
 	@Environment(SessionStore.self) private var session
 	@Environment(AgeStore.self) private var age
@@ -35,6 +36,25 @@ struct SearchScreen: View {
 				}
 
 				if query.count < 2 {
+					// Kids mode has no plays.
+					if !age.isKid {
+						Section {
+							NavigationLink(value: Route.plays(libID: nil, title: nil)) {
+								Label {
+									VStack(alignment: .leading, spacing: 2) {
+										Text(str.menu.plays)
+											.foregroundStyle(Color.ink)
+										Text(str.storyMenu.seePlaysSub)
+											.font(.footnote)
+											.foregroundStyle(Color.ink2)
+									}
+								} icon: {
+									Image(systemName: "face.smiling")
+										.foregroundStyle(Color.ink)
+								}
+							}
+						}
+					}
 					Section {
 						Text(str.search.hint)
 							.font(.callout)

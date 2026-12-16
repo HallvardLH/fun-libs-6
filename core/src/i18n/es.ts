@@ -343,7 +343,7 @@ export const es: Strings = {
 	story: {
 		createToShare: 'Crea una cuenta para compartir tus palabras',
 		shared: 'Compartida con los demás',
-		sharedSub: 'Búscala en Jugadas, en la pestaña Jugar.',
+		sharedSub: 'Búscala en Jugadas, dentro de la búsqueda de la pestaña Jugar.',
 		testPlay: 'Probar',
 		partyStory: 'Historia de fiesta',
 		yourAiStory: 'Tu historia con IA',

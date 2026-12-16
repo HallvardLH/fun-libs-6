@@ -315,10 +315,10 @@ private struct OwnedStoryRow: View {
 
 // MARK: - Settings
 
-/// The account and app settings: shared plays, app language, store and Plus, support, blocked users,
+/// The account and app settings: notifications, app language, store and Plus, support, blocked users,
 /// ad privacy choices, legal links, signing out and deleting the account. `navigate` closes the sheet and
-/// pushes the route. This is also where everything from the Expo app's side menu lives: the native app has
-/// no side menu (Kids mode, which has no profile, has `KidsMenu`).
+/// pushes the route. This is also where the Expo app's side menu went (except Plays, on the search
+/// screen): the native app has no side menu (Kids mode, which has no profile, has `KidsMenu`).
 struct ProfileSettingsSheet: View {
 	let navigate: @MainActor (Route) -> Void
 	@Environment(SessionStore.self) private var session
@@ -344,9 +344,8 @@ struct ProfileSettingsSheet: View {
 		NavigationStack {
 			Form {
 				Group {
-					Section {
-						row(str.menu.plays, systemImage: "face.smiling") { navigate(.plays(libID: nil, title: nil)) }
-						if !session.isGuest {
+					if !session.isGuest {
+						Section {
 							row(str.push.settings, systemImage: "bell") { navigate(.notifications) }
 						}
 					}

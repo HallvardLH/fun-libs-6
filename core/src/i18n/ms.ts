@@ -342,7 +342,7 @@ export const ms: Strings = {
 	story: {
 		createToShare: 'Cipta akaun untuk berkongsi perkataan anda',
 		shared: 'Sudah dikongsi',
-		sharedSub: 'Cari dalam Permainan di tab Main.',
+		sharedSub: 'Cari dalam Permainan, di carian pada tab Main.',
 		testPlay: 'Main percubaan',
 		partyStory: 'Cerita parti',
 		yourAiStory: 'Cerita AI anda',

@@ -343,7 +343,7 @@ export const nl: Strings = {
 	story: {
 		createToShare: 'Maak een account om je woorden te delen',
 		shared: 'Gedeeld met anderen',
-		sharedSub: 'Vind het onder Rondes op het tabblad Spelen.',
+		sharedSub: 'Vind het onder Rondes, bij het zoeken op het tabblad Spelen.',
 		testPlay: 'Uitproberen',
 		partyStory: 'Feestverhaal',
 		yourAiStory: 'Jouw AI-verhaal',

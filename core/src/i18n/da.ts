@@ -345,7 +345,7 @@ export const da: Strings = {
 	story: {
 		createToShare: 'Opret en konto for at dele dine ord',
 		shared: 'Delt med andre',
-		sharedSub: 'Find den under Delte spil på fanen Spil.',
+		sharedSub: 'Find den under Delte spil i søgningen på fanen Spil.',
 		testPlay: 'Prøv den',
 		partyStory: 'Festhistorie',
 		yourAiStory: 'Din AI-historie',

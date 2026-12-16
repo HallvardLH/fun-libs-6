@@ -346,7 +346,7 @@ export const ja: Strings = {
 	story: {
 		createToShare: 'アカウントを作成して単語を共有しよう',
 		shared: 'みんなに共有しました',
-		sharedSub: '「プレイ」タブの「みんなの作品」で見られます。',
+		sharedSub: '「プレイ」タブの検索画面にある「みんなの作品」で見られます。',
 		testPlay: 'テストプレイ',
 		partyStory: 'パーティーのストーリー',
 		yourAiStory: 'あなたの AI ストーリー',

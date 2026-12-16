@@ -343,7 +343,7 @@ export const sv: Strings = {
 	story: {
 		createToShare: 'Skapa ett konto för att dela dina ord',
 		shared: 'Delad med andra',
-		sharedSub: 'Hitta den under Omgångar på fliken Spela.',
+		sharedSub: 'Hitta den under Omgångar i sökningen på fliken Spela.',
 		testPlay: 'Testa',
 		partyStory: 'Kalasberättelse',
 		yourAiStory: 'Din AI-berättelse',

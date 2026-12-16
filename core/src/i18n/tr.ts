@@ -348,7 +348,7 @@ export const tr: Strings = {
 	story: {
 		createToShare: 'Kelimelerini paylaşmak için hesap oluştur',
 		shared: 'Başkalarıyla paylaşıldı',
-		sharedSub: 'Oyna sekmesindeki Oynanışlar bölümünde bulabilirsin.',
+		sharedSub: 'Oyna sekmesindeki aramada, Oynanışlar bölümünde bulabilirsin.',
 		testPlay: 'Deneme oyunu',
 		partyStory: 'Parti hikâyesi',
 		yourAiStory: 'AI hikâyen',

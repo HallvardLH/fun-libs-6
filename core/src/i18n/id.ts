@@ -342,7 +342,7 @@ export const id: Strings = {
 	story: {
 		createToShare: 'Bikin akun untuk membagikan kata-katamu',
 		shared: 'Sudah dibagikan',
-		sharedSub: 'Cari di Hasil main pada tab Main.',
+		sharedSub: 'Cari di Hasil main, di pencarian pada tab Main.',
 		testPlay: 'Coba main',
 		partyStory: 'Cerita pesta',
 		yourAiStory: 'Cerita AI-mu',

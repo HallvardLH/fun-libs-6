@@ -355,7 +355,7 @@ export const pl: Strings = {
 	story: {
 		createToShare: 'Załóż konto, żeby udostępniać swoje słowa',
 		shared: 'Teraz widzą ją inni',
-		sharedSub: 'Znajdziesz ją w sekcji „Rozgrywki” na karcie „Graj”.',
+		sharedSub: 'Znajdziesz ją w sekcji „Rozgrywki” w wyszukiwarce na karcie „Graj”.',
 		testPlay: 'Gra próbna',
 		partyStory: 'Historia z imprezy',
 		yourAiStory: 'Twoja historia z AI',

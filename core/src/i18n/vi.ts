@@ -342,7 +342,7 @@ export const vi: Strings = {
 	story: {
 		createToShare: 'Tạo tài khoản để chia sẻ từ của bạn',
 		shared: 'Đã chia sẻ',
-		sharedSub: 'Tìm trong mục Bản chơi ở tab Chơi.',
+		sharedSub: 'Tìm trong mục Bản chơi, ở phần tìm kiếm của tab Chơi.',
 		testPlay: 'Chơi thử',
 		partyStory: 'Truyện chơi nhóm',
 		yourAiStory: 'Truyện AI của bạn',

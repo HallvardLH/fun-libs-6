@@ -344,7 +344,7 @@ export const zh: Strings = {
 	story: {
 		createToShare: '注册账号就能分享你的词',
 		shared: '已分享给大家',
-		sharedSub: '可以在“玩”页的“玩家作品”里找到它。',
+		sharedSub: '可以在“玩”页的搜索里，从“玩家作品”中找到它。',
 		testPlay: '试玩',
 		partyStory: '派对故事',
 		yourAiStory: '你的 AI 故事',

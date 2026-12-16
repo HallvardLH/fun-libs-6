@@ -345,7 +345,7 @@ export const th: Strings = {
 	story: {
 		createToShare: 'สร้างบัญชีเพื่อแชร์คำของคุณ',
 		shared: 'แชร์ให้ทุกคนแล้ว',
-		sharedSub: 'ดูได้ที่ “ผลงาน” ในแท็บเล่น',
+		sharedSub: 'ดูได้ที่ “ผลงาน” ในหน้าค้นหาของแท็บเล่น',
 		testPlay: 'ทดลองเล่น',
 		partyStory: 'เรื่องปาร์ตี้',
 		yourAiStory: 'เรื่อง AI ของคุณ',

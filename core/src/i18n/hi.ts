@@ -344,7 +344,7 @@ export const hi: Strings = {
 	story: {
 		createToShare: 'अपने शब्द शेयर करने के लिए अकाउंट बनाएँ',
 		shared: 'दूसरों के साथ शेयर किया',
-		sharedSub: 'इसे खेलें टैब पर प्ले में देखें।',
+		sharedSub: 'इसे खेलें टैब की खोज में, प्ले में देखें।',
 		testPlay: 'टेस्ट प्ले',
 		partyStory: 'पार्टी कहानी',
 		yourAiStory: 'आपकी AI कहानी',

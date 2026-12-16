@@ -348,7 +348,7 @@ export const ko: Strings = {
 	story: {
 		createToShare: '계정을 만들고 내 단어를 공유해 보세요',
 		shared: '다른 사람들과 공유했어요',
-		sharedSub: '‘플레이’ 탭의 ‘플레이 모음’에서 볼 수 있어요.',
+		sharedSub: '‘플레이’ 탭의 검색 화면에 있는 ‘플레이 모음’에서 볼 수 있어요.',
 		testPlay: '테스트 플레이',
 		partyStory: '파티 이야기',
 		yourAiStory: '내 AI 이야기',

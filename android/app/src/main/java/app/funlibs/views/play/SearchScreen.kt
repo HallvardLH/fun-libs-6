@@ -19,10 +19,12 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.PersonAdd
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.outlined.SentimentSatisfied
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -58,8 +60,10 @@ import app.funlibs.app.LocalRouter
 import app.funlibs.app.Route
 import app.funlibs.core.LocalStrings
 import app.funlibs.core.common
+import app.funlibs.core.menu
 import app.funlibs.core.play
 import app.funlibs.core.search
+import app.funlibs.core.storyMenu
 import app.funlibs.models.Lib
 import app.funlibs.models.Profile
 import app.funlibs.services.API
@@ -82,7 +86,7 @@ import kotlinx.coroutines.launch
 
 /**
  * Search for stories and authors, like the iOS `SearchScreen`: two letters start a search, authors first, then
- * stories by most played.
+ * stories by most played. Until then it also links to Plays, the finished stories people shared.
  */
 @Composable
 fun SearchScreen() {
@@ -178,8 +182,23 @@ fun SearchScreen() {
                     }
                 }
                 when {
-                    query.length < 2 -> item {
-                        Text(str.search.hint, style = FunType.callout, color = Fun.colors.ink2, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(vertical = 20.dp))
+                    query.length < 2 -> {
+                        // Kids mode has no plays.
+                        if (!age.isKid) item {
+                            ListSection {
+                                ListRow(
+                                    onClick = { router.push(Route.Plays(null, null)) },
+                                    leading = { Icon(Icons.Outlined.SentimentSatisfied, contentDescription = null, tint = Fun.colors.ink) },
+                                    trailing = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = Fun.colors.ink2) },
+                                ) {
+                                    Text(str.menu.plays, style = FunType.body, color = Fun.colors.ink)
+                                    Text(str.storyMenu.seePlaysSub, style = FunType.footnote, color = Fun.colors.ink2)
+                                }
+                            }
+                        }
+                        item {
+                            Text(str.search.hint, style = FunType.callout, color = Fun.colors.ink2, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(vertical = 20.dp))
+                        }
                     }
                     authors.isEmpty() && stories.isEmpty() -> item {
                         Box(Modifier.fillMaxWidth().padding(vertical = 12.dp), contentAlignment = Alignment.Center) {

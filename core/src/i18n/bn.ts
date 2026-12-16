@@ -345,7 +345,7 @@ export const bn: Strings = {
 	story: {
 		createToShare: 'নিজের শব্দ শেয়ার করতে একটা অ্যাকাউন্ট খোলো',
 		shared: 'অন্যদের সঙ্গে শেয়ার করা হয়েছে',
-		sharedSub: 'খেলো ট্যাবের প্লে-তে এটা পাবে।',
+		sharedSub: 'খেলো ট্যাবের সার্চে, প্লে-তে এটা পাবে।',
 		testPlay: 'টেস্ট প্লে',
 		partyStory: 'পার্টির গল্প',
 		yourAiStory: 'তোমার AI গল্প',

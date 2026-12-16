@@ -31,7 +31,6 @@ import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.PanTool
 import androidx.compose.material.icons.outlined.Public
-import androidx.compose.material.icons.outlined.SentimentSatisfied
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.ShoppingBag
 import androidx.compose.material.icons.outlined.StarOutline
@@ -310,7 +309,7 @@ private fun OwnedStoryRow(lib: Lib, onEdit: (Lib) -> Unit, onDelete: (Lib) -> Un
 }
 
 /**
- * The account and app settings: shared plays, app language, store and Plus, support, blocked users, ad privacy
+ * The account and app settings: notifications, app language, store and Plus, support, blocked users, ad privacy
  * choices, legal links, signing out and deleting the account. Like the iOS `ProfileSettingsSheet`.
  */
 @Composable
@@ -339,9 +338,8 @@ fun ProfileSettingsSheet(onDismiss: () -> Unit, navigate: (Route) -> Unit) {
     FunSheet(onDismiss = onDismiss) {
         SheetTitleBar(str.tabs.profile, str.common.close, onClose = onDismiss)
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)) {
-            ListSection {
-                Row(str.menu.plays, Icons.Outlined.SentimentSatisfied) { navigate(Route.Plays(null, null)) }
-                if (!session.isGuest) Row(str.push.settings, Icons.Outlined.Notifications) { navigate(Route.Notifications) }
+            if (!session.isGuest) ListSection {
+                Row(str.push.settings, Icons.Outlined.Notifications) { navigate(Route.Notifications) }
             }
             ListSection(str.languages.title) {
                 ListRow(onClick = { languageOpen = true }, leading = { Icon(Icons.Outlined.Language, contentDescription = null, tint = Fun.colors.ink) }) {

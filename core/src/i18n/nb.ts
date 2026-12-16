@@ -341,7 +341,7 @@ export const nb: Strings = {
 	story: {
 		createToShare: 'Lag en konto for å dele ordene dine',
 		shared: 'Delt med andre',
-		sharedSub: 'Du finner den under Delte spill på Spill-fanen.',
+		sharedSub: 'Du finner den under Delte spill i søket på Spill-fanen.',
 		testPlay: 'Prøvespill',
 		partyStory: 'Festhistorie',
 		yourAiStory: 'KI-historien din',
