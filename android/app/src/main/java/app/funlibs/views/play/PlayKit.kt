@@ -90,6 +90,8 @@ object PlayPalette {
     val mint: Color @Composable get() = pick(0xD3F0DE, 0x163B2E)
     val peach: Color @Composable get() = pick(0xFFE0D1, 0x45291F)
     val lilac: Color @Composable get() = pick(0xE6DDFF, 0x2D2550)
+    /** The outline of your own reaction, on lilac. */
+    val violet: Color @Composable get() = pick(0x6D4AE0, 0xB39DFF)
     val lemon: Color @Composable get() = pick(0xFFF2B8, 0x3A3316)
     val rose: Color @Composable get() = pick(0xFFDCE5, 0x43202F)
     val teal: Color @Composable get() = pick(0xCDEFEA, 0x143936)

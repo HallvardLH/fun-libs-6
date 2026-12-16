@@ -2,6 +2,7 @@ package app.funlibs.views.components
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -160,12 +161,13 @@ private fun PeopleButton(summary: ReactionSummary, onClick: () -> Unit) {
 @Composable
 private fun ReactButton(mine: Reaction?, onClick: () -> Unit) {
     val str = LocalStrings.current
-    val ink = if (mine != null) Fun.colors.navy else PlayPalette.tintInk
+    val ink = PlayPalette.tintInk
     Row(
         Modifier
             .height(38.dp)
             .clip(CircleShape)
-            .background(if (mine != null) Fun.colors.marker else PlayPalette.lilac)
+            .background(PlayPalette.lilac)
+            .then(if (mine != null) Modifier.border(2.dp, PlayPalette.violet, CircleShape) else Modifier)
             .clickable(onClick = onClick)
             .clearAndSetSemantics {
                 contentDescription = mine?.let { str.reactions.yours(str.reactionName(it)) } ?: str.reactions.react
@@ -201,7 +203,8 @@ private fun Picker(summary: ReactionSummary, onPick: (Reaction) -> Unit) {
                     .weight(1f)
                     .heightIn(min = 52.dp)
                     .clip(RoundedCornerShape(16.dp))
-                    .background(if (chosen) Fun.colors.marker else Color.Transparent)
+                    .background(if (chosen) Fun.colors.surface else Color.Transparent)
+                    .then(if (chosen) Modifier.border(2.dp, PlayPalette.violet, RoundedCornerShape(16.dp)) else Modifier)
                     .clickable { onPick(reaction) }
                     .clearAndSetSemantics {
                         contentDescription = str.reactionName(reaction)
@@ -218,7 +221,7 @@ private fun Picker(summary: ReactionSummary, onPick: (Reaction) -> Unit) {
                     if (count > 0) BrowseFormat.number(count, str.language) else " ",
                     style = FunType.caption2,
                     fontWeight = FontWeight.Bold,
-                    color = if (chosen) Fun.colors.navy else PlayPalette.tintInk,
+                    color = PlayPalette.tintInk,
                 )
             }
         }

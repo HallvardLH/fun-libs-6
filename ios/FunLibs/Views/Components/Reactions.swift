@@ -87,10 +87,11 @@ struct ReactionBar: View {
 					.font(.subheadline.weight(.bold))
 					.lineLimit(1)
 			}
-			.foregroundStyle(mine != nil ? Color.navy : PlayPalette.tintInk)
+			.foregroundStyle(PlayPalette.tintInk)
 			.padding(.horizontal, 14)
 			.frame(height: 38)
-			.background(mine != nil ? Color.marker : PlayPalette.lilac, in: .capsule)
+			.background(PlayPalette.lilac, in: .capsule)
+			.overlay { if mine != nil { Capsule().strokeBorder(PlayPalette.violet, lineWidth: 2) } }
 			.contentShape(.capsule)
 		}
 		.buttonStyle(.plain)
@@ -108,11 +109,12 @@ struct ReactionBar: View {
 						Text(reaction.emoji).font(.system(size: 27))
 						Text(count > 0 ? BrowseFormat.number(count, language: str.language) : " ")
 							.font(.caption2.weight(.bold))
-							.foregroundStyle(selected ? Color.navy : PlayPalette.tintInk)
+							.foregroundStyle(PlayPalette.tintInk)
 							.monospacedDigit()
 					}
 					.frame(maxWidth: .infinity, minHeight: 52)
-					.background(selected ? Color.marker : Color.clear, in: .rect(cornerRadius: 16))
+					.background(selected ? Color.surface : Color.clear, in: .rect(cornerRadius: 16))
+					.overlay { if selected { RoundedRectangle(cornerRadius: 16).strokeBorder(PlayPalette.violet, lineWidth: 2) } }
 					.contentShape(.rect)
 				}
 				.buttonStyle(.plain)

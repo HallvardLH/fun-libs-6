@@ -25,6 +25,8 @@ enum PlayPalette {
 	static let mint = Color(light: 0xD3F0DE, dark: 0x163B2E)
 	static let peach = Color(light: 0xFFE0D1, dark: 0x45291F)
 	static let lilac = Color(light: 0xE6DDFF, dark: 0x2D2550)
+	/// The outline of your own reaction, on lilac.
+	static let violet = Color(light: 0x6D4AE0, dark: 0xB39DFF)
 	static let lemon = Color(light: 0xFFF2B8, dark: 0x3A3316)
 	static let rose = Color(light: 0xFFDCE5, dark: 0x43202F)
 	static let teal = Color(light: 0xCDEFEA, dark: 0x143936)
