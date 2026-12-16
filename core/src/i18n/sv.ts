@@ -751,6 +751,16 @@ export const sv: Strings = {
 		markDone: 'Markera som klar',
 		doneBy: (name: string) => `Klar av ${name}`,
 	},
+	reactions: {
+		react: 'Reagera',
+		title: 'Reaktioner',
+		all: 'Alla',
+		guest: 'Skapa ett konto för att reagera',
+		empty: 'Inga reaktioner än',
+		seeWho: (count: number) => `Reaktioner: ${count}. Se vilka som har reagerat`,
+		yours: (name: string) => `Din reaktion: ${name}`,
+		names: { funny: 'Roligt', mindblown: 'Helt galet', shocked: 'Chockad', sweet: 'Gulligt', clap: 'Bra jobbat', fire: 'Grymt' },
+	},
 	push: {
 		settings: 'Notiser',
 		settingsFooter: 'Högst två om dagen, och inga på natten.',

@@ -14,6 +14,11 @@ import app.funlibs.models.PackID
 import app.funlibs.models.PlayItem
 import app.funlibs.models.Profile
 import app.funlibs.models.ProfileStats
+import app.funlibs.models.Reaction
+import app.funlibs.models.ReactionPerson
+import app.funlibs.models.ReactionSummary
+import app.funlibs.models.ReactionSummaryRow
+import app.funlibs.models.ReactionTarget
 import app.funlibs.models.StaffMember
 import app.funlibs.models.flexibleInt
 import app.funlibs.models.promptsToJson
@@ -697,6 +702,34 @@ object API {
             supabase.from("play_likes").delete { filter { eq("play_id", playID); eq("user_id", userID) } }
         }
     }
+
+    // MARK: Reactions
+
+    /** The reactions on several stories and plays at once. Ones nobody has reacted to are left out. */
+    suspend fun reactionSummaries(targets: Set<ReactionTarget>): Map<ReactionTarget, ReactionSummary> =
+        supabase.postgrest.rpc("reaction_summaries", buildJsonObject {
+            put("p_libs", JsonArray(targets.mapNotNull { it.libID }.map(::JsonPrimitive)))
+            put("p_plays", JsonArray(targets.mapNotNull { it.playID }.map(::JsonPrimitive)))
+        }).decodeList<ReactionSummaryRow>().mapNotNull { row -> row.target?.let { it to row.summary } }.toMap()
+
+    /** Sets the signed-in user's reaction to a story or play, replacing the one they had, or removes it (null). */
+    suspend fun setReaction(target: ReactionTarget, reaction: Reaction?) {
+        supabase.postgrest.rpc("set_reaction", buildJsonObject {
+            put("p_lib", target.libID)
+            put("p_play", target.playID)
+            put("p_reaction", reaction?.name)
+        })
+    }
+
+    /** Who reacted, newest first: everyone, or the ones who picked `reaction`. */
+    suspend fun reactionPeople(target: ReactionTarget, reaction: Reaction?, page: Int): List<ReactionPerson> =
+        supabase.postgrest.rpc("reaction_people", buildJsonObject {
+            put("p_lib", target.libID)
+            put("p_play", target.playID)
+            put("p_reaction", reaction?.name)
+            put("p_limit", Config.pageSize)
+            put("p_offset", page * Config.pageSize)
+        }).decodeList()
 
     // MARK: Edge functions
 

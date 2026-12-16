@@ -138,7 +138,7 @@ struct PlaysScreen: View {
 }
 
 /// A published play, like the Expo app's `components/PlayCard.tsx`: the whole finished story with the player's
-/// words, who played it and when, a heart, and the play's menu (`PlayMenu.tsx`).
+/// words, reactions, who played it and when, a heart, and the play's menu (`PlayMenu.tsx`).
 struct PlayCard: View {
 	let play: PlayItem
 	let liked: Bool
@@ -199,6 +199,8 @@ struct PlayCard: View {
 					.foregroundStyle(Color.ink)
 					.frame(maxWidth: .infinity, alignment: .leading)
 			}
+
+			ReactionBar(target: .play(play.id))
 
 			HStack(spacing: 10) {
 				Button { router.push(.user(id: play.userID)) } label: {

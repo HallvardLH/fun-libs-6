@@ -765,6 +765,16 @@ export const uk: Strings = {
 		markDone: 'Позначити як опрацьоване',
 		doneBy: (name: string) => `Опрацював(ла) ${name}`,
 	},
+	reactions: {
+		react: 'Реакція',
+		title: 'Реакції',
+		all: 'Усі',
+		guest: 'Створи акаунт, щоб залишати реакції',
+		empty: 'Реакцій ще немає',
+		seeWho: (count: number) => `Реакції: ${count}. Подивитися, хто відреагував`,
+		yours: (name: string) => `Твоя реакція: ${name}`,
+		names: { funny: 'Смішно', mindblown: 'Вибух мозку', shocked: 'Шок', sweet: 'Мило', clap: 'Молодець', fire: 'Вогонь' },
+	},
 	push: {
 		settings: 'Сповіщення',
 		settingsFooter: 'Не більше двох на день і жодного вночі.',

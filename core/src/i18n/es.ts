@@ -751,6 +751,16 @@ export const es: Strings = {
 		markDone: 'Marcar como hecho',
 		doneBy: (name: string) => `Hecho por ${name}`,
 	},
+	reactions: {
+		react: 'Reaccionar',
+		title: 'Reacciones',
+		all: 'Todas',
+		guest: 'Crea una cuenta para reaccionar',
+		empty: 'Aún no hay reacciones',
+		seeWho: (count: number) => `Reacciones: ${count}. Ver quién ha reaccionado`,
+		yours: (name: string) => `Tu reacción: ${name}`,
+		names: { funny: 'Divertido', mindblown: 'Alucinante', shocked: 'Impactante', sweet: 'Adorable', clap: 'Bien hecho', fire: 'Genial' },
+	},
 	push: {
 		settings: 'Notificaciones',
 		settingsFooter: 'Como mucho dos al día, y ninguna de noche.',

@@ -79,6 +79,7 @@ import app.funlibs.core.story
 import app.funlibs.core.storyActions
 import app.funlibs.game.LibEngine
 import app.funlibs.models.Lib
+import app.funlibs.models.ReactionTarget
 import app.funlibs.services.PushService
 import app.funlibs.services.API
 import app.funlibs.services.AvatarSpec
@@ -99,6 +100,7 @@ import app.funlibs.views.components.AvatarView
 import app.funlibs.views.components.Byline
 import app.funlibs.views.components.FunScreen
 import app.funlibs.views.components.FunSheet
+import app.funlibs.views.components.ReactionBar
 import app.funlibs.views.components.SecondaryButton
 import app.funlibs.views.components.hexColor
 import app.funlibs.views.play.LikePill
@@ -286,6 +288,7 @@ fun FinishedStoryView(lib: Lib, mode: GameMode, party: PartyConfig?, inputs: Lis
                         wordColors = wordColors,
                         modifier = Modifier.shadow(8.dp, shape, ambientColor = FunColors.Navy.copy(alpha = 0.3f), spotColor = FunColors.Navy.copy(alpha = 0.3f)).background(Fun.colors.surface, shape).padding(20.dp),
                     )
+                    if (mode != GameMode.test && lib.takesReactions) ReactionBar(ReactionTarget.Lib(lib.id))
                     if (showRemoveAds) RemoveAdsNudge { router.push(Route.Store) }
                 }
             }

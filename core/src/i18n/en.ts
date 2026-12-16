@@ -755,6 +755,17 @@ export const en = {
 		markDone: 'Mark done',
 		doneBy: (name: string) => `Done by ${name}`,
 	},
+	/** Emoji reactions on stories and published plays, separate from likes (the emoji are in each app's `Reaction`). */
+	reactions: {
+		react: 'React',
+		title: 'Reactions',
+		all: 'All',
+		guest: 'Create an account to react',
+		empty: 'No reactions yet',
+		seeWho: (count: number) => `Reactions: ${count}. See who reacted`,
+		yours: (name: string) => `Your reaction: ${name}`,
+		names: { funny: 'Funny', mindblown: 'Mind-blown', shocked: 'Shocked', sweet: 'Sweet', clap: 'Well done', fire: 'On fire' },
+	},
 	/** Push notifications: the settings screen, the permission ask, and the notifications themselves, which the server writes in the app's language (supabase/functions/send-push). */
 	push: {
 		settings: 'Notifications',

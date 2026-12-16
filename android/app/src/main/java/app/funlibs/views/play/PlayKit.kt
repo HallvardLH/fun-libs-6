@@ -50,6 +50,7 @@ import app.funlibs.services.Ads
 import app.funlibs.services.Config
 import app.funlibs.services.PurchaseOutcome
 import app.funlibs.services.PurchaseService
+import app.funlibs.services.ReactionStore
 import app.funlibs.services.StoryPassStore
 import app.funlibs.theme.Fun
 import app.funlibs.theme.FunType
@@ -89,6 +90,8 @@ object PlayPalette {
     val mint: Color @Composable get() = pick(0xD3F0DE, 0x163B2E)
     val peach: Color @Composable get() = pick(0xFFE0D1, 0x45291F)
     val lilac: Color @Composable get() = pick(0xE6DDFF, 0x2D2550)
+    /** The outline of your own reaction, on lilac. */
+    val violet: Color @Composable get() = pick(0x6D4AE0, 0xB39DFF)
     val lemon: Color @Composable get() = pick(0xFFF2B8, 0x3A3316)
     val rose: Color @Composable get() = pick(0xFFDCE5, 0x43202F)
     val teal: Color @Composable get() = pick(0xCDEFEA, 0x143936)
@@ -336,6 +339,8 @@ class FeedLoader<Item : Any>(private val idOf: (Item) -> Any) {
     /** Loads the first page again (pull to refresh). */
     suspend fun reload(clearing: Boolean = false) {
         val current = ++generation
+        // The cards already on screen get fresh reaction counts too.
+        if (loadedOnce && !clearing) ReactionStore.expire()
         if (clearing) {
             items.clear()
             loadedOnce = false

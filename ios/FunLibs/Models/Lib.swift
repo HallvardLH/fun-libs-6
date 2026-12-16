@@ -45,6 +45,9 @@ nonisolated struct Lib: Identifiable, Hashable, Sendable, Codable {
 	var languageCode: String?
 
 	var wordCount: Int { prompts.count }
+	/// Official and community stories take reactions. Pack and AI stories aren't in the feeds' table, and nobody
+	/// else sees a hidden or private one.
+	var takesReactions: Bool { pack == nil && !isAI && id > 0 && hiddenReason == nil && isPrivate != true }
 	var language: String { languageCode ?? "en" }
 
 	enum CodingKeys: String, CodingKey {

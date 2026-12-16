@@ -943,6 +943,26 @@ class FeedbackGroup(private val s: Strings) {
     fun doneBy(a0: Any?): String = s.t("feedback.doneBy", listOf(a0))
 }
 
+val Strings.reactions: ReactionsGroup get() = ReactionsGroup(this)
+class ReactionsGroup(private val s: Strings) {
+    val react: String get() = s.t("reactions.react")
+    val title: String get() = s.t("reactions.title")
+    val all: String get() = s.t("reactions.all")
+    val guest: String get() = s.t("reactions.guest")
+    val empty: String get() = s.t("reactions.empty")
+    fun seeWho(a0: Any?): String = s.t("reactions.seeWho", listOf(a0))
+    fun yours(a0: Any?): String = s.t("reactions.yours", listOf(a0))
+    val names: NamesGroup get() = NamesGroup(s)
+    class NamesGroup(private val s: Strings) {
+        val funny: String get() = s.t("reactions.names.funny")
+        val mindblown: String get() = s.t("reactions.names.mindblown")
+        val shocked: String get() = s.t("reactions.names.shocked")
+        val sweet: String get() = s.t("reactions.names.sweet")
+        val clap: String get() = s.t("reactions.names.clap")
+        val fire: String get() = s.t("reactions.names.fire")
+    }
+}
+
 val Strings.push: PushGroup get() = PushGroup(this)
 class PushGroup(private val s: Strings) {
     val settings: String get() = s.t("push.settings")

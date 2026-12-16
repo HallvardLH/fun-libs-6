@@ -751,6 +751,16 @@ export const nl: Strings = {
 		markDone: 'Markeer als klaar',
 		doneBy: (name: string) => `Afgehandeld door ${name}`,
 	},
+	reactions: {
+		react: 'Reageren',
+		title: 'Reacties',
+		all: 'Alle',
+		guest: 'Maak een account om te reageren',
+		empty: 'Nog geen reacties',
+		seeWho: (count: number) => `Reacties: ${count}. Bekijk wie heeft gereageerd`,
+		yours: (name: string) => `Jouw reactie: ${name}`,
+		names: { funny: 'Grappig', mindblown: 'Ongelooflijk', shocked: 'Geschokt', sweet: 'Lief', clap: 'Goed gedaan', fire: 'Geweldig' },
+	},
 	push: {
 		settings: 'Meldingen',
 		settingsFooter: 'Hooguit twee per dag, en geen ’s nachts.',

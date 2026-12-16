@@ -753,6 +753,16 @@ export const da: Strings = {
 		markDone: 'Markér som færdig',
 		doneBy: (name: string) => `Færdig af ${name}`,
 	},
+	reactions: {
+		react: 'Reagér',
+		title: 'Reaktioner',
+		all: 'Alle',
+		guest: 'Opret en konto for at reagere',
+		empty: 'Ingen reaktioner endnu',
+		seeWho: (count: number) => `Reaktioner: ${count}. Se, hvem der har reageret`,
+		yours: (name: string) => `Din reaktion: ${name}`,
+		names: { funny: 'Sjovt', mindblown: 'Helt vildt', shocked: 'Chokeret', sweet: 'Sødt', clap: 'Godt gået', fire: 'Fedt' },
+	},
 	push: {
 		settings: 'Notifikationer',
 		settingsFooter: 'Højst to om dagen, og ingen om natten.',

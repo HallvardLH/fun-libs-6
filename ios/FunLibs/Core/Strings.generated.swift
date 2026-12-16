@@ -971,6 +971,27 @@ extension Strings {
 		var markDone: String { core.t("feedback.markDone") }
 		func doneBy(_ a0: Any) -> String { core.t("feedback.doneBy", [a0]) }
 	}
+	var reactions: ReactionsGroup { ReactionsGroup(core: core) }
+	struct ReactionsGroup {
+		let core: Strings
+		var react: String { core.t("reactions.react") }
+		var title: String { core.t("reactions.title") }
+		var all: String { core.t("reactions.all") }
+		var guest: String { core.t("reactions.guest") }
+		var empty: String { core.t("reactions.empty") }
+		func seeWho(_ a0: Any) -> String { core.t("reactions.seeWho", [a0]) }
+		func yours(_ a0: Any) -> String { core.t("reactions.yours", [a0]) }
+		var names: NamesGroup { NamesGroup(core: core) }
+		struct NamesGroup {
+			let core: Strings
+			var funny: String { core.t("reactions.names.funny") }
+			var mindblown: String { core.t("reactions.names.mindblown") }
+			var shocked: String { core.t("reactions.names.shocked") }
+			var sweet: String { core.t("reactions.names.sweet") }
+			var clap: String { core.t("reactions.names.clap") }
+			var fire: String { core.t("reactions.names.fire") }
+		}
+	}
 	var push: PushGroup { PushGroup(core: core) }
 	struct PushGroup {
 		let core: Strings

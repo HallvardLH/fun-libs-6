@@ -754,6 +754,16 @@ export const ja: Strings = {
 		markDone: '対応済みにする',
 		doneBy: (name: string) => `${name} が対応`,
 	},
+	reactions: {
+		react: 'リアクション',
+		title: 'リアクション',
+		all: 'すべて',
+		guest: 'リアクションするにはアカウントを作成してください',
+		empty: 'リアクションはまだありません',
+		seeWho: (count: number) => `リアクション：${count}。リアクションした人を見る`,
+		yours: (name: string) => `あなたのリアクション：${name}`,
+		names: { funny: 'おもしろい', mindblown: 'すごすぎる', shocked: 'びっくり', sweet: 'かわいい', clap: 'お見事', fire: '最高' },
+	},
 	push: {
 		settings: '通知',
 		settingsFooter: '1日に最大2件、夜間は送りません。',

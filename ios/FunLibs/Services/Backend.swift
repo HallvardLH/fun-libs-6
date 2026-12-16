@@ -634,6 +634,44 @@ enum API {
 		}
 	}
 
+	// MARK: Reactions
+
+	/// The reactions on several stories and plays at once. Ones nobody has reacted to are left out.
+	static func reactionSummaries(_ targets: Set<ReactionTarget>) async throws -> [ReactionTarget: ReactionSummary] {
+		let params: [String: AnyJSON] = [
+			"p_libs": .array(targets.compactMap(\.libID).map(AnyJSON.integer)),
+			"p_plays": .array(targets.compactMap(\.playID).map(AnyJSON.integer)),
+		]
+		let rows: [ReactionSummaryRow] = try await supabase.rpc("reaction_summaries", params: params).execute().value
+		var found: [ReactionTarget: ReactionSummary] = [:]
+		for row in rows {
+			if let target = row.target { found[target] = row.summary }
+		}
+		return found
+	}
+
+	/// Sets the signed-in user's reaction to a story or play, replacing the one they had, or removes it (nil).
+	static func setReaction(_ target: ReactionTarget, _ reaction: Reaction?) async throws {
+		let params: [String: AnyJSON] = [
+			"p_lib": target.libID.map(AnyJSON.integer) ?? .null,
+			"p_play": target.playID.map(AnyJSON.integer) ?? .null,
+			"p_reaction": reaction.map { AnyJSON.string($0.rawValue) } ?? .null,
+		]
+		try await supabase.rpc("set_reaction", params: params).execute()
+	}
+
+	/// Who reacted, newest first: everyone, or the ones who picked `reaction`.
+	static func reactionPeople(_ target: ReactionTarget, reaction: Reaction?, page p: Int) async throws -> [ReactionPerson] {
+		let params: [String: AnyJSON] = [
+			"p_lib": target.libID.map(AnyJSON.integer) ?? .null,
+			"p_play": target.playID.map(AnyJSON.integer) ?? .null,
+			"p_reaction": reaction.map { AnyJSON.string($0.rawValue) } ?? .null,
+			"p_limit": .integer(Config.pageSize),
+			"p_offset": .integer(p * Config.pageSize),
+		]
+		return try await supabase.rpc("reaction_people", params: params).execute().value
+	}
+
 	// MARK: Edge functions
 
 	/// Calls an edge function with the user's session, like the Expo app's `fetch` to `/functions/v1/…`.

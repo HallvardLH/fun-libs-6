@@ -752,6 +752,16 @@ export const hi: Strings = {
 		markDone: 'पूरा हुआ चिह्नित करें',
 		doneBy: (name: string) => `${name} ने पूरा किया`,
 	},
+	reactions: {
+		react: 'रिएक्ट करें',
+		title: 'रिएक्शन',
+		all: 'सभी',
+		guest: 'रिएक्ट करने के लिए अकाउंट बनाएँ',
+		empty: 'अभी कोई रिएक्शन नहीं है',
+		seeWho: (count: number) => `रिएक्शन: ${count}। देखें किसने रिएक्ट किया`,
+		yours: (name: string) => `आपका रिएक्शन: ${name}`,
+		names: { funny: 'मज़ेदार', mindblown: 'दिमाग हिल गया', shocked: 'चौंक गए', sweet: 'प्यारा', clap: 'शाबाश', fire: 'ज़बरदस्त' },
+	},
 	push: {
 		settings: 'सूचनाएँ',
 		settingsFooter: 'दिन में ज़्यादा से ज़्यादा दो, और रात में कोई नहीं।',

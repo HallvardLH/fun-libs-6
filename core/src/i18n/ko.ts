@@ -756,6 +756,16 @@ export const ko: Strings = {
 		markDone: '처리됨으로 표시',
 		doneBy: (name: string) => `${name} 님이 처리`,
 	},
+	reactions: {
+		react: '반응하기',
+		title: '반응',
+		all: '전체',
+		guest: '반응을 남기려면 계정을 만들어 주세요',
+		empty: '아직 반응이 없어요',
+		seeWho: (count: number) => `반응: ${count}. 누가 반응했는지 보기`,
+		yours: (name: string) => `내 반응: ${name}`,
+		names: { funny: '웃겨요', mindblown: '놀라워요', shocked: '충격이에요', sweet: '사랑스러워요', clap: '잘했어요', fire: '최고예요' },
+	},
 	push: {
 		settings: '알림',
 		settingsFooter: '하루 최대 두 번, 밤에는 보내지 않아요.',

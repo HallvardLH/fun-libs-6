@@ -54,6 +54,7 @@ import app.funlibs.core.common
 import app.funlibs.core.counts
 import app.funlibs.game.LibEngine
 import app.funlibs.models.Lib
+import app.funlibs.models.ReactionTarget
 import app.funlibs.services.LocalAge
 import app.funlibs.services.LocalPurchases
 import app.funlibs.services.LocalSession
@@ -65,7 +66,7 @@ import app.funlibs.views.play.StoryMenuButton
 
 /**
  * A story in a feed, like the iOS `LibCard`: the opening on the story's tint with the blanks marked, the title
- * and "⋯" story menu, who wrote it and when, words and tags, likes and plays, and Play.
+ * and "⋯" story menu, who wrote it and when, words and tags, reactions, likes and plays, and Play.
  */
 @Composable
 fun LibCard(
@@ -124,6 +125,7 @@ fun LibCard(
                     Text(str.counts.words(lib.wordCount), style = FunType.footnote, fontWeight = FontWeight.Bold, color = Fun.colors.ink, modifier = Modifier.padding(end = 2.dp))
                     lib.tagList.forEach { TagPill(str.dynamic("tags.$it")) }
                 }
+                if (lib.takesReactions) ReactionBar(ReactionTarget.Lib(lib.id), Modifier.padding(top = 2.dp))
                 Row(Modifier.padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically) {
                     Row(
                         Modifier.clearAndSetSemantics { contentDescription = str.card.statsLabel(lib.likeCount, lib.plays) },

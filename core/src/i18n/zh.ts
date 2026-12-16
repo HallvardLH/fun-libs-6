@@ -752,6 +752,16 @@ export const zh: Strings = {
 		markDone: '标记为已处理',
 		doneBy: (name: string) => `由 ${name} 处理`,
 	},
+	reactions: {
+		react: '回应',
+		title: '回应',
+		all: '全部',
+		guest: '注册账号后才能回应',
+		empty: '还没有回应',
+		seeWho: (count: number) => `回应：${count}。查看谁回应了`,
+		yours: (name: string) => `你的回应：${name}`,
+		names: { funny: '好笑', mindblown: '脑洞大开', shocked: '震惊', sweet: '甜', clap: '真棒', fire: '太火了' },
+	},
 	push: {
 		settings: '通知',
 		settingsFooter: '每天最多两条，夜间不打扰。',

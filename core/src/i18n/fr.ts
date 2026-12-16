@@ -751,6 +751,16 @@ export const fr: Strings = {
 		markDone: 'Marquer comme traité',
 		doneBy: (name: string) => `Traité par ${name}`,
 	},
+	reactions: {
+		react: 'Réagir',
+		title: 'Réactions',
+		all: 'Toutes',
+		guest: 'Crée un compte pour réagir',
+		empty: 'Aucune réaction pour l’instant',
+		seeWho: (count: number) => `Réactions : ${count}. Voir qui a réagi`,
+		yours: (name: string) => `Ta réaction : ${name}`,
+		names: { funny: 'Drôle', mindblown: 'Époustouflant', shocked: 'Choquant', sweet: 'Adorable', clap: 'Bravo', fire: 'Génial' },
+	},
 	push: {
 		settings: 'Notifications',
 		settingsFooter: 'Deux par jour au maximum, et aucune la nuit.',

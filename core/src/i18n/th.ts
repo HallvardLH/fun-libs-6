@@ -753,6 +753,16 @@ export const th: Strings = {
 		markDone: 'ทำเครื่องหมายว่าเสร็จ',
 		doneBy: (name: string) => `${name} ทำเสร็จแล้ว`,
 	},
+	reactions: {
+		react: 'แสดงความรู้สึก',
+		title: 'ความรู้สึก',
+		all: 'ทั้งหมด',
+		guest: 'สร้างบัญชีเพื่อแสดงความรู้สึก',
+		empty: 'ยังไม่มีใครแสดงความรู้สึก',
+		seeWho: (count: number) => `ความรู้สึก: ${count}. ดูว่าใครแสดงความรู้สึกบ้าง`,
+		yours: (name: string) => `ความรู้สึกของคุณ: ${name}`,
+		names: { funny: 'ตลก', mindblown: 'ทึ่งมาก', shocked: 'ตกใจ', sweet: 'น่ารัก', clap: 'เยี่ยมมาก', fire: 'สุดยอด' },
+	},
 	push: {
 		settings: 'การแจ้งเตือน',
 		settingsFooter: 'ไม่เกินวันละสองครั้ง และไม่ส่งตอนกลางคืน',

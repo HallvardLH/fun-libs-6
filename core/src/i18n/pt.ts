@@ -752,6 +752,16 @@ export const pt: Strings = {
 		markDone: 'Marcar como concluído',
 		doneBy: (name: string) => `Concluído por ${name}`,
 	},
+	reactions: {
+		react: 'Reagir',
+		title: 'Reações',
+		all: 'Todas',
+		guest: 'Crie uma conta para reagir',
+		empty: 'Ainda não há reações',
+		seeWho: (count: number) => `Reações: ${count}. Ver quem reagiu`,
+		yours: (name: string) => `Sua reação: ${name}`,
+		names: { funny: 'Engraçado', mindblown: 'Incrível', shocked: 'Chocante', sweet: 'Fofo', clap: 'Muito bem', fire: 'Demais' },
+	},
 	push: {
 		settings: 'Notificações',
 		settingsFooter: 'No máximo duas por dia, e nenhuma à noite.',

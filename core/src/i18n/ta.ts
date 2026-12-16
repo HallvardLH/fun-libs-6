@@ -765,6 +765,16 @@ export const ta: Strings = {
 		markDone: 'முடிந்ததாகக் குறி',
 		doneBy: (name: string) => `${name} முடித்தார்`,
 	},
+	reactions: {
+		react: 'ரியாக்ட் செய்',
+		title: 'ரியாக்‌ஷன்கள்',
+		all: 'அனைத்தும்',
+		guest: 'ரியாக்ட் செய்ய கணக்கை உருவாக்குங்கள்',
+		empty: 'இன்னும் ரியாக்‌ஷன்கள் இல்லை',
+		seeWho: (count: number) => `ரியாக்‌ஷன்கள்: ${count}. யார் ரியாக்ட் செய்தார்கள் என்று பாருங்கள்`,
+		yours: (name: string) => `உங்கள் ரியாக்‌ஷன்: ${name}`,
+		names: { funny: 'வேடிக்கை', mindblown: 'நம்பமுடியவில்லை', shocked: 'அதிர்ச்சி', sweet: 'இனிமை', clap: 'அருமை', fire: 'அட்டகாசம்' },
+	},
 	push: {
 		settings: 'அறிவிப்புகள்',
 		settingsFooter: 'நாளுக்கு அதிகபட்சம் இரண்டு, இரவில் ஒன்றும் இல்லை.',
