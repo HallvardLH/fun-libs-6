@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// A story in a feed, like the Expo app's `components/LibCard.tsx`: the opening on the story's tint with the
-/// blanks marked, the title and "⋯" story menu, who wrote it and when, words and tags, likes and plays, and Play.
+/// blanks marked, the title and "⋯" story menu, who wrote it and when, words and tags, reactions, likes and plays, and Play.
 /// Cards are content, so they're solid; Liquid Glass is kept for the controls on them.
 struct LibCard: View {
 	let lib: Lib
@@ -65,6 +65,11 @@ struct LibCard: View {
 					}
 				}
 				.scrollBounceBehavior(.basedOnSize, axes: .horizontal)
+
+				if lib.takesReactions {
+					ReactionBar(target: .lib(lib.id))
+						.padding(.top, 2)
+				}
 
 				HStack {
 					HStack(spacing: 14) {

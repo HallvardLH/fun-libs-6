@@ -749,6 +749,16 @@ export const vi: Strings = {
 		markDone: 'Đánh dấu đã xong',
 		doneBy: (name: string) => `${name} đã xử lý`,
 	},
+	reactions: {
+		react: 'Bày tỏ cảm xúc',
+		title: 'Cảm xúc',
+		all: 'Tất cả',
+		guest: 'Tạo tài khoản để bày tỏ cảm xúc',
+		empty: 'Chưa có cảm xúc nào',
+		seeWho: (count: number) => `Cảm xúc: ${count}. Xem ai đã bày tỏ cảm xúc`,
+		yours: (name: string) => `Cảm xúc của bạn: ${name}`,
+		names: { funny: 'Hài hước', mindblown: 'Không thể tin nổi', shocked: 'Sốc', sweet: 'Dễ thương', clap: 'Làm tốt lắm', fire: 'Đỉnh quá' },
+	},
 	push: {
 		settings: 'Thông báo',
 		settingsFooter: 'Tối đa hai thông báo mỗi ngày, không gửi vào ban đêm.',

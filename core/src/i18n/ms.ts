@@ -749,6 +749,16 @@ export const ms: Strings = {
 		markDone: 'Tanda selesai',
 		doneBy: (name: string) => `Diselesaikan oleh ${name}`,
 	},
+	reactions: {
+		react: 'Beri reaksi',
+		title: 'Reaksi',
+		all: 'Semua',
+		guest: 'Cipta akaun untuk memberi reaksi',
+		empty: 'Belum ada reaksi',
+		seeWho: (count: number) => `Reaksi: ${count}. Lihat siapa yang memberi reaksi`,
+		yours: (name: string) => `Reaksi anda: ${name}`,
+		names: { funny: 'Kelakar', mindblown: 'Luar biasa', shocked: 'Terkejut', sweet: 'Comel', clap: 'Syabas', fire: 'Hebat' },
+	},
 	push: {
 		settings: 'Pemberitahuan',
 		settingsFooter: 'Paling banyak dua sehari, dan tiada pada waktu malam.',

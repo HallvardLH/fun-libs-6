@@ -750,6 +750,16 @@ export const de: Strings = {
 		markDone: 'Als erledigt markieren',
 		doneBy: (name: string) => `Erledigt von ${name}`,
 	},
+	reactions: {
+		react: 'Reagieren',
+		title: 'Reaktionen',
+		all: 'Alle',
+		guest: 'Erstelle ein Konto, um zu reagieren',
+		empty: 'Noch keine Reaktionen',
+		seeWho: (count: number) => `Reaktionen: ${count}. Ansehen, wer reagiert hat`,
+		yours: (name: string) => `Deine Reaktion: ${name}`,
+		names: { funny: 'Lustig', mindblown: 'Unglaublich', shocked: 'Schockiert', sweet: 'Süß', clap: 'Gut gemacht', fire: 'Genial' },
+	},
 	push: {
 		settings: 'Mitteilungen',
 		settingsFooter: 'Höchstens zwei am Tag und keine in der Nacht.',

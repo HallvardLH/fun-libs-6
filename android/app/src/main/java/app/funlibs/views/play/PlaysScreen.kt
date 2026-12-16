@@ -86,6 +86,7 @@ import app.funlibs.core.playMenu
 import app.funlibs.game.LibEngine
 import app.funlibs.game.StorySegment
 import app.funlibs.models.PlayItem
+import app.funlibs.models.ReactionTarget
 import app.funlibs.services.API
 import app.funlibs.services.AvatarSpec
 import app.funlibs.services.LocalLanguages
@@ -97,6 +98,7 @@ import app.funlibs.views.components.AvatarView
 import app.funlibs.views.components.ConfirmDialog
 import app.funlibs.views.components.EmptyState
 import app.funlibs.views.components.FunScreen
+import app.funlibs.views.components.ReactionBar
 import kotlinx.coroutines.launch
 
 /**
@@ -224,8 +226,8 @@ fun PlaysScreen(libID: Int?, title: String?) {
 }
 
 /**
- * A published play, like the iOS `PlayCard`: the whole finished story with the player's words, who played it
- * and when, a heart, and the play's menu.
+ * A published play, like the iOS `PlayCard`: the whole finished story with the player's words, reactions, who
+ * played it and when, a heart, and the play's menu.
  */
 @Composable
 fun PlayCard(play: PlayItem, liked: Boolean, likeCount: Int, onLike: () -> Unit, onRemoved: () -> Unit) {
@@ -332,6 +334,7 @@ fun PlayCard(play: PlayItem, liked: Boolean, likeCount: Int, onLike: () -> Unit,
             }
             HighlightedText(story, fontFamily = FontFamily.Serif, fontSize = 17.sp, lineHeight = 24.sp, color = Fun.colors.ink, modifier = Modifier.padding(end = 8.dp))
         }
+        ReactionBar(ReactionTarget.Play(play.id), Modifier.padding(end = 8.dp))
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(end = 8.dp)) {
             val whenText = BrowseFormat.timeAgo(play.createdAt, str.language)
             Row(

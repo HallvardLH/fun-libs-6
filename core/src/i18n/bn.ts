@@ -752,6 +752,16 @@ export const bn: Strings = {
 		markDone: 'সম্পন্ন চিহ্নিত করুন',
 		doneBy: (name: string) => `${name} সম্পন্ন করেছেন`,
 	},
+	reactions: {
+		react: 'রিঅ্যাক্ট করো',
+		title: 'রিঅ্যাকশন',
+		all: 'সব',
+		guest: 'রিঅ্যাক্ট করতে একটা অ্যাকাউন্ট খোলো',
+		empty: 'এখনও কোনো রিঅ্যাকশন নেই',
+		seeWho: (count: number) => `রিঅ্যাকশন: ${count}। কে কে রিঅ্যাক্ট করেছে দেখো`,
+		yours: (name: string) => `তোমার রিঅ্যাকশন: ${name}`,
+		names: { funny: 'মজার', mindblown: 'অবিশ্বাস্য', shocked: 'চমকে গেছি', sweet: 'মিষ্টি', clap: 'সাবাশ', fire: 'দারুণ' },
+	},
 	push: {
 		settings: 'বিজ্ঞপ্তি',
 		settingsFooter: 'দিনে সর্বোচ্চ দুটি, রাতে একটিও না।',

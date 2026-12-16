@@ -102,6 +102,12 @@ data class Lib(
     val authorUsername: String? get() = authorUsernameRaw ?: if (pack != null) "Fun Libs" else null
 
     val wordCount: Int get() = prompts.size
+
+    /**
+     * Official and community stories take reactions. Pack and AI stories aren't in the feeds' table, and nobody
+     * else sees a hidden or private one.
+     */
+    val takesReactions: Boolean get() = pack == null && !isAI && id > 0 && hiddenReason == null && isPrivate != true
     val language: String get() = languageCode ?: "en"
 
     companion object {

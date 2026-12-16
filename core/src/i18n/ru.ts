@@ -764,6 +764,16 @@ export const ru: Strings = {
 		markDone: 'Отметить как обработанное',
 		doneBy: (name: string) => `Обработал(а) ${name}`,
 	},
+	reactions: {
+		react: 'Реакция',
+		title: 'Реакции',
+		all: 'Все',
+		guest: 'Создай аккаунт, чтобы оставлять реакции',
+		empty: 'Реакций пока нет',
+		seeWho: (count: number) => `Реакции: ${count}. Посмотреть, кто отреагировал`,
+		yours: (name: string) => `Твоя реакция: ${name}`,
+		names: { funny: 'Смешно', mindblown: 'Взрыв мозга', shocked: 'Шок', sweet: 'Мило', clap: 'Молодец', fire: 'Огонь' },
+	},
 	push: {
 		settings: 'Уведомления',
 		settingsFooter: 'Не больше двух в день и ни одного ночью.',

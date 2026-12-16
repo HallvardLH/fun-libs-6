@@ -102,6 +102,10 @@ struct FinishedStoryView: View {
 					.background(Color.surface, in: .rect(cornerRadius: 28))
 					.shadow(color: Color.navy.opacity(0.08), radius: 14, y: 8)
 
+				if mode != .test, lib.takesReactions {
+					ReactionBar(target: .lib(lib.id))
+				}
+
 				if showRemoveAds {
 					RemoveAdsNudge { router.push(.store) }
 				}

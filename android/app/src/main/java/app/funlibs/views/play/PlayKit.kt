@@ -50,6 +50,7 @@ import app.funlibs.services.Ads
 import app.funlibs.services.Config
 import app.funlibs.services.PurchaseOutcome
 import app.funlibs.services.PurchaseService
+import app.funlibs.services.ReactionStore
 import app.funlibs.services.StoryPassStore
 import app.funlibs.theme.Fun
 import app.funlibs.theme.FunType
@@ -336,6 +337,8 @@ class FeedLoader<Item : Any>(private val idOf: (Item) -> Any) {
     /** Loads the first page again (pull to refresh). */
     suspend fun reload(clearing: Boolean = false) {
         val current = ++generation
+        // The cards already on screen get fresh reaction counts too.
+        if (loadedOnce && !clearing) ReactionStore.expire()
         if (clearing) {
             items.clear()
             loadedOnce = false

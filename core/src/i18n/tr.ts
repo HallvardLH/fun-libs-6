@@ -755,6 +755,16 @@ export const tr: Strings = {
 		markDone: 'Tamamlandı olarak işaretle',
 		doneBy: (name: string) => `${name} tamamladı`,
 	},
+	reactions: {
+		react: 'Tepki ver',
+		title: 'Tepkiler',
+		all: 'Tümü',
+		guest: 'Tepki vermek için hesap oluştur',
+		empty: 'Henüz tepki yok',
+		seeWho: (count: number) => `Tepkiler: ${count}. Kimlerin tepki verdiğini gör`,
+		yours: (name: string) => `Tepkin: ${name}`,
+		names: { funny: 'Komik', mindblown: 'İnanılmaz', shocked: 'Şok edici', sweet: 'Tatlı', clap: 'Aferin', fire: 'Harika' },
+	},
 	push: {
 		settings: 'Bildirimler',
 		settingsFooter: 'Günde en fazla iki tane, gece hiç yok.',

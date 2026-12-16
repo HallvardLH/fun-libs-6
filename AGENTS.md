@@ -74,11 +74,11 @@ Paths under `ios/FunLibs/` and `android/app/src/main/java/app/funlibs/`. Names m
 | `Core/Core.swift`, `Core/Language.swift` | `core/Core.kt`, `core/Language.kt` |
 | `Core/Strings.generated.swift` | `core/StringsGenerated.kt` (both generated) |
 | `Game/LibEngine.swift` | `game/LibEngine.kt` |
-| `Models/Lib.swift` | `models/Lib.kt` |
+| `Models/Lib.swift`, `Models/Reaction.swift` | `models/Lib.kt`, `models/Reaction.kt` |
 | `Services/AppState.swift` | `services/AppState.kt` (session, age, purchases, story passes, languages) |
 | `Services/Backend.swift` | `services/Backend.kt` (`API`) |
 | `Services/API+Browse.swift`, `Services/API+Game.swift` | `services/APIBrowse.kt` |
-| `Services/AIService.swift`, `EditorStore.swift`, `DeepLinks.swift`, `PurchaseService.swift`, `Ads.swift`, `NativeAds.swift`, `PushService.swift` | same names in `services/` (`PushService.kt` also holds `FunLibsMessagingService`; the iOS `AppDelegate` is in `PushService.swift`) |
+| `Services/AIService.swift`, `EditorStore.swift`, `DeepLinks.swift`, `PurchaseService.swift`, `ReactionStore.swift`, `Ads.swift`, `NativeAds.swift`, `PushService.swift` | same names in `services/` (`PushService.kt` also holds `FunLibsMessagingService`; the iOS `AppDelegate` is in `PushService.swift`) |
 | none | `services/ResumeWatch.kt` (notices the app returning from the sign-in browser tab; iOS gets that from its native sign-in sheets) |
 | `Theme/Theme.swift` | `theme/Theme.kt` |
 | `Views/Components/*` (`FittedSheet.swift` = sheet sizing) | `views/components/*`; shared buttons, sheets, dialogs and screen scaffold are in `Kit.kt` |

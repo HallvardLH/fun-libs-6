@@ -764,6 +764,16 @@ export const pl: Strings = {
 		markDone: 'Oznacz jako załatwione',
 		doneBy: (name: string) => `Załatwione przez ${name}`,
 	},
+	reactions: {
+		react: 'Zareaguj',
+		title: 'Reakcje',
+		all: 'Wszystkie',
+		guest: 'Załóż konto, żeby reagować',
+		empty: 'Nie ma jeszcze reakcji',
+		seeWho: (count: number) => `Reakcje: ${count}. Zobacz, kto zareagował`,
+		yours: (name: string) => `Twoja reakcja: ${name}`,
+		names: { funny: 'Śmieszne', mindblown: 'Niesamowite', shocked: 'Szok', sweet: 'Urocze', clap: 'Dobra robota', fire: 'Ogień' },
+	},
 	push: {
 		settings: 'Powiadomienia',
 		settingsFooter: 'Najwyżej dwa dziennie i żadnych w nocy.',

@@ -243,6 +243,8 @@ final class FeedLoader<Item: Identifiable> {
 	func reload(clearing: Bool = false) async {
 		generation += 1
 		let current = generation
+		// The cards already on screen get fresh reaction counts too.
+		if loadedOnce, !clearing { ReactionStore.shared.expire() }
 		if clearing {
 			items = []
 			loadedOnce = false
