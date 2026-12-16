@@ -1,9 +1,9 @@
 import SwiftUI
 
-/// Admins only: the messages sent from "Help and feedback" (`FeedbackScreen`), new ones to read and done ones
+/// Moderators and admins: the messages sent from "Help and feedback" (`FeedbackScreen`), new ones to read and done ones
 /// to look back at. Each card shows the message, who sent it (or that they weren't signed in), the email
-/// they left for an answer, and the app, version and language they sent it from.
-/// Opened from the moderation screen's toolbar.
+/// they left for an answer (the server sends it to admins only), and the app, version and language they sent it from.
+/// Opened from the moderation screen's toolbar and from the notification about new feedback.
 struct FeedbackInboxScreen: View {
 	@Environment(\.str) private var str
 

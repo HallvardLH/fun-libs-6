@@ -89,12 +89,12 @@ enum DeepLinks {
 			return .route(.drafts)
 		case "stats":
 			return .route(.stats)
-		// From notifications: the plays of one story, the moderation screen, notification settings.
+		// From notifications: the plays of one story, the moderation screen (or its Feedback page), notification settings.
 		case "plays":
 			let libID = path.count > 1 ? Int(path[1]) : nil
 			return .route(.plays(libID: libID, title: nil))
 		case "moderation":
-			return .route(.moderation)
+			return .route(path.count > 1 && path[1].lowercased() == "feedback" ? .feedbackInbox : .moderation)
 		case "notifications":
 			return .route(.notifications)
 		default:

@@ -166,6 +166,7 @@ object PushService {
     /** The channel for each kind, named like its switch in the notification settings. */
     private fun channel(kind: String): Pair<String, (Strings) -> String> = when (kind) {
         "report" -> "reports" to { s -> s.push.reports }
+        "feedback" -> "feedback" to { s -> s.push.feedback }
         "plays" -> "plays" to { s -> s.push.plays }
         "likes", "play_likes" -> "likes" to { s -> s.push.likes }
         "saves" -> "saves" to { s -> s.push.saves }

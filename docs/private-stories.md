@@ -26,7 +26,7 @@ Both apps let a writer pick who can see a story in the share sheet: **Everyone**
    Roughly: `where not is_private or author = auth.uid()` in the view (or an RLS policy on `libs` that the view respects through `security_invoker`).
 4. Profile stats (`profile_stats`): decide whether "stories published" counts private stories. The app's label says *published*, so leave them out. The owner still sees them in their own list.
 5. RLS: make sure an author can update `is_private` on their own rows. Today's update policy on `libs` should already allow it.
-6. Moderation (`hidden_reason`, `quality_approved`) can ignore private stories. Nobody else sees them.
+6. Moderation (`hidden_reason`, `quality_approved`) can ignore private stories. Nobody else sees them, so leave them out of `moderation_low_quality_libs` too.
 
 ## After the migration
 

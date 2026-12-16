@@ -66,10 +66,10 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
 /**
- * Admins only: the messages sent from "Help and feedback" (`FeedbackScreen`), new ones to read and done ones to
+ * Moderators and admins: the messages sent from "Help and feedback" (`FeedbackScreen`), new ones to read and done ones to
  * look back at. Each card shows the message, who sent it (or that they weren't signed in), the email they left
- * for an answer, and the app, version and language they sent it from. Opened from the moderation screen's top
- * bar. Like the iOS `FeedbackInboxScreen`.
+ * for an answer (the server sends it to admins only), and the app, version and language they sent it from. Opened from the moderation screen's top
+ * bar and from the notification about new feedback. Like the iOS `FeedbackInboxScreen`.
  */
 @Composable
 fun FeedbackInboxScreen() {

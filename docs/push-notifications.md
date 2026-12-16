@@ -12,6 +12,7 @@ Both apps get push notifications from one Supabase setup. Code:
 | Kind | To | When |
 | --- | --- | --- |
 | New report | moderators and admins | each report; several waiting go out as one ("3 new reports") |
+| New feedback | moderators and admins | each "Help and feedback" message; several waiting go out as one, and messages already marked done are skipped |
 | Play milestones | the story's author | 10, 50, 100, 500, 1,000, 5,000, 10,000 plays |
 | Likes | the story's author | 1, 5, 25, 100, 500 likes |
 | Likes on a play | the player | 1, 5, 25, 100, 500 likes |
@@ -20,7 +21,7 @@ Both apps get push notifications from one Supabase setup. Code:
 | New story from someone you follow | followers | at most once a day, combined |
 | New story pack | everyone who turned it on | by hand: `select public.push_announce_pack('christmas');` |
 
-Guardrails (in `push_claim`): every kind has a switch (Profile → settings → Notifications), packs off by default; at most two a day for everything but reports; nothing between 22:00 and 08:00 in the phone's time zone (reports excepted); nothing about your own actions, from people you blocked, or about hidden, deleted or banned content; anything still waiting after two days is dropped. Guests and Kids mode never register a device.
+Guardrails (in `push_claim`): every kind has a switch (Profile → settings → Notifications), packs off by default; at most two a day for everything but reports and feedback; nothing between 22:00 and 08:00 in the phone's time zone (reports excepted); nothing about your own actions, from people you blocked, or about hidden, deleted or banned content; anything still waiting after two days is dropped. Guests and Kids mode never register a device.
 
 Nobody is asked at launch. The app explains first and then shows the system prompt: after publishing a story or sharing a play, and when a moderator opens Moderation. Each is asked once. The settings screen has a "Turn on notifications" row (or "Open Settings" once refused).
 
@@ -41,6 +42,7 @@ Nobody is asked at launch. The app explains first and then shows the system prom
 ### 3. Supabase
 
 1. Apply the migration: `supabase db push`. It turns on `pg_cron` and `pg_net` and schedules the job.
+   A migration that changes what's sent (like `20261216150000_moderator_feedback_and_low_quality.sql`) goes together with step 3, or the new kind has no text and isn't sent.
 2. Load the secrets: from the repository root, with the Supabase CLI logged in and linked,
    ```sh
    node supabase/scripts/push-secrets.mjs path/to/AuthKey_<KEY ID>.p8 path/to/firebase-service-account.json

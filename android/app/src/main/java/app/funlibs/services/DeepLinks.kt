@@ -77,9 +77,9 @@ object DeepLinks {
             "plus" -> Target.ToRoute(Route.Plus)
             "drafts" -> Target.ToRoute(Route.Drafts)
             "stats" -> Target.ToRoute(Route.Stats)
-            // From notifications: the plays of one story, the moderation screen, notification settings.
+            // From notifications: the plays of one story, the moderation screen (or its Feedback page), notification settings.
             "plays" -> Target.ToRoute(Route.Plays(path.getOrNull(1)?.toIntOrNull(), null))
-            "moderation" -> Target.ToRoute(Route.Moderation)
+            "moderation" -> Target.ToRoute(if (path.getOrNull(1)?.lowercase() == "feedback") Route.FeedbackInbox else Route.Moderation)
             "notifications" -> Target.ToRoute(Route.Notifications)
             else -> null
         }

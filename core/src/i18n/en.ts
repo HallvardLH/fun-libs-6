@@ -722,6 +722,9 @@ export const en = {
 		teamNote: 'Moderators handle reports. Admins can also add and remove team members.',
 		log: 'Log',
 		logEmpty: 'Nothing has been done yet',
+		lowQuality: 'Hidden for low quality',
+		lowQualityEmpty: 'No stories are hidden for low quality',
+		lowQualityNote: 'Stories with too little text of their own are hidden automatically. Only their author can see them.',
 		undo: 'Undo',
 		undoQuestion: 'Undo this?',
 		undoBody: 'It goes back to how it was before. The undo is logged too.',
@@ -738,7 +741,7 @@ export const en = {
 		didMakeAdmin: (name: string, thing: string) => `${name} made ${thing} an admin`,
 		didRemoveFromTeam: (name: string, thing: string) => `${name} removed ${thing} from the team`,
 	},
-	/** "Help and feedback": the form everyone sends from, and the Feedback page on the moderation screen, for admins only. */
+	/** "Help and feedback": the form everyone sends from, and the Feedback page on the moderation screen. */
 	feedback: {
 		placeholder: 'Questions, ideas, bugs: tell us anything.',
 		email: 'Your email (optional)',
@@ -777,6 +780,7 @@ export const en = {
 		saves: 'Saves of your stories',
 		packs: 'New story packs',
 		reports: 'New reports',
+		feedback: 'New feedback',
 		systemOff: 'Notifications are turned off for Fun Libs in your phone’s settings.',
 		openSettings: 'Open Settings',
 		turnOn: 'Turn on notifications',
@@ -799,6 +803,8 @@ export const en = {
 		storyBody: (title: string, count: number) => (count === 1 ? `“${title}”` : `${count} new stories from people you follow.`),
 		reportTitle: (count: number) => (count === 1 ? 'New report' : `${count} new reports`),
 		reportBody: (reason: string, count: number) => (count === 1 ? reason : 'Open Moderation to review them.'),
+		feedbackTitle: (count: number) => (count === 1 ? 'New feedback' : `New feedback: ${count}`),
+		feedbackBody: 'Open Feedback to read it.',
 		packTitle: 'New story pack',
 		packBody: (name: string) => `${name} is out now.`,
 		testTitle: 'Fun Libs',

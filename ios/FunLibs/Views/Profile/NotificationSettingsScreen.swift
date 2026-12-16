@@ -3,7 +3,7 @@ import UIKit
 
 /// Which push notifications to get, one switch per kind (`push_settings`), from the profile settings.
 /// When the phone hasn't allowed notifications yet, the top row asks; when it has refused them, it opens
-/// the app's page in Settings. Moderators and admins also get a switch for new reports.
+/// the app's page in Settings. Moderators and admins also get switches for new reports and new feedback.
 struct NotificationSettingsScreen: View {
 	@Environment(SessionStore.self) private var session
 	@Environment(\.str) private var str
@@ -49,6 +49,7 @@ struct NotificationSettingsScreen: View {
 					if session.isModerator {
 						Section(str.moderation.title) {
 							toggle(str.push.reports, \.reports, settings)
+							toggle(str.push.feedback, \.feedback, settings)
 						}
 					}
 				}

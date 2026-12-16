@@ -483,6 +483,12 @@ enum API {
 		return try await supabase.rpc("moderation_reports", params: params).execute().value
 	}
 
+	/// Every story hidden automatically for low quality, newest first. Moderators and admins.
+	static func lowQualityLibs(offset: Int) async throws -> [Lib] {
+		let params: [String: AnyJSON] = ["p_limit": .integer(moderationPageSize), "p_offset": .integer(offset)]
+		return try await supabase.rpc("moderation_low_quality_libs", params: params).execute().value
+	}
+
 	/// Hides a story from everyone but its author, or brings it back.
 	static func setLibHidden(_ libID: Int, hidden: Bool, reportID: Int?) async throws {
 		let params: [String: AnyJSON] = ["p_lib": .integer(libID), "p_hidden": .bool(hidden), "p_report": reportID.map(AnyJSON.integer) ?? .null]
@@ -543,13 +549,13 @@ enum API {
 		try await supabase.rpc("send_feedback", params: params).execute()
 	}
 
-	/// New or done feedback, newest first. Admins only.
+	/// New or done feedback, newest first. Moderators and admins; only admins get the sender's email.
 	static func feedback(done: Bool, offset: Int) async throws -> [FeedbackMessage] {
 		let params: [String: AnyJSON] = ["p_done": .bool(done), "p_limit": .integer(moderationPageSize), "p_offset": .integer(offset)]
 		return try await supabase.rpc("admin_feedback", params: params).execute().value
 	}
 
-	/// Marks feedback done, or new again. Admins only.
+	/// Marks feedback done, or new again. Moderators and admins.
 	static func setFeedbackDone(_ feedbackID: Int, done: Bool) async throws {
 		let params: [String: AnyJSON] = ["p_feedback": .integer(feedbackID), "p_done": .bool(done)]
 		try await supabase.rpc("admin_set_feedback_done", params: params).execute()
@@ -710,9 +716,10 @@ nonisolated struct PushSettings: Codable, Hashable, Sendable {
 	var saves = true
 	var packs = false
 	var reports = true
+	var feedback = true
 
 	enum CodingKeys: String, CodingKey {
-		case userID = "user_id", plays, likes, followers, followingStories = "following_stories", saves, packs, reports
+		case userID = "user_id", plays, likes, followers, followingStories = "following_stories", saves, packs, reports, feedback
 	}
 }
 

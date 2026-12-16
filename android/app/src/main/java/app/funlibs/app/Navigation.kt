@@ -29,6 +29,7 @@ import app.funlibs.views.game.GameScreen
 import app.funlibs.views.game.LibLoaderScreen
 import app.funlibs.views.game.PartySetupScreen
 import app.funlibs.views.moderation.FeedbackInboxScreen
+import app.funlibs.views.moderation.LowQualityScreen
 import app.funlibs.views.moderation.ModerationLogScreen
 import app.funlibs.views.moderation.ModerationScreen
 import app.funlibs.views.moderation.TeamScreen
@@ -88,13 +89,14 @@ sealed interface Route {
     data object Blocked : Route
     /** Which push notifications to get. */
     data object Notifications : Route
-    /** "Help and feedback": a message to the team, which admins read on `FeedbackInbox`. */
+    /** "Help and feedback": a message to the team, which moderators and admins read on `FeedbackInbox`. */
     data object Feedback : Route
-    /** Moderators and admins only: reports, and (admins) the team and feedback. */
+    /** Moderators and admins only: reports, feedback, stories hidden for low quality, and (admins) the team. */
     data object Moderation : Route
     data object ModerationLog : Route
     data object Team : Route
     data object FeedbackInbox : Route
+    data object LowQuality : Route
     data object DeleteAccount : Route
     data object SignIn : Route
 
@@ -230,6 +232,7 @@ fun RouteDestination(route: Route) {
         Route.Team -> TeamScreen()
         Route.Feedback -> FeedbackScreen()
         Route.FeedbackInbox -> FeedbackInboxScreen()
+        Route.LowQuality -> LowQualityScreen()
         Route.DeleteAccount -> DeleteAccountScreen()
         Route.SignIn -> SignInScreen()
         Route.CreateAccount -> CreateAccountScreen()

@@ -18,6 +18,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.filled.MoreHoriz
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material.icons.outlined.CheckCircle
@@ -77,6 +78,8 @@ import app.funlibs.views.components.ConfirmDialog
 import app.funlibs.views.components.EmptyState
 import app.funlibs.views.components.FunAlert
 import app.funlibs.views.components.FunScreen
+import app.funlibs.views.components.ListRow
+import app.funlibs.views.components.ListSection
 import app.funlibs.views.components.LoadingBox
 import app.funlibs.views.game.StoryTextView
 import app.funlibs.views.play.BrowseFormat
@@ -88,7 +91,8 @@ import kotlinx.coroutines.launch
  * Reports for moderators and admins: open ones to act on, resolved ones to look back at. Each card shows
  * who reported what, the story, play or user it's about, and the actions: hide or bring back the story or
  * play, ban or unban the person, mark resolved. The top bar opens the Log, where any of it can be undone,
- * and for admins the Feedback inbox and the Team screen.
+ * the Feedback inbox, and for admins the Team screen. The row at the top opens the stories hidden
+ * automatically for low quality.
  * Opened from the shield at the top left of Play, shown only to moderators and admins. Like the iOS `ModerationScreen`.
  */
 @Composable
@@ -186,9 +190,8 @@ fun ModerationScreen() {
         str.moderation.title,
         actions = {
             IconButton(onClick = { router.push(Route.ModerationLog) }) { Icon(Icons.Outlined.History, contentDescription = str.moderation.log, tint = Fun.colors.ink) }
+            IconButton(onClick = { router.push(Route.FeedbackInbox) }) { Icon(Icons.Outlined.Inbox, contentDescription = str.feedback.inbox, tint = Fun.colors.ink) }
             if (session.isAdmin) {
-                // Admins only: they maintain the app, so the messages from "Help and feedback" come to them.
-                IconButton(onClick = { router.push(Route.FeedbackInbox) }) { Icon(Icons.Outlined.Inbox, contentDescription = str.feedback.inbox, tint = Fun.colors.ink) }
                 IconButton(onClick = { router.push(Route.Team) }) { Icon(Icons.Outlined.Group, contentDescription = str.moderation.team, tint = Fun.colors.ink) }
             }
         },
@@ -206,6 +209,15 @@ fun ModerationScreen() {
         ) {
             val list = reports
             LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                item(key = "lowQuality") {
+                    ListSection {
+                        ListRow(
+                            onClick = { router.push(Route.LowQuality) },
+                            leading = { Icon(Icons.Outlined.VisibilityOff, contentDescription = null, tint = Fun.colors.ink) },
+                            trailing = { Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, contentDescription = null, tint = Fun.colors.ink2) },
+                        ) { Text(str.moderation.lowQuality, style = FunType.body, color = Fun.colors.ink) }
+                    }
+                }
                 item(key = "picker") {
                     SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
                         SegmentedButton(selected = !showResolved, onClick = { showResolved = false }, shape = SegmentedButtonDefaults.itemShape(0, 2)) { Text(str.moderation.open) }

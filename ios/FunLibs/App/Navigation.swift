@@ -42,13 +42,14 @@ enum Route: Hashable {
 	case blocked
 	/// Which push notifications to get.
 	case notifications
-	/// "Help and feedback": a message to the team, which admins read on `.feedbackInbox`.
+	/// "Help and feedback": a message to the team, which moderators and admins read on `.feedbackInbox`.
 	case feedback
-	/// Moderators and admins only: reports, and (admins) the team and feedback.
+	/// Moderators and admins only: reports, feedback, stories hidden for low quality, and (admins) the team.
 	case moderation
 	case moderationLog
 	case team
 	case feedbackInbox
+	case lowQuality
 	case deleteAccount
 	case signIn
 	/// Apple, Google or email; email goes on to `.signUp`.
@@ -130,6 +131,7 @@ struct RouteDestination: View {
 		case .team: TeamScreen()
 		case .feedback: FeedbackScreen()
 		case .feedbackInbox: FeedbackInboxScreen()
+		case .lowQuality: LowQualityScreen()
 		case .deleteAccount: DeleteAccountScreen()
 		case .signIn: SignInScreen()
 		case .createAccount: CreateAccountScreen()

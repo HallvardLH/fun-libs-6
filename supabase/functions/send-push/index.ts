@@ -35,6 +35,8 @@ function compose(n: Claimed, language: string): Message | null {
         body: p.reportBody(s.reasons[String(d.reason)] ?? s.reasons.other, n.total),
         url: "funlibs://moderation",
       };
+    case "feedback":
+      return { title: p.feedbackTitle(n.total), body: p.feedbackBody, url: "funlibs://moderation/feedback" };
     case "plays":
       return { title: p.playsTitle(count), body: p.playsBody(title, count), url: "funlibs://stats" };
     case "likes":

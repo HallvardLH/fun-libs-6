@@ -246,7 +246,7 @@ data class StaffMember(
     val profile: Profile get() = Profile(userID, username, avatarURL, avatar)
 }
 
-/** A message sent from "Help and feedback", from the `admin_feedback` function. Admins only. */
+/** A message sent from "Help and feedback", from the `admin_feedback` function. Moderators and admins; only admins get the email. */
 @Serializable
 data class FeedbackMessage(
     val id: Int,

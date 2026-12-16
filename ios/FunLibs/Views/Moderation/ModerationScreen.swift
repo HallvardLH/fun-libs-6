@@ -3,7 +3,8 @@ import SwiftUI
 /// Reports for moderators and admins: open ones to act on, resolved ones to look back at. Each card shows
 /// who reported what, the story, play or user it's about, and the actions: hide or bring back the story or
 /// play, ban or unban the person, mark resolved. The toolbar opens the Log, where any of it can be undone,
-/// and for admins the Feedback inbox and the Team screen.
+/// the Feedback inbox, and for admins the Team screen. The row at the top opens the stories hidden
+/// automatically for low quality.
 /// Opened from the shield at the top left of Play, shown only to moderators and admins.
 struct ModerationScreen: View {
 	@Environment(SessionStore.self) private var session
@@ -20,6 +21,20 @@ struct ModerationScreen: View {
 
 	var body: some View {
 		List {
+			Section {
+				Button { router.push(.lowQuality) } label: {
+					HStack {
+						Label(str.moderation.lowQuality, systemImage: "eye.slash")
+							.foregroundStyle(Color.ink)
+						Spacer()
+						Image(systemName: "chevron.right")
+							.font(.footnote.weight(.semibold))
+							.foregroundStyle(Color.ink2)
+							.accessibilityHidden(true)
+					}
+				}
+				.listRowBackground(Color.surface)
+			}
 			Section {
 				Picker(str.moderation.title, selection: $showResolved) {
 					Text(str.moderation.open).tag(false)
@@ -74,11 +89,10 @@ struct ModerationScreen: View {
 			ToolbarItem(placement: .primaryAction) {
 				Button(str.moderation.log, systemImage: "clock.arrow.circlepath") { router.push(.moderationLog) }
 			}
+			ToolbarItem(placement: .primaryAction) {
+				Button(str.feedback.inbox, systemImage: "tray") { router.push(.feedbackInbox) }
+			}
 			if session.isAdmin {
-				// Admins only: they maintain the app, so the messages from "Help and feedback" come to them.
-				ToolbarItem(placement: .primaryAction) {
-					Button(str.feedback.inbox, systemImage: "tray") { router.push(.feedbackInbox) }
-				}
 				ToolbarItem(placement: .primaryAction) {
 					Button(str.moderation.team, systemImage: "person.2") { router.push(.team) }
 				}

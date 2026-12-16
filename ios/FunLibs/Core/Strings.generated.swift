@@ -937,6 +937,9 @@ extension Strings {
 		var teamNote: String { core.t("moderation.teamNote") }
 		var log: String { core.t("moderation.log") }
 		var logEmpty: String { core.t("moderation.logEmpty") }
+		var lowQuality: String { core.t("moderation.lowQuality") }
+		var lowQualityEmpty: String { core.t("moderation.lowQualityEmpty") }
+		var lowQualityNote: String { core.t("moderation.lowQualityNote") }
 		var undo: String { core.t("moderation.undo") }
 		var undoQuestion: String { core.t("moderation.undoQuestion") }
 		var undoBody: String { core.t("moderation.undoBody") }
@@ -1004,6 +1007,7 @@ extension Strings {
 		var saves: String { core.t("push.saves") }
 		var packs: String { core.t("push.packs") }
 		var reports: String { core.t("push.reports") }
+		var feedback: String { core.t("push.feedback") }
 		var systemOff: String { core.t("push.systemOff") }
 		var openSettings: String { core.t("push.openSettings") }
 		var turnOn: String { core.t("push.turnOn") }
@@ -1026,6 +1030,8 @@ extension Strings {
 		func storyBody(_ a0: Any, _ a1: Any) -> String { core.t("push.storyBody", [a0, a1]) }
 		func reportTitle(_ a0: Any) -> String { core.t("push.reportTitle", [a0]) }
 		func reportBody(_ a0: Any, _ a1: Any) -> String { core.t("push.reportBody", [a0, a1]) }
+		func feedbackTitle(_ a0: Any) -> String { core.t("push.feedbackTitle", [a0]) }
+		var feedbackBody: String { core.t("push.feedbackBody") }
 		var packTitle: String { core.t("push.packTitle") }
 		func packBody(_ a0: Any) -> String { core.t("push.packBody", [a0]) }
 		var testTitle: String { core.t("push.testTitle") }

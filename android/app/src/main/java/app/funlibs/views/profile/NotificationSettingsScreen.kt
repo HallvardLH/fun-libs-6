@@ -136,6 +136,7 @@ fun NotificationSettingsScreen() {
                     if (session.isModerator) {
                         ListSection(str.moderation.title) {
                             Toggle(str.push.reports, current.reports) { current.copy(reports = it) }
+                            Toggle(str.push.feedback, current.feedback) { current.copy(feedback = it) }
                         }
                     }
                 }

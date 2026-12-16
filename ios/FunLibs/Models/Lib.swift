@@ -351,7 +351,7 @@ nonisolated struct StaffMember: Identifiable, Hashable, Sendable, Decodable {
 	}
 }
 
-/// A message sent from "Help and feedback", from the `admin_feedback` function. Admins only.
+/// A message sent from "Help and feedback", from the `admin_feedback` function. Moderators and admins; only admins get the email.
 nonisolated struct FeedbackMessage: Identifiable, Hashable, Sendable, Decodable {
 	let id: Int
 	let message: String

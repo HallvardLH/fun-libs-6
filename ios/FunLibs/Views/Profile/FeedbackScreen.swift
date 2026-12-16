@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// "Help and feedback": a message to the Fun Libs team, with an email address if the sender wants an answer.
-/// It lands on the Feedback page of the moderation screen, which only admins see (`FeedbackInboxScreen`).
+/// It lands on the Feedback page of the moderation screen, which moderators and admins see (`FeedbackInboxScreen`).
 /// Opened from Profile's settings and, behind the grown-up check, from Kids mode's menu.
 struct FeedbackScreen: View {
 	@Environment(\.dismiss) private var dismiss

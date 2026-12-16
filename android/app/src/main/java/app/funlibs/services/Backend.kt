@@ -153,6 +153,7 @@ data class PushSettings(
     val saves: Boolean = true,
     val packs: Boolean = false,
     val reports: Boolean = true,
+    val feedback: Boolean = true,
 )
 
 @Serializable private data class IDRow(val id: Int)
@@ -560,6 +561,10 @@ object API {
             buildJsonObject { put("p_resolved", resolved); put("p_limit", moderationPageSize); put("p_offset", offset) },
         ).decodeList()
 
+    /** Every story hidden automatically for low quality, newest first. Moderators and admins. */
+    suspend fun lowQualityLibs(offset: Int): List<Lib> =
+        supabase.postgrest.rpc("moderation_low_quality_libs", buildJsonObject { put("p_limit", moderationPageSize); put("p_offset", offset) }).decodeList()
+
     /** Hides a story from everyone but its author, or brings it back. */
     suspend fun setLibHidden(libID: Int, hidden: Boolean, reportID: Int?) {
         supabase.postgrest.rpc("moderation_set_lib_hidden", buildJsonObject { put("p_lib", libID); put("p_hidden", hidden); put("p_report", reportID) })
@@ -609,11 +614,11 @@ object API {
         })
     }
 
-    /** New or done feedback, newest first. Admins only. */
+    /** New or done feedback, newest first. Moderators and admins; only admins get the sender's email. */
     suspend fun feedback(done: Boolean, offset: Int): List<FeedbackMessage> =
         supabase.postgrest.rpc("admin_feedback", buildJsonObject { put("p_done", done); put("p_limit", moderationPageSize); put("p_offset", offset) }).decodeList()
 
-    /** Marks feedback done, or new again. Admins only. */
+    /** Marks feedback done, or new again. Moderators and admins. */
     suspend fun setFeedbackDone(feedbackID: Int, done: Boolean) {
         supabase.postgrest.rpc("admin_set_feedback_done", buildJsonObject { put("p_feedback", feedbackID); put("p_done", done) })
     }
@@ -648,6 +653,7 @@ object API {
             put("plays", settings.plays); put("likes", settings.likes); put("followers", settings.followers)
             put("following_stories", settings.followingStories); put("saves", settings.saves)
             put("packs", settings.packs); put("reports", settings.reports)
+            put("feedback", settings.feedback)
         }
         supabase.from("push_settings").upsert(row) { onConflict = "user_id" }
     }
