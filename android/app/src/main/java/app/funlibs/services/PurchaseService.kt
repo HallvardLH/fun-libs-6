@@ -191,6 +191,41 @@ object PurchaseService {
         }
     }
 
+    // MARK: Sales
+
+    /**
+     * The RevenueCat offering that holds a running sale: its metadata says when, its package is the discounted
+     * yearly plan (`docs/sales.md`).
+     */
+    const val saleOffering = "sale"
+
+    /** Whether RevenueCat has started (once the age and the account are known). */
+    val isReady: Boolean get() = Purchases.isConfigured
+
+    /**
+     * The sale running now, with its prices, or null: none is set up or running, this store doesn't sell its plan,
+     * or the buyer already has Plus.
+     */
+    suspend fun currentSale(): SaleOffer? {
+        if (!Purchases.isConfigured) return null
+        return try {
+            val info = Purchases.sharedInstance.awaitCustomerInfo()
+            if (info.entitlements.active[Entitlements.plus] != null) return null
+            val offering = Purchases.sharedInstance.awaitOfferings().all[saleOffering] ?: return null
+            val sale = SaleRules.info(offering.metadata) ?: return null
+            if (!SaleRules.isActive(sale, System.currentTimeMillis())) return null
+            val pkg = offering.annual ?: offering.availablePackages.firstOrNull() ?: return null
+            val product = pkg.product
+            val regular = runCatching {
+                Purchases.sharedInstance.awaitGetProducts(listOf(Products.plusYearly)).firstOrNull { it.id.substringBefore(":") == Products.plusYearly }
+            }.getOrNull()
+            val percent = regular?.let { SaleRules.discountPercent(it.price.amountMicros / 1e6, product.price.amountMicros / 1e6) } ?: 0
+            SaleOffer(sale, product.id.substringBefore(":"), product.price.formatted, regular?.price?.formatted, percent)
+        } catch (e: PurchasesException) {
+            null
+        }
+    }
+
     /** Restores earlier purchases. Returns a notice to show either way. */
     suspend fun restore(str: Strings): PurchaseNotice {
         if (!Purchases.isConfigured) return PurchaseNotice(str.store.couldntRestore, null)

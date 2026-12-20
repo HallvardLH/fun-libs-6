@@ -614,6 +614,23 @@ export const ko: Strings = {
 		nudgeLabel: (left: number, free: number) => `${left ? `이번 달 무료 AI 이야기 ${left}/${free}개 남음` : '이번 달 무료 AI 이야기를 다 썼어요'}. Fun Libs Plus 구독하기`,
 		getPlus: 'Plus 구독하기',
 	},
+	// The sale sheet (docs/sales.md). Its benefits are plus.benefits; the price line uses plus.renews.
+	sale: {
+		holiday: '홀리데이 세일!',
+		newYear: '새해 세일!',
+		special: '특별 할인!',
+		endsIn: '할인 종료까지:',
+		days: '일',
+		hours: '시간',
+		minutes: '분',
+		/** The countdown, read out by VoiceOver and TalkBack. */
+		endsInLabel: (d: number, h: number, m: number) => `할인 종료까지 ${d}일 ${h}시간 ${m}분`,
+		save: (percent: number) => `업그레이드하고 ${percent}% 절약`,
+		/** The button when the discount can't be worked out from the prices. */
+		getOffer: '할인 받기',
+		maybeLater: '나중에',
+		insteadOf: (price: string, regular: string) => `연 ${regular} 대신 ${price}`,
+	},
 	scrollTop: '맨 위로',
 	age: {
 		title: '시작하기 전에',

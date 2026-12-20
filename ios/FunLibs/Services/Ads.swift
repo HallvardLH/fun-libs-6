@@ -170,6 +170,8 @@ enum Ads {
 	private static var interstitialsShown = 0
 	/// True while a full-screen ad is up, so coming back from it isn't counted as an app open.
 	private static var fullScreenAd = false
+	/// An interstitial, rewarded or app-open ad covers the app (the sale sheet waits for it to close).
+	static var showingFullScreenAd: Bool { fullScreenAd }
 
 	private static func preloadInterstitial() {
 		if adsRemoved { return }

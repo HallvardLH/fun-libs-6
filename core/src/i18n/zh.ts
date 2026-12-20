@@ -610,6 +610,23 @@ export const zh: Strings = {
 		nudgeLabel: (left: number, free: number) => `${left ? `本月还剩 ${left}/${free} 个免费 AI 故事` : '你已用完本月的免费 AI 故事'}。开通 Fun Libs Plus`,
 		getPlus: '开通 Plus',
 	},
+	// The sale sheet (docs/sales.md). Its benefits are plus.benefits; the price line uses plus.renews.
+	sale: {
+		holiday: '节日特卖！',
+		newYear: '新年特卖！',
+		special: '限时优惠！',
+		endsIn: '优惠结束倒计时：',
+		days: '天',
+		hours: '时',
+		minutes: '分',
+		/** The countdown, read out by VoiceOver and TalkBack. */
+		endsInLabel: (d: number, h: number, m: number) => `优惠将在 ${d} 天 ${h} 小时 ${m} 分钟后结束`,
+		save: (percent: number) => `立即升级，省 ${percent}%`,
+		/** The button when the discount can't be worked out from the prices. */
+		getOffer: '领取优惠',
+		maybeLater: '以后再说',
+		insteadOf: (price: string, regular: string) => `每年 ${price}，原价 ${regular}`,
+	},
 	scrollTop: '回到顶部',
 	age: {
 		title: '开始之前',

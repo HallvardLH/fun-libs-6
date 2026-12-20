@@ -15,6 +15,7 @@ struct FunLibsApp: App {
 
 	init() {
 		Core.shared.warmUp()
+		SaleMemory.countLaunch()
 	}
 
 	var body: some Scene {
@@ -132,6 +133,7 @@ struct MainTabs: View {
 			}
 		}
 		.background(Color.ground)
+		.saleHost()
 	}
 
 	private var tabBar: some View {

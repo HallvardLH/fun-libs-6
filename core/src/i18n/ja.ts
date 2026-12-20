@@ -612,6 +612,23 @@ export const ja: Strings = {
 		nudgeLabel: (left: number, free: number) => `${left ? `今月の無料 AI ストーリー残り ${left}/${free} 件` : '今月の無料 AI ストーリーを使い切りました'}。Fun Libs Plus に登録`,
 		getPlus: 'Plus に登録',
 	},
+	// The sale sheet (docs/sales.md). Its benefits are plus.benefits; the price line uses plus.renews.
+	sale: {
+		holiday: 'ホリデーセール！',
+		newYear: '新年セール！',
+		special: '特別オファー！',
+		endsIn: 'オファー終了まで：',
+		days: '日',
+		hours: '時間',
+		minutes: '分',
+		/** The countdown, read out by VoiceOver and TalkBack. */
+		endsInLabel: (d: number, h: number, m: number) => `オファー終了まであと${d}日${h}時間${m}分`,
+		save: (percent: number) => `アップグレードで${percent}%オフ`,
+		/** The button when the discount can't be worked out from the prices. */
+		getOffer: 'オファーを受け取る',
+		maybeLater: 'あとで',
+		insteadOf: (price: string, regular: string) => `年額${regular}のところ${price}`,
+	},
 	scrollTop: 'トップへ戻る',
 	age: {
 		title: 'はじめる前に',

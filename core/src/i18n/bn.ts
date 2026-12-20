@@ -611,6 +611,23 @@ export const bn: Strings = {
 		nudgeLabel: (left: number, free: number) => `${left ? `এ মাসে ${free}টির মধ্যে ${left}টি ফ্রি AI গল্প বাকি আছে` : 'এ মাসের ফ্রি AI গল্পগুলো তুমি ব্যবহার করে ফেলেছ'}। Fun Libs Plus নাও`,
 		getPlus: 'Plus নাও',
 	},
+	// The sale sheet (docs/sales.md). Its benefits are plus.benefits; the price line uses plus.renews.
+	sale: {
+		holiday: 'হলিডে সেল!',
+		newYear: 'নববর্ষের সেল!',
+		special: 'বিশেষ অফার!',
+		endsIn: 'অফার শেষ হবে:',
+		days: 'দিন',
+		hours: 'ঘণ্টা',
+		minutes: 'মিনিট',
+		/** The countdown, read out by VoiceOver and TalkBack. */
+		endsInLabel: (d: number, h: number, m: number) => `অফার শেষ হবে ${d} দিন ${h} ঘণ্টা ${m} মিনিটে`,
+		save: (percent: number) => `আপগ্রেড করুন, ${percent}% বাঁচান`,
+		/** The button when the discount can't be worked out from the prices. */
+		getOffer: 'অফারটি নিন',
+		maybeLater: 'পরে হয়তো',
+		insteadOf: (price: string, regular: string) => `${regular}-এর বদলে বছরে ${price}`,
+	},
 	scrollTop: 'একদম ওপরে যাও',
 	age: {
 		title: 'শুরু করার আগে',

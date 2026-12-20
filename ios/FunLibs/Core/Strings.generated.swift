@@ -816,6 +816,22 @@ extension Strings {
 		func nudgeLabel(_ a0: Any, _ a1: Any) -> String { core.t("plus.nudgeLabel", [a0, a1]) }
 		var getPlus: String { core.t("plus.getPlus") }
 	}
+	var sale: SaleGroup { SaleGroup(core: core) }
+	struct SaleGroup {
+		let core: Strings
+		var holiday: String { core.t("sale.holiday") }
+		var newYear: String { core.t("sale.newYear") }
+		var special: String { core.t("sale.special") }
+		var endsIn: String { core.t("sale.endsIn") }
+		var days: String { core.t("sale.days") }
+		var hours: String { core.t("sale.hours") }
+		var minutes: String { core.t("sale.minutes") }
+		func endsInLabel(_ a0: Any, _ a1: Any, _ a2: Any) -> String { core.t("sale.endsInLabel", [a0, a1, a2]) }
+		func save(_ a0: Any) -> String { core.t("sale.save", [a0]) }
+		var getOffer: String { core.t("sale.getOffer") }
+		var maybeLater: String { core.t("sale.maybeLater") }
+		func insteadOf(_ a0: Any, _ a1: Any) -> String { core.t("sale.insteadOf", [a0, a1]) }
+	}
 	var scrollTop: String { core.t("scrollTop") }
 	var age: AgeGroup { AgeGroup(core: core) }
 	struct AgeGroup {

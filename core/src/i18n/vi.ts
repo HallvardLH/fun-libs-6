@@ -608,6 +608,23 @@ export const vi: Strings = {
 		nudgeLabel: (left: number, free: number) => `${left ? `Còn ${left}/${free} truyện AI miễn phí trong tháng này` : 'Bạn đã dùng hết truyện AI miễn phí của tháng này'}. Nhận Fun Libs Plus`,
 		getPlus: 'Nhận Plus',
 	},
+	// The sale sheet (docs/sales.md). Its benefits are plus.benefits; the price line uses plus.renews.
+	sale: {
+		holiday: 'Giảm giá mùa lễ!',
+		newYear: 'Giảm giá năm mới!',
+		special: 'Ưu đãi đặc biệt!',
+		endsIn: 'Ưu đãi kết thúc sau:',
+		days: 'NGÀY',
+		hours: 'GIỜ',
+		minutes: 'PHÚT',
+		/** The countdown, read out by VoiceOver and TalkBack. */
+		endsInLabel: (d: number, h: number, m: number) => `Ưu đãi kết thúc sau ${d} ngày ${h} giờ ${m} phút`,
+		save: (percent: number) => `Nâng cấp và tiết kiệm ${percent}%`,
+		/** The button when the discount can't be worked out from the prices. */
+		getOffer: 'Nhận ưu đãi',
+		maybeLater: 'Để sau',
+		insteadOf: (price: string, regular: string) => `${price} mỗi năm thay vì ${regular}`,
+	},
 	scrollTop: 'Cuộn lên đầu',
 	age: {
 		title: 'Trước khi bắt đầu',

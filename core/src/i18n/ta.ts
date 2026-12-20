@@ -623,6 +623,23 @@ export const ta: Strings = {
 			`${left ? `இந்த மாதம் ${left}/${free} இலவச AI கதைகள் மீதமுள்ளன` : 'இந்த மாதத்துக்கான இலவச AI கதைகளைப் பயன்படுத்திவிட்டீர்கள்'}. Fun Libs Plus பெறுங்கள்`,
 		getPlus: 'Plus பெறுங்கள்',
 	},
+	// The sale sheet (docs/sales.md). Its benefits are plus.benefits; the price line uses plus.renews.
+	sale: {
+		holiday: 'விடுமுறை விற்பனை!',
+		newYear: 'புத்தாண்டு விற்பனை!',
+		special: 'சிறப்புச் சலுகை!',
+		endsIn: 'சலுகை முடிய:',
+		days: 'நா',
+		hours: 'மணி',
+		minutes: 'நிமி',
+		/** The countdown, read out by VoiceOver and TalkBack. */
+		endsInLabel: (d: number, h: number, m: number) => `சலுகை ${d} நாள் ${h} மணி ${m} நிமிடத்தில் முடியும்`,
+		save: (percent: number) => `மேம்படுத்தி ${percent}% சேமியுங்கள்`,
+		/** The button when the discount can't be worked out from the prices. */
+		getOffer: 'சலுகையைப் பெறுங்கள்',
+		maybeLater: 'பிறகு பார்க்கலாம்',
+		insteadOf: (price: string, regular: string) => `${regular}க்குப் பதிலாக ஆண்டுக்கு ${price}`,
+	},
 	scrollTop: 'மேலே செல்',
 	age: {
 		title: 'தொடங்கும் முன்',

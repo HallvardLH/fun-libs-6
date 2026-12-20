@@ -44,5 +44,6 @@ Not done yet:
 - [ ] Android release signing: add the Expo app's upload key to GitHub's secrets (android/README.md)
 - [x] Supabase: add `funlibs://auth-callback` to the redirect URLs (Android sign-in with Apple and Google)
 - [ ] App Store products for the iOS test bundle ID (ios/README.md)
+- [ ] Sales sheet ("Holiday sale!", countdown, discounted Plus): code done on both; needs the `plus_yearly_sale` products and the RevenueCat `sale` offering. Steps: [docs/sales.md](docs/sales.md)
 - [ ] Tablet layout pass, accessibility pass, store screenshots
 - [x] iOS: switched to the real bundle ID (`com.asgalb.FunLibs`), AdMob app ID and real ad units in release builds (Dec 14 2026), like Android. Both apps are version 6.0.0, the next version after the Expo app's 5.x

@@ -191,6 +191,9 @@ object Ads {
     /** True while a full-screen ad is up, so coming back from it isn't counted as an app open. */
     private var fullScreenAd = false
 
+    /** An interstitial, rewarded or app-open ad covers the app (the sale sheet waits for it to close). */
+    val showingFullScreenAd: Boolean get() = fullScreenAd
+
     private fun preloadInterstitial() {
         if (adsRemoved) return
         interstitial = null

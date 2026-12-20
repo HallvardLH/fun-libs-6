@@ -623,6 +623,23 @@ export const ru: Strings = {
 			`${left ? `В этом месяце осталось ${left} из ${free} ${pick(free, 'бесплатной истории', 'бесплатных историй', 'бесплатных историй')} с ИИ` : 'Бесплатные истории с ИИ на этот месяц закончились'}. Оформи Fun Libs Plus`,
 		getPlus: 'Оформить Plus',
 	},
+	// The sale sheet (docs/sales.md). Its benefits are plus.benefits; the price line uses plus.renews.
+	sale: {
+		holiday: 'Праздничная распродажа!',
+		newYear: 'Новогодняя распродажа!',
+		special: 'Специальное предложение!',
+		endsIn: 'До конца предложения:',
+		days: 'Д',
+		hours: 'Ч',
+		minutes: 'МИН',
+		/** The countdown, read out by VoiceOver and TalkBack. */
+		endsInLabel: (d: number, h: number, m: number) => `До конца предложения ${d} д ${h} ч ${m} мин`,
+		save: (percent: number) => `Перейти и сэкономить ${percent}%`,
+		/** The button when the discount can't be worked out from the prices. */
+		getOffer: 'Получить предложение',
+		maybeLater: 'Может, позже',
+		insteadOf: (price: string, regular: string) => `${price} в год вместо ${regular}`,
+	},
 	scrollTop: 'Наверх',
 	age: {
 		title: 'Прежде чем начать',

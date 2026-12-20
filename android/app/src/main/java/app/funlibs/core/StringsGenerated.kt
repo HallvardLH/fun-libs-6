@@ -789,6 +789,22 @@ class PlusGroup(private val s: Strings) {
     val getPlus: String get() = s.t("plus.getPlus")
 }
 
+val Strings.sale: SaleGroup get() = SaleGroup(this)
+class SaleGroup(private val s: Strings) {
+    val holiday: String get() = s.t("sale.holiday")
+    val newYear: String get() = s.t("sale.newYear")
+    val special: String get() = s.t("sale.special")
+    val endsIn: String get() = s.t("sale.endsIn")
+    val days: String get() = s.t("sale.days")
+    val hours: String get() = s.t("sale.hours")
+    val minutes: String get() = s.t("sale.minutes")
+    fun endsInLabel(a0: Any?, a1: Any?, a2: Any?): String = s.t("sale.endsInLabel", listOf(a0, a1, a2))
+    fun save(a0: Any?): String = s.t("sale.save", listOf(a0))
+    val getOffer: String get() = s.t("sale.getOffer")
+    val maybeLater: String get() = s.t("sale.maybeLater")
+    fun insteadOf(a0: Any?, a1: Any?): String = s.t("sale.insteadOf", listOf(a0, a1))
+}
+
 val Strings.age: AgeGroup get() = AgeGroup(this)
 class AgeGroup(private val s: Strings) {
     val title: String get() = s.t("age.title")

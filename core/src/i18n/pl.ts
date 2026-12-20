@@ -623,6 +623,23 @@ export const pl: Strings = {
 			`${left ? `W tym miesiącu zostało ci ${left} z ${free} ${pick(free, 'darmowej historii', 'darmowych historii', 'darmowych historii')} z AI` : 'Darmowe historie z AI na ten miesiąc się skończyły'}. Wykup Fun Libs Plus`,
 		getPlus: 'Wykup Plus',
 	},
+	// The sale sheet (docs/sales.md). Its benefits are plus.benefits; the price line uses plus.renews.
+	sale: {
+		holiday: 'Świąteczna wyprzedaż!',
+		newYear: 'Noworoczna wyprzedaż!',
+		special: 'Oferta specjalna!',
+		endsIn: 'Oferta kończy się za:',
+		days: 'D',
+		hours: 'G',
+		minutes: 'MIN',
+		/** The countdown, read out by VoiceOver and TalkBack. */
+		endsInLabel: (d: number, h: number, m: number) => `Oferta kończy się za ${d} d ${h} godz. ${m} min`,
+		save: (percent: number) => `Przejdź na Plus i oszczędź ${percent}%`,
+		/** The button when the discount can't be worked out from the prices. */
+		getOffer: 'Skorzystaj z oferty',
+		maybeLater: 'Może później',
+		insteadOf: (price: string, regular: string) => `${price} rocznie zamiast ${regular}`,
+	},
 	scrollTop: 'Do góry',
 	age: {
 		title: 'Zanim zaczniemy',

@@ -41,6 +41,7 @@ const entry = `
 import * as lib from ${src('game/lib.ts')};
 import { playerForWord } from ${src('game/party.ts')};
 import * as quality from ${src('game/quality.ts')};
+import * as sale from ${src('game/sale.ts')};
 ${LANGUAGES.map((l) => `import { ${l} } from ${src(`i18n/${l}.ts`)};`).join('\n')}
 
 const STRINGS = { ${LANGUAGES.join(', ')} };
@@ -84,7 +85,7 @@ export function keys(lang, path) {
 	return v && typeof v === 'object' ? Object.keys(v) : [];
 }
 
-export const game = { ...lib, ...quality, playerForWord };
+export const game = { ...lib, ...quality, ...sale, playerForWord };
 
 const API = { t, tl, td, value, keys, game };
 

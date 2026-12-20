@@ -611,6 +611,23 @@ export const th: Strings = {
 		nudgeLabel: (left: number, free: number) => `${left ? `เดือนนี้เหลือเรื่อง AI ฟรี ${left} จาก ${free} เรื่อง` : 'คุณใช้เรื่อง AI ฟรีของเดือนนี้หมดแล้ว'} รับ Fun Libs Plus`,
 		getPlus: 'รับ Plus',
 	},
+	// The sale sheet (docs/sales.md). Its benefits are plus.benefits; the price line uses plus.renews.
+	sale: {
+		holiday: 'ลดราคาช่วงเทศกาล!',
+		newYear: 'ลดราคาปีใหม่!',
+		special: 'ข้อเสนอพิเศษ!',
+		endsIn: 'ข้อเสนอสิ้นสุดใน:',
+		days: 'วัน',
+		hours: 'ชม.',
+		minutes: 'นาที',
+		/** The countdown, read out by VoiceOver and TalkBack. */
+		endsInLabel: (d: number, h: number, m: number) => `ข้อเสนอสิ้นสุดใน ${d} วัน ${h} ชม. ${m} นาที`,
+		save: (percent: number) => `อัปเกรดและประหยัด ${percent}%`,
+		/** The button when the discount can't be worked out from the prices. */
+		getOffer: 'รับข้อเสนอ',
+		maybeLater: 'ไว้ทีหลัง',
+		insteadOf: (price: string, regular: string) => `${price} ต่อปี จากปกติ ${regular}`,
+	},
 	scrollTop: 'เลื่อนขึ้นบนสุด',
 	age: {
 		title: 'ก่อนเริ่มเล่น',

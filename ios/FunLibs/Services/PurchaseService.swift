@@ -198,6 +198,43 @@ enum PurchaseService {
 		}
 	}
 
+	// MARK: Sales
+
+	/// The RevenueCat offering that holds a running sale: its metadata says when, its package is the discounted
+	/// yearly plan (`docs/sales.md`).
+	static let saleOffering = "sale"
+
+	/// Whether RevenueCat has started (once the age and the account are known).
+	static var isReady: Bool { Purchases.isConfigured }
+
+	/// The sale running now, with its prices, or nil: none is set up or running, this store doesn't sell its plan,
+	/// or the buyer already has Plus.
+	static func currentSale() async -> SaleOffer? {
+		guard Purchases.isConfigured else { return nil }
+		do {
+			let info = try await Purchases.shared.customerInfo()
+			if info.entitlements.active[Entitlements.plus] != nil { return nil }
+			guard let offering = try await Purchases.shared.offerings().all[saleOffering],
+			      let sale = SaleRules.info(offering.metadata),
+			      SaleRules.isActive(sale, now: .now),
+			      let package = offering.annual ?? offering.availablePackages.first else { return nil }
+			let product = package.storeProduct
+			let regular = await Purchases.shared.products([Products.plusYearly]).first
+			let percent = regular.map {
+				SaleRules.discountPercent(regular: NSDecimalNumber(decimal: $0.price).doubleValue, sale: NSDecimalNumber(decimal: product.price).doubleValue)
+			} ?? 0
+			return SaleOffer(
+				sale: sale,
+				productID: String(product.productIdentifier.split(separator: ":").first ?? ""),
+				price: product.localizedPriceString,
+				regularPrice: regular?.localizedPriceString,
+				percent: percent
+			)
+		} catch {
+			return nil
+		}
+	}
+
 	/// Restores earlier purchases. Returns a notice to show either way.
 	static func restore(strings str: Strings) async -> PurchaseNotice {
 		guard Purchases.isConfigured else { return PurchaseNotice(title: str.store.couldntRestore, message: nil) }

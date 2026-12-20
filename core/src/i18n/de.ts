@@ -609,6 +609,23 @@ export const de: Strings = {
 		nudgeLabel: (left: number, free: number) => `${left ? `${left} von ${free} kostenlosen KI-Geschichten in diesem Monat übrig` : 'Du hast die kostenlosen KI-Geschichten dieses Monats aufgebraucht'}. Hol dir Fun Libs Plus`,
 		getPlus: 'Plus holen',
 	},
+	// The sale sheet (docs/sales.md). Its benefits are plus.benefits; the price line uses plus.renews.
+	sale: {
+		holiday: 'Weihnachts-Sale!',
+		newYear: 'Neujahrs-Sale!',
+		special: 'Sonderangebot!',
+		endsIn: 'Das Angebot endet in:',
+		days: 'T',
+		hours: 'STD',
+		minutes: 'MIN',
+		/** The countdown, read out by VoiceOver and TalkBack. */
+		endsInLabel: (d: number, h: number, m: number) => `Das Angebot endet in ${d} T ${h} Std. ${m} Min.`,
+		save: (percent: number) => `Upgraden und ${percent} % sparen`,
+		/** The button when the discount can't be worked out from the prices. */
+		getOffer: 'Angebot sichern',
+		maybeLater: 'Vielleicht später',
+		insteadOf: (price: string, regular: string) => `${price} pro Jahr statt ${regular}`,
+	},
 	scrollTop: 'Nach oben',
 	age: {
 		title: 'Bevor wir anfangen',

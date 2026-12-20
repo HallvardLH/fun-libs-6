@@ -71,6 +71,8 @@ import app.funlibs.services.LocalSession
 import app.funlibs.services.LocalStoryPasses
 import app.funlibs.services.PurchaseService
 import app.funlibs.services.PushAskHost
+import app.funlibs.services.SaleHost
+import app.funlibs.services.SaleMemory
 import app.funlibs.services.PushService
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
@@ -132,6 +134,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         Core.warmUp()
+        if (savedInstanceState == null) SaleMemory.countLaunch()
         Ads.attach(this)
         handle(intent)
         setContent {
@@ -257,6 +260,7 @@ fun MainTabs() {
             Tabs()
         }
     }
+    SaleHost()
 }
 
 @Composable

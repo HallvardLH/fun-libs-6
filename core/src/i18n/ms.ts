@@ -608,6 +608,23 @@ export const ms: Strings = {
 		nudgeLabel: (left: number, free: number) => `${left ? `Tinggal ${left} daripada ${free} cerita AI percuma bulan ini` : 'Anda sudah menggunakan semua cerita AI percuma bulan ini'}. Dapatkan Fun Libs Plus`,
 		getPlus: 'Dapatkan Plus',
 	},
+	// The sale sheet (docs/sales.md). Its benefits are plus.benefits; the price line uses plus.renews.
+	sale: {
+		holiday: 'Jualan cuti!',
+		newYear: 'Jualan Tahun Baharu!',
+		special: 'Tawaran istimewa!',
+		endsIn: 'Tawaran tamat dalam:',
+		days: 'H',
+		hours: 'J',
+		minutes: 'MIN',
+		/** The countdown, read out by VoiceOver and TalkBack. */
+		endsInLabel: (d: number, h: number, m: number) => `Tawaran tamat dalam ${d} hari ${h} jam ${m} min`,
+		save: (percent: number) => `Naik taraf dan jimat ${percent}%`,
+		/** The button when the discount can't be worked out from the prices. */
+		getOffer: 'Dapatkan tawaran',
+		maybeLater: 'Mungkin nanti',
+		insteadOf: (price: string, regular: string) => `${price} setahun dan bukan ${regular}`,
+	},
 	scrollTop: 'Tatal ke atas',
 	age: {
 		title: 'Sebelum bermula',

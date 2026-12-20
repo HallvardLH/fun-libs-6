@@ -614,6 +614,23 @@ export const tr: Strings = {
 		nudgeLabel: (left: number, free: number) => `${left ? `Bu ay ${free} ücretsiz AI hikâyesinden ${left} tanesi kaldı` : 'Bu ayki ücretsiz AI hikâyelerini kullandın'}. Fun Libs Plus’ı al`,
 		getPlus: 'Plus’ı al',
 	},
+	// The sale sheet (docs/sales.md). Its benefits are plus.benefits; the price line uses plus.renews.
+	sale: {
+		holiday: 'Yılbaşı indirimi!',
+		newYear: 'Yeni Yıl indirimi!',
+		special: 'Özel teklif!',
+		endsIn: 'Teklifin bitmesine:',
+		days: 'G',
+		hours: 'S',
+		minutes: 'DK',
+		/** The countdown, read out by VoiceOver and TalkBack. */
+		endsInLabel: (d: number, h: number, m: number) => `Teklifin bitmesine ${d} g ${h} sa ${m} dk`,
+		save: (percent: number) => `Yükselt ve %${percent} tasarruf et`,
+		/** The button when the discount can't be worked out from the prices. */
+		getOffer: 'Teklifi al',
+		maybeLater: 'Belki sonra',
+		insteadOf: (price: string, regular: string) => `${regular} yerine yıllık ${price}`,
+	},
 	scrollTop: 'Başa dön',
 	age: {
 		title: 'Başlamadan önce',
