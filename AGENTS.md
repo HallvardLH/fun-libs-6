@@ -15,7 +15,7 @@ Background: AdMob moved from Asgeir's account to the owner's (playiagogames) in 
    - [ ] App Store Connect: version 6.0.0 already exists with the iagogames.com marketing, support and privacy URLs and "2026 Iago Games" copyright (set Dec 14); pick the build there and submit.
 
    Android (already uses the real package, AdMob app ID and ad units in release builds):
-   - [ ] Release signing: the Expo app's upload key in GitHub's secrets (`android/README.md`).
+   - [x] Release signing: the Expo app's upload key in GitHub's secrets (`android/README.md`). Checked Dec 20 2026: the bundle's certificate is the upload key Play expects.
    - [ ] Run it on a phone and check every screen against iOS, ads included (README, "Not done yet").
 
    Both:

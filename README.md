@@ -41,7 +41,7 @@ Not done yet:
 - [ ] Private stories ("Only me"): the app side is done on both; the database migration in `supabase/` is not. See [docs/private-stories.md](docs/private-stories.md)
 - [ ] "Download my data" in the menu
 - [ ] `https://funlibs.app/…` links: iOS needs the associated-domains entitlement and the site's `apple-app-site-association`; Android needs the site's `assetlinks.json` (only `funlibs://` works now)
-- [ ] Android release signing: add the Expo app's upload key to GitHub's secrets (android/README.md)
+- [x] Android release signing: the Expo app's upload key is in GitHub's secrets (android/README.md)
 - [x] Supabase: add `funlibs://auth-callback` to the redirect URLs (Android sign-in with Apple and Google)
 - [ ] App Store products for the iOS test bundle ID (ios/README.md)
 - [ ] Sales sheet ("Holiday sale!", countdown, discounted Plus): code, Play product and RevenueCat `sale` offering done; the App Store product needs a review screenshot and goes in with 6.0.0, and a sandbox purchase is untested. Steps: [docs/sales.md](docs/sales.md)
