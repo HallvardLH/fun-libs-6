@@ -2,7 +2,7 @@
 
 A time-limited, discounted Fun Libs Plus plan, offered in a sheet that opens by itself (the pattern apps like Listonic use: a picture, "Holiday sale!", a countdown, what you get, "Upgrade and save 40%", "Maybe later"). Both apps have it and behave the same.
 
-**The code is done (Dec 20 2026). Nothing shows until the owner sets up the products and the RevenueCat offering below.** Without the offering the apps do nothing: no sheet, no errors.
+**The code, the Play product and the RevenueCat offering are done (Dec 20 2026).** The sheet is only in 6.0.0, so nobody sees it before that version is out. The App Store product still needs a review screenshot and has to be submitted with the version (see "Left" below). Without a running `sale` offering the apps do nothing: no sheet, no errors.
 
 ## How it behaves
 
@@ -28,15 +28,20 @@ A time-limited, discounted Fun Libs Plus plan, offered in a sheet that opens by 
 
 Launches are counted in `FunLibsApp.init` (iOS) and `MainActivity.onCreate` on a fresh start (Android), under `app.launches`. Each sale's count and last time are stored as `sale.<id>.shown` and `sale.<id>.lastShown`.
 
-## Owner setup (do once, in this order)
+## Owner setup (done Dec 20 2026, except where noted)
 
-These need the owner's logins, so a cloud agent can't do them. A local agent with browser access can walk through them with the owner.
+Kept as a guide for the next product. What is live now:
+
+| | Regular `plus_yearly` | `plus_yearly_sale` |
+| --- | --- | --- |
+| Google Play | 399 NOK, 40.99 USD, 43.99 EUR (Germany) | 239 NOK, 23.99 USD, 26.99 EUR. Active. |
+| App Store | 399 NOK, 29.99 USD, 34.99 EUR | 229 NOK, 17.99 USD, 19.99 EUR. "Prepare for Submission" (Apple ID 6849861496). |
 
 ### 1. App Store Connect: the iOS product
 
 1. Fun Libs (app id 6462502166) → Monetization → Subscriptions → the group that has `plus_monthly` and `plus_yearly`.
 2. Create an auto-renewable subscription in **that same group** (so nobody can hold both): reference name "Plus Yearly Sale", product ID **`plus_yearly_sale`**, duration 1 year.
-3. Price: about 40% under `plus_yearly` (e.g. regular $39.99 → $23.99). Let App Store Connect fill the other countries from the base price.
+3. Price: about 40% under `plus_yearly` (regular $29.99 → $17.99). Let App Store Connect fill the other countries from the base price.
 4. Add a display name and description (at least English; "Fun Libs Plus (yearly)" is fine), and the review screenshot (a screenshot of the sale sheet).
 5. Level of service: put it at the same level as `plus_yearly` (so switching between them is a crossgrade, not an upgrade).
 6. Submit it for review. A new subscription is reviewed together with an app version the first time: add it under "In-App Purchases and Subscriptions" on version 6.0.0 before submitting that version (or the next one).
@@ -44,13 +49,13 @@ These need the owner's logins, so a cloud agent can't do them. A local agent wit
 ### 2. Google Play Console: the Android product
 
 1. Fun Libs → Monetize → Products → Subscriptions → Create subscription: product ID **`plus_yearly_sale`**, name "Fun Libs Plus (yearly)".
-2. Add a base plan, auto-renewing, billing period 1 year, ID `yearly` (any ID works; RevenueCat shows it as `plus_yearly_sale:yearly`). Set the price about 40% under `plus_yearly` and let Play convert the other countries.
+2. Add a base plan, auto-renewing, billing period 1 year, ID `yearly` (any ID works; RevenueCat shows it as `plus_yearly_sale:yearly`). Set the price about 40% under `plus_yearly` and let Play convert the other countries. Play adds VAT on top of the price you type for many countries, so check the result: for Norway type 191.20 to get 239.
 3. Activate the base plan.
 
 ### 3. RevenueCat: entitlement and the `sale` offering
 
 1. Project → Products: import `plus_yearly_sale` from both the App Store app and the Play app.
-2. **Entitlements → `plus` → attach both new products.** Without this, a buyer pays and doesn't get Plus.
+2. **Entitlements → attach both new products to the same 16 entitlements as `plus_yearly`**: `plus`, `no_ads` and the 14 packs (not the old `premium`). Without `plus`, a buyer pays and doesn't get Plus. The Products list should say "16 Entitlements" for all Plus plans.
 3. Offerings → New offering, identifier exactly **`sale`** (description: "Holiday sale 2026"). Do **not** make it the current (default) offering.
 4. In it, add a package of type **Annual** (`$rc_annual`) with `plus_yearly_sale` for the App Store and `plus_yearly_sale:yearly` for Play.
 5. Offering → Metadata, paste and adjust:
@@ -85,7 +90,11 @@ These need the owner's logins, so a cloud agent can't do them. A local agent wit
 
 ## Left for a local machine or the owner
 
-- [ ] Steps 1–3 above (store products, RevenueCat entitlement, offering and metadata).
-- [ ] Run it on an iPhone and an Android phone and compare the two sheets by eye (layout was written without a simulator; both compile in CI).
+- [x] Google Play product, RevenueCat entitlements, and the `sale` offering with its metadata (steps 2 and 3).
+- [x] App Store product created: price, all countries, English name and description, same level as `plus_yearly` (step 1).
+- [ ] App Store product: add the review screenshot (the sheet on an iPhone, from TestFlight), then add the product to version 6.0.0 before submitting it (step 1.6).
+- [ ] **Change the dates if 6.0.0 isn't out by Dec 28 2026.** The metadata says Dec 21 to Dec 28; for New Year use `newyear-2027` and `newYear`.
+- [x] Android layout checked on an emulator with made-up prices (Dec 20 2026, light mode, English).
+- [ ] See it on an iPhone, and open it from the real offering on both platforms, with a sandbox purchase ("Testing" above).
 - [ ] Translations were written by the agent; a native speaker could check the main languages (`sale` block in each `core/src/i18n/*.ts`).
 - [ ] Ideas not built: show the sale on the Plus screen and the Store too while it runs, a push notification on the last day, analytics on how many saw/bought.
